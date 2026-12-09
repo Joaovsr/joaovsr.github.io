@@ -12,9 +12,11 @@
   "tagline": "I build web applications, mobile apps and AI agents. I work with Python, TypeScript, React, Flutter, FastAPI and NestJS, as well as LLMs, RAG and system integrations. I cover architecture through deployment, using Docker and AWS.",
   "nav": {
     "hero": "About",
+    "projects": "Projects",
+    "ask": "Ask",
+    "now": "Now",
     "experience": "Experience",
     "skills": "Skills",
-    "projects": "Projects",
     "contact": "Contact"
   },
   "about": {
@@ -74,7 +76,11 @@
       "mobile": "Mobile",
       "frontend": "Frontend"
     },
-    "sub": "The technologies I use, grouped by discipline."
+    "sub": "Technologies I use daily. Select any technology to see which projects apply it.",
+    "used_in": "Related projects",
+    "select_hint": "Click any technology below to see the projects where it is used.",
+    "no_projects": "Used in daily engineering work and private deliveries outside the showcase.",
+    "clear": "Clear selection"
   },
   "projects": {
     "title": "Selected work",
@@ -155,6 +161,16 @@
     "image_hint": "Click an image to view it at its original size.",
     "eyebrow": "Portfolio",
     "featured": "Featured project",
+    "tetris_ai": {
+      "name": "Tetris AI",
+      "category": "AI agent / Canvas game",
+      "summary": "Tetris built with React and Canvas featuring a real-time AI player powered by OpenAI, LM Studio or a local heuristic, with a live decision log.",
+      "description": "A Tetris game built with React, TypeScript and HTML5 Canvas featuring an autonomous AI player. The agent evaluates legal candidate moves and plays in real time using OpenAI (Decisions and Responses API), local LM Studio models or an offline heuristic.",
+      "problem": "Having a language model play a real-time game requires structuring the board state, constraining decisions to legal placements, handling latency under active gravity and making the agent's choices observable.",
+      "solution": "I built the Tetris engine (7-bag randomizer, hold, ghost piece, synthesized Web Audio and keyboard/touch controls) and an AI controller that generates candidate moves scored by line clears, holes and stack height. A Vite server proxy connects OpenAI Decisions, OpenAI Responses and LM Studio alongside a local heuristic solver. The UI renders the AI target overlay on the Canvas and a live panel with confidence scores, latency, token usage and action sequences.",
+      "result": "Playable manually or autonomously, backed by unit tests for the engine, persistence and AI decision pipeline. OpenAI and LM Studio providers run through the local Vite proxy, while the local heuristic runs standalone.",
+      "image_alt": "Tetris AI interface showing an active match, AI target overlay on the board and the live decision log panel"
+    },
     "yt_signals": {
       "name": "YT Signals",
       "category": "Audience analysis / Personal project",
@@ -202,10 +218,19 @@
       "solution": "I built the backend in FastAPI with PostgreSQL and pgvector, vector and text retrieval, generation with validated citations and a bilingual publishing panel. Indexing prepares a candidate generation before replacing the active index.",
       "result": "The RAG pipeline, content endpoints and bilingual publishing are available locally, with retrieval evaluation. Public integration with the portfolio is still in development; the current question demonstration continues to use prepared answers."
     },
-    "public_label": "Public project"
+    "public_label": "Public project",
+    "filter_all": "All",
+    "filter_ai": "AI & Agents",
+    "filter_fullstack": "Full Stack",
+    "filter_mobile_data": "Mobile & Data",
+    "filter_public": "Open source",
+    "more_title": "More projects and prototypes",
+    "count": "{count} projects"
   },
   "ask": {
     "related_questions": "Related questions",
+    "prompt_title": "Choose a question to begin",
+    "prompt_body": "Explore details about my background, AI agent architecture, backend, mobile work and education.",
     "q21": "Who are you and what do you do?",
     "q21_chunk1": "João Vinicius Rodrigues: web and mobile development, from backend and frontend to deployment.",
     "q21_chunk2": "Work with AI agents, RAG and system integrations, supported by experience in IT support and infrastructure.",
@@ -268,9 +293,9 @@
     "q17_chunk2": "Power BI Embedded and natural language queries in Fictor360 AI.",
     "q17_answer": "At Atalaia, I built Python integrations and automations and deployed Metabase with analytical models and dashboards to support decisions. At Fictor, I worked with Power BI Embedded and an agent that turns questions into DAX queries, connecting data with applications and business analysis.",
     "q18": "What personal projects have you built?",
-    "q18_chunk1": "YT Signals for YouTube comment analysis, Filmoteca TMDB for Android and Agente Financeiro for Telegram, with public source code on GitHub.",
+    "q18_chunk1": "Tetris AI in React and Canvas with an OpenAI and LM Studio agent, YT Signals, Filmoteca TMDB for Android and Agente Financeiro for Telegram, with public source code on GitHub.",
     "q18_chunk2": "Theo GLPI for IT support and Ask About Me for portfolio content and RAG, with public integration still in development.",
-    "q18_answer": "I built YT Signals to organize YouTube comments by topic and sentiment, Filmoteca TMDB as an Android movie application and Agente Financeiro for Telegram. I also develop Theo GLPI for IT support and Ask About Me, the content and RAG backend for this portfolio. All five have public source code on GitHub and are at different stages of development and validation. The links are in the projects section.",
+    "q18_answer": "I built Tetris AI, a React and Canvas game with an autonomous agent powered by OpenAI, LM Studio and a local heuristic; YT Signals to organize YouTube comments by topic and sentiment; Filmoteca TMDB as an Android movie application; and Agente Financeiro for Telegram. I also develop Theo GLPI for IT support and Ask About Me, the content and RAG backend for this portfolio. All six have public source code on GitHub, and the links are in the projects section.",
     "q19": "What is your English proficiency?",
     "q19_chunk1": "Advanced English and native Portuguese.",
     "q19_chunk2": "Open to remote opportunities, including international roles.",
@@ -360,10 +385,53 @@
     "projects_cta": "Explore my work",
     "portrait_note": "Open to remote work",
     "headline": "Full stack.",
-    "headline_accent": "AI in practice."
+    "headline_accent": "AI in practice.",
+    "current_label": "Current focus",
+    "current_value": "Self-employed in AI & Full Stack",
+    "education_label": "Currently studying",
+    "education_value": "MBA in Data Science & AI (USP)"
   },
   "skip_content": "Skip to content",
   "navigation": "Main navigation",
   "change_language": "Ler em português",
-  "back_top": "Back to top"
+  "back_top": "Back to top",
+  "now": {
+    "title": "What I am building now",
+    "sub": "A snapshot of my current focus across engineering work, studies and open-source projects.",
+    "updated": "Updated in 2026",
+    "items": {
+      "building": {
+        "tag": "Production & architecture",
+        "title": "AI agents and AWS scale",
+        "body": "Working remotely as a self-employed engineer evolving a conversational lead qualification agent (text and voice) and a large-scale legal document analysis platform on AWS Lambda and Amazon ECS."
+      },
+      "studying": {
+        "tag": "Continuous learning",
+        "title": "MBA in Data Science, AI & Analytics at USP",
+        "body": "Deepening statistical foundations, LLM benchmarking (quality, latency and cost) and observability practices for applied AI systems in production."
+      },
+      "open_lab": {
+        "tag": "Open source",
+        "title": "Public projects in progress",
+        "body": "Evolving Tetris AI with OpenAI and LM Studio agents and a live decision panel, refining the bilingual Ask About Me RAG backend with pgvector, and advancing Theo GLPI and Agente Financeiro flows."
+      }
+    }
+  },
+  "command": {
+    "button": "Search",
+    "placeholder": "Search projects, technologies, sections or actions...",
+    "empty": "No results found for that query.",
+    "hint_nav": "navigate",
+    "hint_select": "open",
+    "hint_close": "close",
+    "group_actions": "Quick actions",
+    "group_sections": "Sections",
+    "group_projects": "Projects",
+    "action_cv": "Download CV as PDF",
+    "action_email": "Copy email",
+    "action_email_copied": "Email copied!",
+    "action_lang": "Switch language to Português",
+    "action_github": "Open GitHub",
+    "action_linkedin": "Open LinkedIn"
+  }
 }

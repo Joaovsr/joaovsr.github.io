@@ -1,16 +1,24 @@
 <template>
   <div class="home">
     <a class="skip-link" href="#main">{{ t('skip_content') }}</a>
-    <TopBar />
+    <TopBar @open-command="commandOpen = true" />
     <main id="main" ref="mainRef" class="main">
       <HeroSection />
+      <ProjectsSection @select="selectedProject = $event" />
       <RagDemoSection />
-      <ProjectsSection />
-      <SkillsGraphSection />
+      <NowSection @select-project="selectedProject = $event" />
       <ExperienceSection />
+      <SkillsGraphSection @select-project="selectedProject = $event" />
       <EducationSection />
       <ContactSection />
     </main>
+    <ProjectModal :project="selectedProject" @close="selectedProject = null" />
+    <CommandPalette
+      :open="commandOpen"
+      @close="commandOpen = false"
+      @toggle="commandOpen = !commandOpen"
+      @select-project="selectedProject = $event"
+    />
   </div>
 </template>
 
@@ -18,16 +26,23 @@
 import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useScrollReveal } from '@/composables/useScrollReveal'
+import type { IProject } from '@/interfaces/project'
 import TopBar from '@/components/TopBar.vue'
+import ProjectModal from '@/components/ProjectModal.vue'
+import CommandPalette from '@/components/CommandPalette.vue'
 import HeroSection from '@/components/sections/HeroSection.vue'
-import RagDemoSection from '@/components/sections/RagDemoSection.vue'
 import ProjectsSection from '@/components/sections/ProjectsSection.vue'
-import SkillsGraphSection from '@/components/sections/SkillsGraphSection.vue'
+import RagDemoSection from '@/components/sections/RagDemoSection.vue'
+import NowSection from '@/components/sections/NowSection.vue'
 import ExperienceSection from '@/components/sections/ExperienceSection.vue'
+import SkillsGraphSection from '@/components/sections/SkillsGraphSection.vue'
 import EducationSection from '@/components/sections/EducationSection.vue'
 import ContactSection from '@/components/sections/ContactSection.vue'
+
 const { t } = useI18n()
 const mainRef = ref<HTMLElement>()
+const selectedProject = ref<IProject | null>(null)
+const commandOpen = ref(false)
 useScrollReveal(mainRef)
 </script>
 
@@ -43,6 +58,6 @@ useScrollReveal(mainRef)
 .main {
   position: relative;
   z-index: 2;
-  padding-top: 76px;
+  padding-top: 72px;
 }
 </style>

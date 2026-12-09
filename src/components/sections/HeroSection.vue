@@ -1,60 +1,75 @@
 <template>
   <section id="hero" ref="heroRef" class="section hero" :class="{ 'hero--paused': !motionActive }" aria-labelledby="hero-title">
-    <NeuralBackground :active="motionActive" />
     <div class="hero__left">
-      <div class="tag">
-        <span class="tag__dot" aria-hidden="true"></span> {{ t('hero.tag') }}
+      <div class="hero__status">
+        <span class="hero__status-dot" aria-hidden="true"></span>
+        <span>{{ t('about.open_to') }}</span>
       </div>
+
       <h1 id="hero-title" class="hero__name">
-        <span class="hero__name-line">{{ firstName }}</span>
-        <span class="hero__name-line hero__name-line--accent">
-          {{ lastName }}<span class="cursor" aria-hidden="true">_</span>
-        </span>
+        {{ profile.nameShort }}
       </h1>
-      <p class="hero__role">
-        <span class="accent">{{ t('role') }}</span> <span class="divider">·</span>
-        <span class="accent">{{ t('role_sub') }}</span>
-      </p>
-      <p class="hero__tag">{{ t('tagline') }}</p>
+
+      <p class="hero__role">{{ t('hero.role') }}</p>
+
+      <p class="hero__bio">{{ t('tagline') }}</p>
 
       <div class="hero__cta">
-        <button type="button" @click="downloadCv" class="btn btn--primary">
-          {{ t('download_cv') }} <span aria-hidden="true">↓</span>
+        <a href="#projects" class="btn btn--primary">
+          {{ t('hero.projects_cta') }}
+        </a>
+        <button type="button" class="btn btn--ghost" @click="downloadCv">
+          {{ t('download_cv') }}
         </button>
-        <a href="#ask" class="btn btn--ghost">
-          {{ t('hero.ask_cta') }} <span aria-hidden="true">→</span>
+        <a href="#ask" class="text-link hero__ask-link">
+          {{ t('hero.ask_cta') }}
         </a>
       </div>
 
-      <div class="hero__embed" aria-hidden="true">
-        <div class="hero__embed-label">{{ t('hero.embed_label') }}</div>
-        <div class="hero__embed-vector">
-          <span v-for="n in embedSample" :key="n.i" class="embed-num">{{ n.v }}</span>
-          <span class="embed-num embed-num--dim">…dim 1536</span>
+      <dl class="hero__facts">
+        <div class="hero__fact">
+          <dt>{{ t('hero.current_label') }}</dt>
+          <dd>{{ t('hero.current_value') }}</dd>
         </div>
-      </div>
+        <div class="hero__fact">
+          <dt>{{ t('hero.education_label') }}</dt>
+          <dd>{{ t('hero.education_value') }}</dd>
+        </div>
+      </dl>
     </div>
 
-    <div class="hero__right">
-      <img
-        ref="portraitRef"
-        class="hero__portrait"
-        :src="profile.avatar"
-        :alt="profile.name"
-        width="1042"
-        height="1042"
-        fetchpriority="high"
-      />
-      <div class="hero__caption">
-        <p class="hero__location">{{ t('location') }}</p>
-        <dl class="hero__languages" :aria-label="t('about.languages_title')">
-          <div v-for="language in languages" :key="language.name">
-            <dt>{{ language.name }}</dt>
-            <dd>{{ language.level }}</dd>
-          </div>
-        </dl>
+    <aside class="hero__right">
+      <figure ref="portraitRef" class="portrait-card">
+        <div class="portrait-card__media">
+          <img
+            class="portrait-card__img"
+            :src="profile.avatar"
+            :alt="profile.name"
+            width="1042"
+            height="1042"
+            fetchpriority="high"
+          />
+        </div>
+        <figcaption class="portrait-card__meta">
+          <p class="portrait-card__location">{{ t('location') }}</p>
+          <dl class="portrait-card__languages" :aria-label="t('about.languages_title')">
+            <div v-for="language in languages" :key="language.name">
+              <dt>{{ language.name }}</dt>
+              <dd>{{ language.level }}</dd>
+            </div>
+          </dl>
+        </figcaption>
+      </figure>
+
+      <div class="hero__social">
+        <a :href="profile.social.github" target="_blank" rel="noopener noreferrer" class="hero__social-link">
+          <GithubIcon /> GitHub <span aria-hidden="true">↗</span>
+        </a>
+        <a :href="profile.social.linkedin" target="_blank" rel="noopener noreferrer" class="hero__social-link">
+          <LinkedinIcon /> LinkedIn <span aria-hidden="true">↗</span>
+        </a>
       </div>
-    </div>
+    </aside>
   </section>
 </template>
 
@@ -64,7 +79,8 @@ import { useI18n } from 'vue-i18n'
 import { profile } from '@/data/profile'
 import { useCvPdf } from '@/composables/useCvPdf'
 import { useHeroMotion } from '@/composables/useHeroMotion'
-import NeuralBackground from '@/components/NeuralBackground.vue'
+import GithubIcon from '@/components/icons/Github.vue'
+import LinkedinIcon from '@/components/icons/Linkedin.vue'
 
 const { t, tm } = useI18n()
 const { downloadCv } = useCvPdf()
@@ -72,164 +88,327 @@ const heroRef = ref<HTMLElement>()
 const portraitRef = ref<HTMLElement>()
 const { active: motionActive } = useHeroMotion(heroRef, portraitRef)
 
-const firstName = computed(() => profile.nameShort.split(' ')[0] ?? profile.nameShort)
-const lastName = computed(() => profile.nameShort.split(' ').slice(1).join(' ') || '')
 const languages = computed(() => tm('about.languages') as Array<{ name: string; level: string }>)
-
-const embedSample = computed(() =>
-  Array.from({ length: 6 }, (_, i) => {
-    const seed = (i * 73 + 41) % 199
-    const v = (seed / 100 - 1).toFixed(3)
-    return { i, v: (Number(v) >= 0 ? '+' : '') + v }
-  })
-)
-
 </script>
 
 <style lang="scss" scoped>
 .hero {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 380px;
-  gap: 60px;
-  min-height: calc(100svh - 76px);
+  grid-template-columns: minmax(0, 1.3fr) minmax(300px, 360px);
+  gap: 64px;
   align-items: center;
-  padding-top: 60px;
+  padding-top: 68px;
+  padding-bottom: 84px;
+  min-height: calc(100svh - 72px);
 
-  @media (max-width: $tablet) { grid-template-columns: minmax(0, 1fr) 280px; gap: 28px; }
-  @media (max-width: $mobile) { grid-template-columns: minmax(0, 1fr); min-height: auto; gap: 28px; padding-top: 28px; }
+  @media (max-width: $tablet) {
+    grid-template-columns: minmax(0, 1fr) 290px;
+    gap: 36px;
+    min-height: auto;
+  }
 }
-.hero__left, .hero__right { position: relative; z-index: 1; }
-.hero--paused :deep(*) { animation-play-state: paused !important; }
+
+.hero--paused :deep(*) {
+  animation-play-state: paused !important;
+}
+
 @media (prefers-reduced-motion: no-preference) {
-  .hero__left > * { animation: hero-enter .6s both; }
-  .hero__left > :nth-child(2) { animation-delay: .06s; }
-  .hero__left > :nth-child(3) { animation-delay: .12s; }
-  .hero__left > :nth-child(4) { animation-delay: .18s; }
-  .hero__left > :nth-child(5) { animation-delay: .24s; }
-  .hero__left > :nth-child(6) { animation-delay: .3s; }
-  .hero__right { animation: hero-enter .8s .18s both; }
+  .hero__left > * {
+    animation: hero-fade 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .hero__left > :nth-child(2) { animation-delay: 0.05s; }
+  .hero__left > :nth-child(3) { animation-delay: 0.1s; }
+  .hero__left > :nth-child(4) { animation-delay: 0.15s; }
+  .hero__left > :nth-child(5) { animation-delay: 0.2s; }
+  .hero__left > :nth-child(6) { animation-delay: 0.25s; }
+  .hero__right { animation: hero-fade 0.65s 0.14s cubic-bezier(0.22, 1, 0.36, 1) both; }
 }
-@keyframes hero-enter { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
-.tag {
+
+@keyframes hero-fade {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hero__status {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 6px 12px;
-  border: 1px solid $border;
-  background: rgba($primary, 0.06);
-  font-family: $mono;
-  font-size: 11px;
-  color: $glow;
-  letter-spacing: 0.06em;
-  margin-bottom: 28px;
+  gap: 9px;
+  font-size: 13px;
+  font-weight: 500;
+  color: $muted;
+  margin-bottom: 20px;
 }
-.tag__dot {
-  width: 7px;
-  height: 7px;
+
+.hero__status-dot {
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
-  background: $accent;
-  box-shadow: 0 0 10px $accent;
+  background: $positive;
+  box-shadow: 0 0 0 3px rgba($positive, 0.16);
 }
+
 .hero__name {
-  font-size: clamp(56px, 9vw, 110px);
-  line-height: 0.95;
+  font-family: $font-display;
+  font-size: clamp(46px, 6.8vw, 76px);
+  line-height: 1.02;
   font-weight: 800;
   letter-spacing: -0.04em;
-  margin-bottom: 22px;
-  display: flex;
-  flex-direction: column;
-}
-.hero__name-line {
-  display: block;
-  &--accent {
-    background: linear-gradient(120deg, $primary 0%, $accent 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
+  color: $secondary;
+  margin-bottom: 14px;
 }
 
 .hero__role {
-  font-size: clamp(16px, 2vw, 22px);
-  color: $muted;
-  margin-bottom: 18px;
-}
-.hero__tag {
-  font-size: clamp(16px, 1.4vw, 18px);
-  color: rgba($secondary, 0.78);
-  line-height: 1.75;
-  max-width: 540px;
-  margin-bottom: 28px;
+  font-family: $font-display;
+  font-size: clamp(18px, 2.2vw, 23px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: $primary;
+  margin-bottom: 22px;
 }
 
-.hero__embed {
-  border: 1px dashed $border;
-  padding: 14px 18px;
-  background: rgba($surface, 0.4);
-  margin-top: 24px;
-  max-width: 540px;
+.hero__role-sep {
+  color: $dim;
+  margin: 0 4px;
 }
-.hero__embed-label {
-  font-family: $mono;
-  font-size: 10px;
+
+.hero__bio {
+  font-size: clamp(16px, 1.35vw, 18px);
   color: $muted;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  margin-bottom: 8px;
+  line-height: 1.72;
+  max-width: 56ch;
+  margin-bottom: 30px;
 }
-.hero__embed-vector {
+
+.hero__cta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+}
+
+.hero__ask-link {
+  padding: 0 6px;
+  color: $muted;
+
+  &:hover {
+    color: $secondary;
+  }
+}
+
+.hero__facts {
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 1px solid $border;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 32px;
+  max-width: 560px;
+}
+
+.hero__fact dt {
+  font-size: 12px;
+  color: $dim;
+  margin-bottom: 4px;
+}
+
+.hero__fact dd {
+  font-size: 14px;
+  font-weight: 500;
+  color: $secondary;
+  line-height: 1.45;
+}
+
+.hero__right {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.portrait-card {
+  background: $surface;
+  border: 1px solid $border;
+  border-radius: 16px;
+  overflow: hidden;
+  transform: translate3d(var(--orb-x, 0px), var(--orb-y, 0px), 0);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color $transition-base;
+
+  &:hover {
+    border-color: $border-strong;
+  }
+}
+
+.portrait-card__media {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  background: #0d1020;
+  overflow: hidden;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 18%;
+    background: linear-gradient(to top, rgba($surface, 0.85), transparent);
+    pointer-events: none;
+  }
+}
+
+.portrait-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.portrait-card__meta {
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.portrait-card__location {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: $secondary;
+}
+
+.portrait-card__languages {
   display: flex;
   flex-wrap: wrap;
-  gap: 14px;
-  font-family: $mono;
+  gap: 8px 20px;
+  font-size: 12.5px;
+
+  div {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 6px;
+  }
+
+  dt {
+    color: $dim;
+  }
+
+  dd {
+    color: $accent;
+    font-weight: 500;
+  }
+}
+
+.hero__social {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.hero__social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid $border;
+  background: rgba($surface, 0.75);
   font-size: 13px;
-}
-.embed-num { color: $glow; }
-.embed-num--dim { color: $dim; }
+  font-weight: 500;
+  color: $muted;
+  transition: border-color $transition-fast, color $transition-fast, background-color $transition-fast;
 
-.hero__cta { display: flex; gap: 14px; flex-wrap: wrap; }
+  &:hover {
+    border-color: $border-strong;
+    color: $secondary;
+    background: $elevated;
+  }
 
-.hero__right { display: flex; flex-direction: column; align-items: center; }
-.hero__portrait {
-  display: block;
-  width: 380px;
-  height: 380px;
-  object-fit: cover;
-  border-radius: 50%;
+  :deep(svg) {
+    width: 15px;
+    height: 15px;
+    fill: currentColor;
+  }
 }
-.hero__caption {
-  width: 100%;
-  max-width: 340px;
-  margin-top: 24px;
-  padding-top: 18px;
-  border-top: 1px solid $border;
-  text-align: center;
-}
-.hero__location { margin-bottom: 12px; font-size: 13px; color: rgba($secondary, 0.8); }
-.hero__languages { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px 24px; font-size: 12px; line-height: 1.5; }
-.hero__languages div { display: flex; gap: 6px; }
-.hero__languages dt { color: $muted; }
-.hero__languages dd { color: $accent; }
 
-@media (max-width: $tablet) { .hero__portrait { width: 280px; height: 280px; } }
 @media (max-width: $mobile) {
   .hero {
-    grid-template-columns: minmax(0, 1fr) clamp(80px, 24vw, 140px);
-    grid-template-areas: 'tag tag' 'name portrait' 'role role' 'description description' 'caption caption' 'actions actions';
-    gap: 0 16px;
+    grid-template-columns: minmax(0, 1fr);
+    min-height: auto;
+    gap: 28px;
+    padding-top: 28px;
+    padding-bottom: 52px;
   }
-  .hero__left, .hero__right { display: contents; }
-  .tag { grid-area: tag; justify-self: start; margin-bottom: 24px; }
-  .hero__name { grid-area: name; align-self: center; font-size: clamp(40px, 11.5vw, 68px); margin-bottom: 0; }
-  .hero__role { grid-area: role; margin-top: 20px; }
-  .hero__tag { grid-area: description; margin-bottom: 20px; }
-  .hero__embed { display: none; }
-  .hero__cta { grid-area: actions; display: grid; grid-template-columns: 1fr; gap: 10px; }
-  .hero__cta .btn { justify-content: space-between; }
-  .hero__portrait { grid-area: portrait; align-self: center; width: 100%; height: auto; aspect-ratio: 1; border-radius: 24%; }
-  .hero__caption { grid-area: caption; min-width: 0; max-width: none; margin: 0 0 24px; padding: 0; border: 0; text-align: left; }
-  .hero__location { margin-bottom: 8px; line-height: 1.5; }
-  .hero__languages { justify-content: flex-start; gap: 4px 16px; }
+
+  .hero__right {
+    order: -1;
+    gap: 12px;
+  }
+
+  .portrait-card {
+    display: grid;
+    grid-template-columns: 88px minmax(0, 1fr);
+    align-items: center;
+    border-radius: 14px;
+    padding: 12px;
+    gap: 14px;
+    transform: none;
+  }
+
+  .portrait-card__media {
+    width: 88px;
+    height: 88px;
+    border-radius: 12px;
+
+    &::after {
+      display: none;
+    }
+  }
+
+  .portrait-card__meta {
+    padding: 0;
+    gap: 6px;
+  }
+
+  .hero__social {
+    display: none;
+  }
+
+  .hero__status {
+    margin-bottom: 12px;
+  }
+
+  .hero__name {
+    font-size: clamp(36px, 10vw, 48px);
+    margin-bottom: 10px;
+  }
+
+  .hero__role {
+    font-size: 17px;
+    margin-bottom: 16px;
+  }
+
+  .hero__bio {
+    margin-bottom: 22px;
+  }
+
+  .hero__cta {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .hero__ask-link {
+    justify-content: center;
+    border: 1px solid $border;
+    border-radius: 8px;
+    color: $secondary;
+  }
+
+  .hero__facts {
+    margin-top: 28px;
+    padding-top: 20px;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
 }
 </style>

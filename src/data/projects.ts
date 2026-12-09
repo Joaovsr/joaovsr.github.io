@@ -16,6 +16,14 @@ export const projects: IProject[] = [
     images: ['/projects/hr-platform.webp', '/projects/hr-platform-2.webp']
   },
   {
+    slug: 'tetris_ai',
+    title: 'Tetris AI',
+    technologies: ['React', 'TypeScript', 'OpenAI', 'LM Studio', 'HTML5 Canvas', 'Vite', 'Web Audio API'],
+    status: 'public',
+    repoUrl: 'https://github.com/Joaovsr/tetris',
+    images: ['/projects/tetris-ai.webp']
+  },
+  {
     slug: 'agente_financeiro',
     title: 'Agente Financeiro',
     technologies: ['Python', 'FastAPI', 'PostgreSQL', 'SQLAlchemy', 'Telegram', 'OpenAI'],

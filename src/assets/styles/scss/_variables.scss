@@ -7,20 +7,25 @@ $z-nav: 100;
 $z-overlay: 200;
 
 // ─── Transitions ──────────────────────────────────────────────────────────────
-$transition-fast: 0.15s ease;
-$transition-base: 0.3s ease;
-$transition-slow: 0.6s ease;
+$transition-fast: 0.16s ease;
+$transition-base: 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+$transition-slow: 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 
-// ─── Neural Lab palette ───────────────────────────────────────────────────────
-$bg:        #06070d;
-$surface:   #0d0f1a;
-$elevated:  #141729;
-$primary:   #7c5cff;
-$accent:    #22d3ee;
-$glow:      #b794f6;
-$secondary: #e2e8f0;
-$muted:     rgba(226, 232, 240, 0.68);
-$dim:       rgba(226, 232, 240, 0.55);
-$border:    rgba(124, 92, 255, 0.18);
-$font:      'Inter', sans-serif;
-$mono:      'JetBrains Mono', monospace;
+// ─── Editorial Engineering Palette (Refined Dark) ─────────────────────────────
+$bg:           #0b0d12;
+$surface:      #12151e;
+$elevated:     #191d29;
+$primary:      #6ea8fe;
+$accent:       #d9a05b;
+$glow:         #9ec5fe;
+$positive:     #5cc98f;
+$secondary:    #edf0f5;
+$muted:        #9aa3b2;
+$dim:          #707a8a;
+$border:       rgba(237, 240, 245, 0.09);
+$border-strong: rgba(237, 240, 245, 0.18);
+
+// ─── Typography ───────────────────────────────────────────────────────────────
+$font-display: 'Metropolis', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+$font:         'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+$mono:         'JetBrains Mono', ui-monospace, monospace;

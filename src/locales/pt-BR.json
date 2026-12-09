@@ -12,9 +12,11 @@
   "tagline": "Crio aplicações web, apps mobile e agentes de IA. Trabalho com Python, TypeScript, React, Flutter, FastAPI e NestJS, além de LLMs, RAG e integrações entre sistemas. Atuo da arquitetura ao deploy, com Docker e AWS.",
   "nav": {
     "hero": "Sobre",
+    "projects": "Projetos",
+    "ask": "Pergunte",
+    "now": "Agora",
     "experience": "Experiência",
     "skills": "Skills",
-    "projects": "Projetos",
     "contact": "Contato"
   },
   "about": {
@@ -74,7 +76,11 @@
       "mobile": "Mobile",
       "frontend": "Frontend"
     },
-    "sub": "As tecnologias que uso, organizadas por área."
+    "sub": "As tecnologias que uso no dia a dia. Selecione uma tecnologia para ver em quais projetos ela foi aplicada.",
+    "used_in": "Projetos relacionados",
+    "select_hint": "Clique em qualquer tecnologia abaixo para filtrar os projetos em que ela aparece.",
+    "no_projects": "Aplicada na rotina de engenharia e em entregas privadas fora do catálogo público.",
+    "clear": "Limpar seleção"
   },
   "projects": {
     "title": "Trabalhos selecionados",
@@ -155,6 +161,16 @@
     "image_hint": "Clique na imagem para abrir em tamanho original.",
     "eyebrow": "Portfólio",
     "featured": "Em destaque",
+    "tetris_ai": {
+      "name": "Tetris AI",
+      "category": "Agente de IA / Jogo em Canvas",
+      "summary": "Tetris em React e Canvas com agente de IA jogando em tempo real via OpenAI, LM Studio ou heurística local, com painel ao vivo das decisões.",
+      "description": "Jogo de Tetris em React, TypeScript e HTML5 Canvas com modo de agente autônomo. A IA avalia jogadas candidatas e joga em tempo real com suporte a OpenAI (Decisions e Responses API), modelos locais no LM Studio e heurística offline.",
+      "problem": "Colocar um modelo de linguagem para jogar um jogo em tempo real exige estruturar o estado do tabuleiro, restringir a decisão a jogadas válidas, lidar com latência durante a gravidade ativa e tornar o raciocínio observável.",
+      "solution": "Construí a engine de Tetris (7-bag, hold, ghost piece, áudio sintetizado em Web Audio e controles para teclado e toque) e um controlador de IA que gera jogadas candidatas com métricas de linhas, buracos e altura. Um proxy no servidor Vite conecta OpenAI Decisions, OpenAI Responses e LM Studio, além de um modo heurístico local. A interface exibe o alvo da IA sobre o Canvas e um log em tempo real com confiança, latência, tokens e sequência de ações.",
+      "result": "Jogo jogável manualmente ou em modo autônomo, com testes unitários da engine, da persistência e do pipeline de decisão da IA. Os provedores OpenAI e LM Studio rodam pelo proxy local do Vite; o modo heurístico funciona de forma independente.",
+      "image_alt": "Interface do Tetris AI com a partida em andamento, alvo da IA no tabuleiro e painel de decisões ao vivo"
+    },
     "yt_signals": {
       "name": "YT Signals",
       "category": "Análise de audiência / Projeto pessoal",
@@ -202,10 +218,19 @@
       "solution": "Desenvolvi o backend em FastAPI com PostgreSQL e pgvector, recuperação vetorial e textual, geração com citações validadas e painel de publicação bilíngue. A indexação prepara uma geração candidata antes de substituir o índice ativo.",
       "result": "Pipeline RAG, endpoints de conteúdo e publicação bilíngue disponíveis no ambiente local, com avaliação de recuperação. A integração pública ao portfólio continua em desenvolvimento; a demonstração atual de perguntas ainda usa respostas preparadas."
     },
-    "public_label": "Projeto público"
+    "public_label": "Projeto público",
+    "filter_all": "Todos",
+    "filter_ai": "IA e Agentes",
+    "filter_fullstack": "Full Stack",
+    "filter_mobile_data": "Mobile e Dados",
+    "filter_public": "Código aberto",
+    "more_title": "Mais projetos e protótipos",
+    "count": "{count} projetos"
   },
   "ask": {
     "related_questions": "Perguntas relacionadas",
+    "prompt_title": "Escolha uma pergunta para começar",
+    "prompt_body": "Explore detalhes sobre minha trajetória, arquitetura de agentes de IA, backend, mobile e formação.",
     "q21": "Quem é você e com o que trabalha?",
     "q21_chunk1": "João Vinicius Rodrigues: desenvolvimento web e mobile, do backend ao frontend e ao deploy.",
     "q21_chunk2": "Atuação com agentes de IA, RAG e integrações entre sistemas, apoiada em experiência com suporte e infraestrutura.",
@@ -268,9 +293,9 @@
     "q17_chunk2": "Power BI Embedded e consultas em linguagem natural no Fictor360 AI.",
     "q17_answer": "Na Atalaia, desenvolvi integrações e automações em Python e implantei o Metabase, com modelagem e dashboards para apoiar decisões. Na Fictor, trabalhei com Power BI Embedded e com um agente que transforma perguntas em consultas DAX, conectando os dados às aplicações e às análises de negócio.",
     "q18": "Quais projetos pessoais você já criou?",
-    "q18_chunk1": "YT Signals para analisar comentários do YouTube, Filmoteca TMDB para Android e Agente Financeiro no Telegram, com código público no GitHub.",
+    "q18_chunk1": "Tetris AI em React e Canvas com agente via OpenAI e LM Studio, YT Signals, Filmoteca TMDB para Android e Agente Financeiro no Telegram, com código público no GitHub.",
     "q18_chunk2": "Theo GLPI para suporte de TI e Ask About Me para conteúdo e RAG do portfólio, com integração pública ainda em desenvolvimento.",
-    "q18_answer": "Criei o YT Signals, que organiza comentários do YouTube por temas e sentimentos; a Filmoteca TMDB, um aplicativo Android de filmes; e o Agente Financeiro no Telegram. Também desenvolvo o Theo GLPI, para suporte de TI, e o Ask About Me, backend de conteúdo e RAG deste portfólio. Os cinco têm código público no GitHub e estão em estágios diferentes de desenvolvimento e validação. Os links estão na seção de projetos.",
+    "q18_answer": "Criei o Tetris AI, um jogo em React e Canvas com agente autônomo usando OpenAI, LM Studio e heurística local; o YT Signals, que organiza comentários do YouTube por temas e sentimentos; a Filmoteca TMDB, um aplicativo Android de filmes; e o Agente Financeiro no Telegram. Também desenvolvo o Theo GLPI, para suporte de TI, e o Ask About Me, backend de conteúdo e RAG deste portfólio. Os seis têm código público no GitHub e os links estão na seção de projetos.",
     "q19": "Qual é seu nível de inglês?",
     "q19_chunk1": "Inglês avançado e português nativo.",
     "q19_chunk2": "Disponibilidade para oportunidades remotas, inclusive internacionais.",
@@ -360,10 +385,53 @@
     "projects_cta": "Conheça meus projetos",
     "portrait_note": "Aberto ao trabalho remoto",
     "headline": "Full stack.",
-    "headline_accent": "IA na prática."
+    "headline_accent": "IA na prática.",
+    "current_label": "Atuação atual",
+    "current_value": "Autônomo em IA e Full Stack",
+    "education_label": "Em andamento",
+    "education_value": "MBA em Data Science e IA (USP)"
   },
   "skip_content": "Ir para o conteúdo",
   "navigation": "Navegação principal",
   "change_language": "Read in English",
-  "back_top": "Voltar ao início"
+  "back_top": "Voltar ao início",
+  "now": {
+    "title": "O que estou construindo agora",
+    "sub": "Um recorte do meu foco atual em engenharia, estudos e projetos abertos.",
+    "updated": "Atualizado em 2026",
+    "items": {
+      "building": {
+        "tag": "Produção e arquitetura",
+        "title": "Agentes de IA e escala na AWS",
+        "body": "Atuando remotamente como autônomo na evolução de um agente conversacional de qualificação e conversão de leads (texto e voz) e de uma plataforma de análise de grandes volumes de documentos jurídicos, sobre AWS Lambda e Amazon ECS."
+      },
+      "studying": {
+        "tag": "Formação contínua",
+        "title": "MBA em Data Science, IA e Analytics na USP",
+        "body": "Aprofundando fundamentos estatísticos, benchmarking de LLMs (qualidade, latência e custo) e observabilidade para sistemas de IA aplicados a problemas reais de negócio."
+      },
+      "open_lab": {
+        "tag": "Código aberto",
+        "title": "Projetos públicos em evolução",
+        "body": "Evoluindo o Tetris AI com agentes via OpenAI, LM Studio e painel de decisões ao vivo, refinando o backend bilíngue de RAG do Ask About Me com pgvector e avançando nos fluxos do Theo GLPI e do Agente Financeiro."
+      }
+    }
+  },
+  "command": {
+    "button": "Buscar",
+    "placeholder": "Buscar projetos, tecnologias, seções ou ações...",
+    "empty": "Nenhum resultado encontrado para essa busca.",
+    "hint_nav": "navegar",
+    "hint_select": "abrir",
+    "hint_close": "fechar",
+    "group_actions": "Ações rápidas",
+    "group_sections": "Seções",
+    "group_projects": "Projetos",
+    "action_cv": "Baixar currículo em PDF",
+    "action_email": "Copiar e-mail",
+    "action_email_copied": "E-mail copiado!",
+    "action_lang": "Mudar idioma para English",
+    "action_github": "Abrir GitHub",
+    "action_linkedin": "Abrir LinkedIn"
+  }
 }
