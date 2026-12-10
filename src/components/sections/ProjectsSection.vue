@@ -275,7 +275,7 @@ const FILTERS: Array<{ id: FilterId; labelKey: string }> = [
 const PROJECT_GROUPS: Record<string, Array<Exclude<FilterId, 'all' | 'public'>>> = {
   fictor360_ai: ['ai', 'fullstack'],
   hr_platform: ['ai', 'fullstack'],
-  tetris_ai: ['ai', 'fullstack'],
+  arcade_ai: ['ai', 'fullstack'],
   agente_financeiro: ['ai'],
   super_app: ['fullstack', 'mobile_data'],
   yt_signals: ['ai', 'fullstack'],
@@ -290,7 +290,7 @@ const PROJECT_GROUPS: Record<string, Array<Exclude<FilterId, 'all' | 'public'>>>
 const FEATURED_SLUGS = new Set([
   'fictor360_ai',
   'hr_platform',
-  'tetris_ai',
+  'arcade_ai',
   'yt_signals',
   'candidate_portal',
   'super_app',
@@ -316,7 +316,7 @@ const filterCounts = computed<Record<FilterId, number>>(() => ({
 
 const leadProject = computed(() => projects.find(p => p.slug === 'fictor360_ai') ?? projects[0])
 const featuredVisualProjects = computed(() =>
-  ['hr_platform', 'tetris_ai', 'yt_signals', 'candidate_portal', 'super_app', 'filmoteca_tmdb']
+  ['hr_platform', 'arcade_ai', 'yt_signals', 'candidate_portal', 'super_app', 'filmoteca_tmdb']
     .map(slug => projects.find(p => p.slug === slug))
     .filter((p): p is IProject => Boolean(p))
 )

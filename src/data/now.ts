@@ -6,5 +6,5 @@ export interface INowItem {
 export const nowItems: INowItem[] = [
   { id: 'building' },
   { id: 'studying' },
-  { id: 'open_lab', projectSlugs: ['tetris_ai', 'ask_about_me', 'theo_glpi', 'agente_financeiro'] }
+  { id: 'open_lab', projectSlugs: ['arcade_ai', 'ask_about_me', 'theo_glpi', 'agente_financeiro'] }
 ]

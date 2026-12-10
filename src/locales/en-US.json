@@ -161,15 +161,15 @@
     "image_hint": "Click an image to view it at its original size.",
     "eyebrow": "Portfolio",
     "featured": "Featured project",
-    "tetris_ai": {
-      "name": "Tetris AI",
-      "category": "AI agent / Canvas game",
-      "summary": "Tetris built with React and Canvas featuring a real-time AI player powered by OpenAI, LM Studio or a local heuristic, with a live decision log.",
-      "description": "A Tetris game built with React, TypeScript and HTML5 Canvas featuring an autonomous AI player. The agent evaluates legal candidate moves and plays in real time using OpenAI (Decisions and Responses API), local LM Studio models or an offline heuristic.",
-      "problem": "Having a language model play a real-time game requires structuring the board state, constraining decisions to legal placements, handling latency under active gravity and making the agent's choices observable.",
-      "solution": "I built the Tetris engine (7-bag randomizer, hold, ghost piece, synthesized Web Audio and keyboard/touch controls) and an AI controller that generates candidate moves scored by line clears, holes and stack height. A Vite server proxy connects OpenAI Decisions, OpenAI Responses and LM Studio alongside a local heuristic solver. The UI renders the AI target overlay on the Canvas and a live panel with confidence scores, latency, token usage and action sequences.",
-      "result": "Playable manually or autonomously, backed by unit tests for the engine, persistence and AI decision pipeline. OpenAI and LM Studio providers run through the local Vite proxy, while the local heuristic runs standalone.",
-      "image_alt": "Tetris AI interface showing an active match, AI target overlay on the board and the live decision log panel"
+    "arcade_ai": {
+      "name": "Arcade AI",
+      "category": "Game platform / AI agents",
+      "summary": "A React and Canvas arcade with Tetris, Snake and Breakout playable manually or by real-time AI agents via OpenAI, LM Studio or a local heuristic.",
+      "description": "An arcade platform built with React, TypeScript and HTML5 Canvas featuring classic games (Tetris, Snake and Breakout) with a real-time autonomous AI mode. Each game uses a tailored move planner supporting OpenAI (Decisions and Responses API), local LM Studio models, an offline heuristic and a live decision panel.",
+      "problem": "Having language models play different real-time arcade classics requires adapting the decision space per game, handling latency under continuous gameplay and making the agent's reasoning observable on the board.",
+      "solution": "I expanded the initial Tetris engine into a multi-game platform with a home catalog, quick game switching, procedural Web Audio and keyboard/touch controls. I built game-specific planners: piece-by-piece evaluation for Tetris, full-route path planning for Snake and predictive trajectory aiming for Breakout. A Vite server proxy connects OpenAI Decisions, OpenAI Responses and LM Studio alongside a local heuristic solver, rendering Canvas target overlays and a live log of confidence, latency and token usage.",
+      "result": "A catalog with Tetris, Snake and Breakout playable manually or autonomously with live AI inspection, backed by unit tests and upcoming titles planned (Pong, 2048 and Space Invaders). OpenAI and LM Studio run through the local Vite proxy, while the local heuristic runs standalone.",
+      "image_alt": "Arcade AI interface showing the game catalog and live AI agents playing Tetris, Snake and Breakout"
     },
     "yt_signals": {
       "name": "YT Signals",
@@ -293,9 +293,9 @@
     "q17_chunk2": "Power BI Embedded and natural language queries in Fictor360 AI.",
     "q17_answer": "At Atalaia, I built Python integrations and automations and deployed Metabase with analytical models and dashboards to support decisions. At Fictor, I worked with Power BI Embedded and an agent that turns questions into DAX queries, connecting data with applications and business analysis.",
     "q18": "What personal projects have you built?",
-    "q18_chunk1": "Tetris AI in React and Canvas with an OpenAI and LM Studio agent, YT Signals, Filmoteca TMDB for Android and Agente Financeiro for Telegram, with public source code on GitHub.",
+    "q18_chunk1": "Arcade AI in React and Canvas with OpenAI and LM Studio agents playing Tetris, Snake and Breakout, YT Signals, Filmoteca TMDB for Android and Agente Financeiro for Telegram, with public source code on GitHub.",
     "q18_chunk2": "Theo GLPI for IT support and Ask About Me for portfolio content and RAG, with public integration still in development.",
-    "q18_answer": "I built Tetris AI, a React and Canvas game with an autonomous agent powered by OpenAI, LM Studio and a local heuristic; YT Signals to organize YouTube comments by topic and sentiment; Filmoteca TMDB as an Android movie application; and Agente Financeiro for Telegram. I also develop Theo GLPI for IT support and Ask About Me, the content and RAG backend for this portfolio. All six have public source code on GitHub, and the links are in the projects section.",
+    "q18_answer": "I built Arcade AI, a React and Canvas platform with Tetris, Snake and Breakout played by autonomous agents powered by OpenAI, LM Studio and a local heuristic; YT Signals to organize YouTube comments by topic and sentiment; Filmoteca TMDB as an Android movie application; and Agente Financeiro for Telegram. I also develop Theo GLPI for IT support and Ask About Me, the content and RAG backend for this portfolio. All six have public source code on GitHub, and the links are in the projects section.",
     "q19": "What is your English proficiency?",
     "q19_chunk1": "Advanced English and native Portuguese.",
     "q19_chunk2": "Open to remote opportunities, including international roles.",
@@ -413,7 +413,7 @@
       "open_lab": {
         "tag": "Open source",
         "title": "Public projects in progress",
-        "body": "Evolving Tetris AI with OpenAI and LM Studio agents and a live decision panel, refining the bilingual Ask About Me RAG backend with pgvector, and advancing Theo GLPI and Agente Financeiro flows."
+        "body": "Expanding Arcade AI (Tetris, Snake and Breakout) with OpenAI and LM Studio agents and a live decision panel, refining the bilingual Ask About Me RAG backend with pgvector, and advancing Theo GLPI and Agente Financeiro flows."
       }
     }
   },
