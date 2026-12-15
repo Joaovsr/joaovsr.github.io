@@ -82,6 +82,10 @@
     "no_projects": "Used in daily engineering work and private deliveries outside the showcase.",
     "clear": "Clear selection"
   },
+  "projectDetail": {
+    "fit": "Fit image to window",
+    "show": "Show image {number} of {count}"
+  },
   "projects": {
     "title": "Projects",
     "private_label": "Private project",
@@ -92,7 +96,7 @@
       "description": "An internal app for Fictor Alimentos that brings together vehicle reservations, hotel bookings, announcements and dashboards. I built the mobile and web interfaces and backend, with corporate authentication and module-level permissions.",
       "problem": "Vehicle reservations lived in spreadsheets, announcements in emails and business metrics in separate portals. Hotel bookings were handled by phone.",
       "solution": "I built InCubo with Flutter, React and NestJS, integrating Azure AD login, module-level permissions, Firebase and RabbitMQ notifications, AI-assisted reservation validation and Power BI dashboards. It runs on Kubernetes with Azure DevOps deployment.",
-      "result": "The app was adopted across the group and replaced four separate systems. The project reported around 40% fewer operational IT requests.",
+      "result": "Teams can now book vehicles and accommodation in the app without relying on spreadsheets or phone calls.",
       "name": "InCubo",
       "category": "Corporate app / Fictor Alimentos",
       "image_alt": "Internal announcements screen in the InCubo mobile app",
@@ -124,7 +128,7 @@
       "description": "An agent that takes natural language questions, generates DAX queries and accesses Power BI semantic models. Answers stream back alongside the queried data.",
       "problem": "For deeper analysis, managers depended on someone who knew DAX and the structure of their Power BI models.",
       "solution": "I connected the agent to Power BI through MCP, exposing tables, measures and relationships as context. The flow generates and validates DAX before execution. I used LangChain, LangGraph and Azure OpenAI, with WebSocket streaming and example question-query pairs to guide generation.",
-      "result": "Users can ask a question and receive data with a chart without writing DAX. The conversation sits alongside the dashboard during analysis.",
+      "result": "Managers can check the data behind each answer and continue their analysis without leaving the dashboard.",
       "name": "Fictor360 AI",
       "category": "AI agent / Data analysis",
       "image_alt": "Fictor360 conversational agent alongside a dashboard",
@@ -145,7 +149,7 @@
       "description": "Python pipelines for extracting, transforming and loading internal data. I deployed Metabase so managers could access their metrics, with dashboards and consolidation in Power BI.",
       "problem": "ERP systems, spreadsheets and APIs supplied inconsistent formats. Consolidation was manual, and managers depended on IT to retrieve metrics.",
       "solution": "I automated extraction and transformation with Python and Pandas, deployed Metabase and connected dashboards to Power BI for company reporting.",
-      "result": "More than ten automated dashboards run daily. Managers access their metrics without asking IT for each query.",
+      "result": "Managers can check metrics updated daily without asking IT to run each analysis.",
       "name": "Data pipelines",
       "category": "Automation / Business intelligence",
       "image_alt": "Illustrative diagram of a Python data pipeline",
@@ -170,7 +174,7 @@
       "description": "An arcade platform built with React, TypeScript and HTML5 Canvas featuring classic games (Tetris, Snake and Breakout) with a real-time autonomous AI mode. Each game uses a tailored move planner supporting OpenAI (Decisions and Responses API), local LM Studio models, an offline heuristic and a live decision panel.",
       "problem": "Having language models play different real-time arcade classics requires adapting the decision space per game, handling latency under continuous gameplay and making the agent's reasoning observable on the board.",
       "solution": "I expanded the initial Tetris engine into a multi-game platform with a home catalog, quick game switching, procedural Web Audio and keyboard/touch controls. I built game-specific planners: piece-by-piece evaluation for Tetris, full-route path planning for Snake and predictive trajectory aiming for Breakout. A Vite server proxy connects OpenAI Decisions, OpenAI Responses and LM Studio alongside a local heuristic solver, rendering Canvas target overlays and a live log of confidence, latency and token usage.",
-      "result": "A catalog with Tetris, Snake and Breakout playable manually or autonomously with live AI inspection, backed by unit tests and upcoming titles planned (Pong, 2048 and Space Invaders). OpenAI and LM Studio run through the local Vite proxy, while the local heuristic runs standalone.",
+      "result": "In Tetris, Snake and Breakout, players can see the target of each move and test the agent even without connecting to an AI service.",
       "image_alt": "Arcade AI interface showing the game catalog and live AI agents playing Tetris, Snake and Breakout",
       "cover_alt": "A game of Breakout alongside the AI agent’s live decisions"
     },
