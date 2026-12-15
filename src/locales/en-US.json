@@ -378,19 +378,12 @@
     "footer": "Built with Vue 3, TypeScript and SCSS"
   },
   "hero": {
-    "ask_cta": "Ask about me",
-    "tag": "AI · BACKEND · DATA",
-    "embed_label": "embedding vector · semantic representation",
-    "intro": "Software development portfolio",
-    "role": "Full stack developer, putting AI to work.",
-    "projects_cta": "Explore my work",
-    "portrait_note": "Open to remote work",
-    "headline": "Full stack.",
-    "headline_accent": "AI in practice.",
-    "current_label": "Current focus",
-    "current_value": "Self-employed in AI & Full Stack",
-    "education_label": "Currently studying",
-    "education_value": "MBA in Data Science & AI (USP)"
+    "role": "Full-stack developer and AI engineer",
+    "status": "Freelance · Open to remote work",
+    "bio": "I build web and mobile apps and AI agents that help teams query data and automate workflows.",
+    "projects_cta": "View projects",
+    "cv_cta": "CV",
+    "ask_cta": "Ask about me"
   },
   "skip_content": "Skip to content",
   "navigation": "Main navigation",

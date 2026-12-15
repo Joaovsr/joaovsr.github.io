@@ -378,19 +378,12 @@
     "footer": "Desenvolvido com Vue 3, TypeScript e SCSS"
   },
   "hero": {
-    "ask_cta": "Pergunte sobre mim",
-    "tag": "AI · BACKEND · DATA",
-    "embed_label": "vetor de embedding · representação semântica",
-    "intro": "Portfólio de desenvolvimento",
-    "role": "Desenvolvedor full stack, com IA na prática.",
-    "projects_cta": "Conheça meus projetos",
-    "portrait_note": "Aberto ao trabalho remoto",
-    "headline": "Full stack.",
-    "headline_accent": "IA na prática.",
-    "current_label": "Atuação atual",
-    "current_value": "Autônomo em IA e Full Stack",
-    "education_label": "Em andamento",
-    "education_value": "MBA em Data Science e IA (USP)"
+    "role": "Desenvolvedor full stack e engenheiro de IA",
+    "status": "Autônomo · Aberto a vagas remotas",
+    "bio": "Crio aplicações web e mobile e agentes de IA que ajudam equipes a consultar dados e automatizar processos.",
+    "projects_cta": "Ver projetos",
+    "cv_cta": "Currículo",
+    "ask_cta": "Pergunte sobre mim"
   },
   "skip_content": "Ir para o conteúdo",
   "navigation": "Navegação principal",
