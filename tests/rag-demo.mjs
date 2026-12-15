@@ -39,7 +39,7 @@ const i18n = createI18n({ legacy: false, locale: 'pt-BR', messages })
 const renderer = createRenderer({
   createComment: () => ({}), insert() {}, remove() {}, parentNode: () => null, nextSibling: () => null
 })
-const media = { matches: true }
+const media = { matches: false }
 globalThis.window = { matchMedia: () => media }
 const originalSetTimeout = globalThis.setTimeout
 const originalClearTimeout = globalThis.clearTimeout
@@ -52,9 +52,26 @@ const app = renderer.createApp({ setup() { demo = useRagDemoSimulation(); return
 app.use(i18n)
 app.mount({})
 
+function checkExample() {
+  const example = questionById.get('q21')
+  assert.equal(demo.isExample.value, true)
+  assert.equal(demo.current.value.id, example.id)
+  assert.equal(demo.displayAnswer.value, i18n.global.t(example.answerKey))
+  assert.equal(demo.askChunks.value[0].text, i18n.global.t(example.chunks[0].textKey))
+  assert.deepEqual(demo.suggestions.value.map(item => item.id), ['q23', 'q9', 'q25'])
+  assert.equal(demo.announcement.value, '', 'The example is not a live response')
+  assert.equal(demo.askLoading.value, false)
+  assert.equal(timers.size, 0, 'The example starts without animation')
+}
+
+checkExample()
+assert.equal(demo.questions.length, 26)
+media.matches = true
+
 for (const locale of Object.keys(messages)) {
   i18n.global.locale.value = locale
   await nextTick()
+  checkExample()
   for (const node of ragPipeline) {
     assert.notEqual(i18n.global.t(node.labelKey), node.labelKey, 'Every pipeline label must be translated')
   }
@@ -68,6 +85,12 @@ for (const locale of Object.keys(messages)) {
     assert.notEqual(i18n.global.t(question.answerKey), question.answerKey, 'Every answer must be translated')
     await demo.ask(index)
     assert.equal(demo.askIndex.value, index)
+    assert.equal(demo.isExample.value, false)
+    assert.equal(demo.current.value.id, question.id)
+    assert.equal(demo.displayAnswer.value, i18n.global.t(question.answerKey))
+    assert.equal(demo.announcement.value, demo.displayAnswer.value)
+    assert.equal(demo.suggestions.value.length, 3)
+    assert.deepEqual(demo.suggestions.value.map(item => item.id), question.relatedIds.slice(0, 3))
     assert.equal(demo.askLoading.value, false)
     assert.equal(demo.pipeStep.value, 5)
     assert.equal(demo.askAnswer.value, i18n.global.t(question.answerKey))
@@ -79,6 +102,10 @@ for (const locale of Object.keys(messages)) {
     assert.equal(timers.size, 0, 'Reduced motion skips simulated delays and typing')
   }
 }
+const followUp = demo.suggestions.value[0]
+await demo.ask(followUp.index)
+assert.equal(demo.current.value.id, followUp.id)
+assert.equal(demo.displayAnswer.value, i18n.global.t(followUp.answerKey))
 const previousIndex = demo.askIndex.value
 await demo.ask(-1)
 await demo.ask(ragQuestions.length)
@@ -86,6 +113,8 @@ assert.equal(demo.askIndex.value, previousIndex, 'Invalid selections preserve th
 
 media.matches = false
 const streaming = demo.ask(0)
+assert.equal(demo.displayAnswer.value, '', 'The previous answer is removed immediately')
+assert.equal(demo.announcement.value, i18n.global.t('ask.loading'))
 assert.equal(demo.askLoading.value, true)
 await demo.ask(1)
 assert.equal(demo.askIndex.value, 0, 'A second request cannot interrupt the current one')
@@ -95,11 +124,16 @@ while (timers.size && ticks++ < 1000) {
   timers.delete(id)
   callback()
   await Promise.resolve()
+  if (demo.askLoading.value) {
+    assert.equal(demo.announcement.value, i18n.global.t('ask.loading'), 'Partial text stays out of the live region')
+  }
 }
 assert.ok(ticks < 1000, 'The response must finish')
 await streaming
 assert.equal(demo.askAnswer.value, i18n.global.t(ragQuestions[0].answerKey), 'Streaming preserves the complete answer')
 assert.equal(demo.askLoading.value, false)
+
+assert.equal(demo.announcement.value, demo.askAnswer.value, 'Announce the complete answer once')
 
 const cancelled = demo.ask(1)
 i18n.global.locale.value = 'pt-BR'
@@ -110,6 +144,7 @@ assert.equal(demo.askIndex.value, null)
 assert.equal(demo.askAnswer.value, '')
 assert.equal(demo.askLoading.value, false)
 
+checkExample()
 const unmounted = demo.ask(2)
 app.unmount()
 await unmounted
