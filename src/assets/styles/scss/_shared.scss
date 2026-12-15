@@ -2,6 +2,8 @@
 // styles can rely on a cohesive editorial grid, controls, and motion rules.
 
 :root {
+  --top-height: 73px;
+  scroll-padding-top: var(--top-height);
   --gutter: #{$space-48};
 
   @media (max-width: $tablet) {
@@ -21,7 +23,6 @@
   max-width: $content-width;
   margin: 0 auto;
   padding: $space-64 var(--gutter);
-  scroll-margin-top: 84px;
   position: relative;
 
   & + & {

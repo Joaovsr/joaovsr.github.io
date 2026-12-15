@@ -1,5 +1,5 @@
 <template>
-  <section class="section edu" aria-labelledby="education-title">
+  <section id="education" class="section edu" aria-labelledby="education-title">
     <div class="section__head">
       <h2 id="education-title" class="section__title">{{ t('education.title') }}</h2>
     </div>
@@ -15,6 +15,7 @@
           </div>
           <h3 class="edu-item__deg">{{ t(`education.${edu.slug}.degree`) }}</h3>
           <p class="edu-item__inst">{{ edu.institution }}</p>
+          <p v-if="te(`education.${edu.slug}.focus`)">{{ t(`education.${edu.slug}.focus`) }}</p>
         </article>
       </div>
 
@@ -36,7 +37,7 @@ import { useI18n } from 'vue-i18n'
 import { education, certifications } from '@/data/education'
 import { formatDate } from '@/utils/portfolio'
 
-const { t, locale } = useI18n()
+const { t, te, locale } = useI18n()
 </script>
 
 <style lang="scss" scoped>

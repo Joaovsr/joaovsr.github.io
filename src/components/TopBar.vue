@@ -1,5 +1,5 @@
 <template>
-  <header class="top">
+  <header ref="header" class="top">
     <div class="top__inner">
       <a href="#hero" class="top__brand" :aria-label="profile.name">
         <span class="top__mark" aria-hidden="true">JV</span>
@@ -8,12 +8,12 @@
 
       <nav class="top__nav" :aria-label="t('navigation')">
         <a
-          v-for="(s, i) in NAV_SECTIONS"
+          v-for="s in NAV_SECTIONS"
           :key="s"
           :href="`#${s}`"
           class="top__link"
-          :class="{ active: activeIdx === i }"
-          :aria-current="activeIdx === i ? 'location' : undefined"
+          :class="{ active: activeSection === s }"
+          :aria-current="activeSection === s ? 'location' : undefined"
         >
           {{ t(`nav.${s}`) }}
         </a>
@@ -24,7 +24,7 @@
           type="button"
           class="cmd-trigger"
           :aria-label="`${t('command.button')} (Cmd+K)`"
-          @click="emit('open-command')"
+          @click="openCommand"
         >
           <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
             <circle cx="9" cy="9" r="6" />
@@ -34,7 +34,7 @@
           <kbd class="cmd-trigger__kbd">⌘K</kbd>
         </button>
 
-        <details ref="mobileNav" class="top__mobile-nav" @keydown.esc.prevent="closeMobileNav">
+        <details ref="mobileNav" class="top__mobile-nav" @keydown.esc.prevent="closeMobileNav" @focusout="onMenuFocusOut">
           <summary :aria-label="t('navigation')">
             <span>Menu</span>
             <svg class="top__menu-icon" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
@@ -43,11 +43,11 @@
           </summary>
           <nav :aria-label="t('navigation')">
             <a
-              v-for="(s, i) in NAV_SECTIONS"
+              v-for="s in NAV_SECTIONS"
               :key="s"
               :href="`#${s}`"
-              :class="{ active: activeIdx === i }"
-              :aria-current="activeIdx === i ? 'location' : undefined"
+              :class="{ active: activeSection === s }"
+              :aria-current="activeSection === s ? 'location' : undefined"
               @click="mobileNav?.removeAttribute('open')"
             >
               {{ t(`nav.${s}`) }}
@@ -66,45 +66,77 @@
 </template>
 
 <script lang="ts" setup>
-import { onMounted, onUnmounted, ref } from 'vue'
+import { nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
+import { NAV_SECTIONS } from '@/data/navigation'
 import { useI18n } from 'vue-i18n'
 import { profile } from '@/data/profile'
 import { toggleLocale } from '@/plugins/i18n'
 
 const emit = defineEmits<{ (e: 'open-command'): void }>()
 
-const NAV_SECTIONS = ['hero', 'projects', 'ask', 'experience', 'skills', 'contact'] as const
-
 const { t, locale } = useI18n()
-const activeIdx = ref(0)
+const header = ref<HTMLElement>()
+const activeSection = ref<typeof NAV_SECTIONS[number]>('hero')
 const mobileNav = ref<HTMLDetailsElement>()
+
+function openCommand(event: MouseEvent) {
+  // Safari does not focus buttons on pointer activation.
+  if (event.currentTarget instanceof HTMLButtonElement) event.currentTarget.focus({ preventScroll: true })
+  emit('open-command')
+}
 
 function closeMobileNav() {
   mobileNav.value?.removeAttribute('open')
   mobileNav.value?.querySelector('summary')?.focus()
 }
 
-let observer: IntersectionObserver | null = null
+function onMenuFocusOut(event: FocusEvent) {
+  if (event.relatedTarget instanceof Node && !mobileNav.value?.contains(event.relatedTarget)) {
+    mobileNav.value?.removeAttribute('open')
+  }
+}
+
+let observer: ResizeObserver
+let headerHeight = 0
+
+function updateActiveSection() {
+  // The last section can be too short to reach the top of the viewport.
+  const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1
+  let current: typeof activeSection.value = 'hero'
+  for (const id of NAV_SECTIONS) {
+    const section = document.getElementById(id)
+    if (!section || section.getBoundingClientRect().top > headerHeight + 32) break
+    current = id
+  }
+  activeSection.value = atEnd ? 'contact' : current
+}
+
+function measureHeader() {
+  headerHeight = header.value!.offsetHeight
+  document.documentElement.style.setProperty('--top-height', headerHeight + 'px')
+  updateActiveSection()
+}
 
 onMounted(() => {
-  observer = new IntersectionObserver(
-    entries => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue
-        const idx = NAV_SECTIONS.findIndex(id => id === entry.target.id)
-        if (idx !== -1) activeIdx.value = idx
-      }
-    },
-    { threshold: 0, rootMargin: '-40% 0px -50% 0px' }
-  )
-  for (const id of NAV_SECTIONS) {
-    const el = document.getElementById(id)
-    if (el) observer.observe(el)
-  }
+  measureHeader()
+  observer = new ResizeObserver(measureHeader)
+  observer.observe(header.value!)
+  window.addEventListener('scroll', updateActiveSection, { passive: true })
 })
 
 onUnmounted(() => {
-  observer?.disconnect()
+  observer.disconnect()
+  window.removeEventListener('scroll', updateActiveSection)
+  document.documentElement.style.removeProperty('--top-height')
+})
+
+// Translated text above the viewport can change the current section's offset.
+watch(locale, async () => {
+  const section = document.getElementById(activeSection.value)
+  if (!section) return
+  const top = section.getBoundingClientRect().top
+  await nextTick()
+  window.scrollBy({ top: section.getBoundingClientRect().top - top, behavior: 'instant' })
 })
 </script>
 
@@ -126,10 +158,10 @@ onUnmounted(() => {
   min-height: 72px;
   margin: 0 auto;
   padding: $space-12 var(--gutter);
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  display: flex;
+  justify-content: space-between;
   align-items: center;
-  gap: 20px;
+  gap: $space-12;
 }
 
 .top__brand {
@@ -151,7 +183,7 @@ onUnmounted(() => {
   background: $elevated;
   border: 1px solid $border-strong;
   font-family: $font-display;
-  font-size: 12px;
+  font-size: $type-meta;
   font-weight: 700;
   letter-spacing: -0.02em;
   color: $secondary;
@@ -169,7 +201,6 @@ onUnmounted(() => {
   display: flex;
   align-items: center;
   gap: 2px;
-  justify-self: center;
 }
 
 .top__link {
@@ -179,9 +210,9 @@ onUnmounted(() => {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  padding: 8px 12px;
+  padding: $space-8;
   border-radius: 7px;
-  font-size: 13.5px;
+  font-size: $type-meta;
   font-weight: 500;
   color: $muted;
   transition: color $transition-fast, background-color $transition-fast;
@@ -200,7 +231,6 @@ onUnmounted(() => {
 .top__actions {
   display: flex;
   align-items: center;
-  justify-self: end;
   gap: 8px;
 }
 
@@ -214,7 +244,7 @@ onUnmounted(() => {
   border: 1px solid $border;
   background: rgba($surface, 0.8);
   color: $muted;
-  font-size: 12.5px;
+  font-size: $type-meta;
   transition: border-color $transition-fast, color $transition-fast, background-color $transition-fast;
 
   &:hover {
@@ -226,7 +256,7 @@ onUnmounted(() => {
 
 .cmd-trigger__kbd {
   font-family: $mono;
-  font-size: 10.5px;
+  font-size: $type-meta;
   color: $dim;
   padding: 1px 5px;
   border-radius: 4px;
@@ -243,7 +273,7 @@ onUnmounted(() => {
   align-items: center;
   gap: 6px;
   font-family: $mono;
-  font-size: 11px;
+  font-size: $type-meta;
   color: $dim;
   border: 1px solid $border;
   border-radius: 7px;
@@ -268,26 +298,8 @@ onUnmounted(() => {
   color: $dim;
 }
 
-@media (max-width: $tablet) {
+@media (max-width: 1140px) {
   .top__inner {
-    grid-template-columns: auto 1fr auto;
-    gap: 12px;
-  }
-
-  .top__link {
-    padding-inline: 9px;
-    font-size: 12.5px;
-  }
-
-  .cmd-trigger__label {
-    display: none;
-  }
-}
-
-@media (max-width: $mobile) {
-  .top__inner {
-    display: flex;
-    justify-content: space-between;
     gap: 10px;
     min-height: 68px;
     padding-block: 10px;
@@ -303,7 +315,7 @@ onUnmounted(() => {
     padding: 10px;
   }
 
-  .cmd-trigger__kbd {
+  .cmd-trigger__label, .cmd-trigger__kbd {
     display: none;
   }
 
@@ -321,7 +333,7 @@ onUnmounted(() => {
     border: 1px solid $border;
     border-radius: 7px;
     background: $surface;
-    font-size: 13px;
+    font-size: $type-meta;
     color: $secondary;
     cursor: pointer;
     list-style: none;
@@ -335,6 +347,9 @@ onUnmounted(() => {
     position: absolute;
     top: calc(100% + 6px);
     inset-inline: var(--gutter);
+    max-height: calc(100dvh - var(--top-height) - 16px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
     display: grid;
     gap: 2px;
     padding: 8px;
@@ -371,7 +386,7 @@ onUnmounted(() => {
   }
 }
 
-@media (max-width: 400px) {
+@media (max-width: 460px) {
   .top__name {
     font-size: 14px;
   }

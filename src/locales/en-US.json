@@ -13,10 +13,10 @@
   "nav": {
     "hero": "About",
     "projects": "Projects",
-    "ask": "Ask",
-    "now": "Now",
     "experience": "Experience",
+    "ask": "Ask",
     "skills": "Skills",
+    "education": "Education",
     "contact": "Contact"
   },
   "about": {
@@ -357,7 +357,8 @@
     "ongoing": "Ongoing",
     "in_progress": "In progress",
     "usp": {
-      "degree": "Lato Sensu Postgraduate MBA in Data Science, Artificial Intelligence and Analytics"
+      "degree": "Lato Sensu Postgraduate MBA in Data Science, Artificial Intelligence and Analytics",
+      "focus": "Deepening statistical foundations, LLM benchmarking (quality, latency and cost) and observability practices for applied AI systems in production."
     },
     "estacio": {
       "degree": "Information Technology Management"
@@ -395,28 +396,6 @@
   "navigation": "Main navigation",
   "change_language": "Ler em português",
   "back_top": "Back to top",
-  "now": {
-    "title": "What I am building now",
-    "sub": "A snapshot of my current focus across engineering work, studies and open-source projects.",
-    "updated": "Updated in 2026",
-    "items": {
-      "building": {
-        "tag": "Production & architecture",
-        "title": "AI agents and AWS scale",
-        "body": "Working remotely as a self-employed engineer evolving a conversational lead qualification agent (text and voice) and a large-scale legal document analysis platform on AWS Lambda and Amazon ECS."
-      },
-      "studying": {
-        "tag": "Continuous learning",
-        "title": "MBA in Data Science, AI & Analytics at USP",
-        "body": "Deepening statistical foundations, LLM benchmarking (quality, latency and cost) and observability practices for applied AI systems in production."
-      },
-      "open_lab": {
-        "tag": "Open source",
-        "title": "Public projects in progress",
-        "body": "Expanding Arcade AI (Tetris, Snake and Breakout) with OpenAI and LM Studio agents and a live decision panel, refining the bilingual Ask About Me RAG backend with pgvector, and advancing Theo GLPI and Agente Financeiro flows."
-      }
-    }
-  },
   "command": {
     "button": "Search",
     "placeholder": "Search projects, technologies, sections or actions...",

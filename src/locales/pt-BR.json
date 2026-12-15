@@ -13,10 +13,10 @@
   "nav": {
     "hero": "Sobre",
     "projects": "Projetos",
-    "ask": "Pergunte",
-    "now": "Agora",
     "experience": "Experiência",
-    "skills": "Skills",
+    "ask": "Pergunte",
+    "skills": "Especialidades",
+    "education": "Formação",
     "contact": "Contato"
   },
   "about": {
@@ -67,7 +67,7 @@
     "eyebrow": "Trajetória"
   },
   "skills": {
-    "title": "Ferramentas de trabalho",
+    "title": "Especialidades",
     "categories": {
       "ai": "IA",
       "backend": "Backend",
@@ -357,7 +357,8 @@
     "ongoing": "Em andamento",
     "in_progress": "Em progresso",
     "usp": {
-      "degree": "Pós-graduação Lato Sensu - MBA em Data Science, Inteligência Artificial e Analytics"
+      "degree": "Pós-graduação Lato Sensu - MBA em Data Science, Inteligência Artificial e Analytics",
+      "focus": "Aprofundando fundamentos estatísticos, benchmarking de LLMs (qualidade, latência e custo) e observabilidade para sistemas de IA aplicados a problemas reais de negócio."
     },
     "estacio": {
       "degree": "Gestão da Tecnologia da Informação"
@@ -395,28 +396,6 @@
   "navigation": "Navegação principal",
   "change_language": "Read in English",
   "back_top": "Voltar ao início",
-  "now": {
-    "title": "O que estou construindo agora",
-    "sub": "Um recorte do meu foco atual em engenharia, estudos e projetos abertos.",
-    "updated": "Atualizado em 2026",
-    "items": {
-      "building": {
-        "tag": "Produção e arquitetura",
-        "title": "Agentes de IA e escala na AWS",
-        "body": "Atuando remotamente como autônomo na evolução de um agente conversacional de qualificação e conversão de leads (texto e voz) e de uma plataforma de análise de grandes volumes de documentos jurídicos, sobre AWS Lambda e Amazon ECS."
-      },
-      "studying": {
-        "tag": "Formação contínua",
-        "title": "MBA em Data Science, IA e Analytics na USP",
-        "body": "Aprofundando fundamentos estatísticos, benchmarking de LLMs (qualidade, latência e custo) e observabilidade para sistemas de IA aplicados a problemas reais de negócio."
-      },
-      "open_lab": {
-        "tag": "Código aberto",
-        "title": "Projetos públicos em evolução",
-        "body": "Expandindo o Arcade AI (Tetris, Snake e Breakout) com agentes via OpenAI, LM Studio e painel de decisões ao vivo, refinando o backend bilíngue de RAG do Ask About Me com pgvector e avançando nos fluxos do Theo GLPI e do Agente Financeiro."
-      }
-    }
-  },
   "command": {
     "button": "Buscar",
     "placeholder": "Buscar projetos, tecnologias, seções ou ações...",
