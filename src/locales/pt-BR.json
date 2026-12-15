@@ -86,12 +86,15 @@
       "data": "Dados",
       "devops": "DevOps / Infra",
       "mobile": "Mobile",
-      "frontend": "Frontend"
+      "frontend": "Frontend",
+      "interfaces": "Interfaces",
+      "infrastructure": "Infraestrutura e dados"
     },
     "sub": "As tecnologias que uso no dia a dia. Selecione uma tecnologia para ver em quais projetos ela foi aplicada.",
-    "used_in": "Projetos relacionados",
-    "select_hint": "Clique em qualquer tecnologia abaixo para filtrar os projetos em que ela aparece.",
-    "no_projects": "Aplicada na rotina de engenharia e em entregas privadas fora do catálogo público.",
+    "all": "Todas as tecnologias ({count})",
+    "highlights": "Mostrar destaques",
+    "count": "{name}, {count} projeto | {name}, {count} projetos",
+    "used_in": "Projetos com {name}",
     "clear": "Limpar seleção"
   },
   "projectDetail": {

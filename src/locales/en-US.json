@@ -86,12 +86,15 @@
       "data": "Data",
       "devops": "DevOps / Infra",
       "mobile": "Mobile",
-      "frontend": "Frontend"
+      "frontend": "Frontend",
+      "interfaces": "Interfaces",
+      "infrastructure": "Infrastructure & data"
     },
     "sub": "Technologies I use daily. Select any technology to see which projects apply it.",
-    "used_in": "Related projects",
-    "select_hint": "Click any technology below to see the projects where it is used.",
-    "no_projects": "Used in daily engineering work and private deliveries outside the showcase.",
+    "all": "All technologies ({count})",
+    "highlights": "Show highlights",
+    "count": "{name}, {count} project | {name}, {count} projects",
+    "used_in": "Projects using {name}",
     "clear": "Clear selection"
   },
   "projectDetail": {
