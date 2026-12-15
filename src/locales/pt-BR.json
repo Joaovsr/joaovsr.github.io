@@ -46,25 +46,37 @@
     "self_employed": {
       "company": "Autônomo",
       "role": "Desenvolvedor Full Stack · Engenheiro de IA",
+      "summary": "Desenvolvo um agente conversacional que qualifica leads e uma plataforma de IA que analisa documentos jurídicos em grande escala.",
       "description": "Atuo na arquitetura, no desenvolvimento e na manutenção de duas soluções estratégicas de IA: um agente conversacional para qualificação e conversão de leads e uma plataforma para análise e processamento de grandes volumes de documentos jurídicos.\n\nAvalio e faço benchmarking de modelos de linguagem (LLMs), considerando desempenho, qualidade das respostas, latência e custo-benefício.\n\nDesenvolvo e evoluo arquiteturas escaláveis na AWS, utilizando AWS Lambda e Amazon ECS, com foco em desempenho, escalabilidade e otimização de custos.\n\nDesenvolvo APIs e integrações em Python e TypeScript com FastAPI e NestJS, além de soluções com RAG, embeddings, bancos vetoriais e busca semântica."
     },
     "fictor": {
       "role": "Desenvolvedor Full Stack Sênior · IA Generativa e Agentes de IA",
+      "summary": "Liderei o desenvolvimento do InCubo, que reúne reservas de veículos e hospedagem, comunicados e indicadores do grupo.",
       "description": "Liderei a arquitetura e a construção do Super-App corporativo, com aplicações mobile, web e backend em Flutter, React e NestJS para centralizar serviços, processos operacionais e comunicação interna das empresas do grupo.\n\nArquitetei e desenvolvi uma plataforma de RH multitenant com RBAC, usando NestJS, TypeScript, Next.js e React. A solução reúne solicitação e aprovação de vagas, gestão de candidatos em Kanban e um Portal do Candidato integrado para inscrição, acompanhamento e sincronização das candidaturas.\n\nRefatorei o agente de cobrança no WhatsApp com FastAPI e LangGraph, integrando-o ao ERP Agrosys via MCP Server, com mensagens automáticas e encaminhamento para atendimento humano.\n\nMantive os portais e as soluções analíticas do grupo, incluindo Insights360 e Power BI Embedded, com Microsoft Entra ID, RLS e integração ao Azure DevOps.\n\nAutomatizei builds e implantações com pipelines de CI/CD no Azure DevOps, Docker e Kubernetes."
     },
     "atalaia_dev": {
       "role": "Desenvolvedor Full Stack Pleno",
+      "summary": "Criei um agente de cobrança que automatiza etapas da negociação pelo WhatsApp.",
       "description": "Arquitetei e desenvolvi um agente de cobrança integrado ao WhatsApp, automatizando etapas da negociação e contribuindo para a recuperação de valores em aberto.\n\nDesenvolvi integrações e automações de dados com Python para coletar, processar e disponibilizar informações a aplicações corporativas e análises de negócio.\n\nImplantei o Metabase, com integração de dados, modelagem analítica e dashboards para apoiar decisões.\n\nEntreguei sistemas internos de agendamento de veículos, hospedagens e salas, com APIs em NestJS e interfaces em React e TypeScript."
     },
     "atalaia_it": {
       "role": "Técnico de TI",
+      "summary": "Automatizei tarefas com Python e Selenium e fui promovido a desenvolvedor Full Stack.",
       "description": "Prestei suporte técnico aos usuários, fiz manutenção da infraestrutura de TI e apoiei sistemas corporativos, contribuindo para a continuidade das operações.\n\nDesenvolvi até 20 soluções de RPA com Python e Selenium para automatizar atividades operacionais repetitivas e reduzir tarefas manuais.\n\nAuxiliei no desenvolvimento do site institucional da Atalaia Alimentos em Django, incluindo a configuração e o deploy em uma VPS da GoDaddy.\n\nCom a ampliação das minhas responsabilidades em software e automação, fui promovido a Desenvolvedor Full Stack."
     },
     "inss": {
       "role": "Estagiário de T.I.",
+      "summary": "Recuperei sistemas operacionais e ajudei usuários a resolver problemas de rede e de hardware.",
       "description": "Fiz manutenção de computadores e suporte aos usuários em hardware, software e redes. Também trabalhei na recuperação e reinstalação de sistemas operacionais."
     },
-    "eyebrow": "Trajetória"
+    "eyebrow": "Trajetória",
+    "show_details": "Ver detalhes",
+    "hide_details": "Ocultar detalhes",
+    "skill_names": {
+      "Suporte Técnico": "Suporte técnico",
+      "Redes": "Redes",
+      "Infraestrutura": "Infraestrutura"
+    }
   },
   "skills": {
     "title": "Especialidades",

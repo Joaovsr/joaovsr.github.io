@@ -46,25 +46,37 @@
     "self_employed": {
       "company": "Self-employed",
       "role": "Full Stack Developer · AI Engineer",
+      "summary": "I build a conversational agent that qualifies leads and an AI platform that analyzes legal documents at scale.",
       "description": "I work on the architecture, development and maintenance of two strategic AI solutions: a conversational agent for lead qualification and conversion, and a platform for analyzing and processing large volumes of legal documents.\n\nI evaluate and benchmark large language models (LLMs), considering performance, response quality, latency and cost-effectiveness.\n\nI develop and evolve scalable AWS architectures using AWS Lambda and Amazon ECS, focusing on performance, scalability and cost optimization.\n\nI develop APIs and integrations in Python and TypeScript with FastAPI and NestJS, as well as solutions using RAG, embeddings, vector databases and semantic search."
     },
     "fictor": {
       "role": "Senior Full Stack Developer · Generative AI & AI Agents",
+      "summary": "I led development of InCubo, bringing vehicle and accommodation bookings, announcements and business metrics into one app.",
       "description": "I led the architecture and development of the corporate Super-App, building mobile, web and backend applications with Flutter, React and NestJS to centralize services, operational processes and internal communication across the group.\n\nI designed and developed a multitenant HR platform with RBAC using NestJS, TypeScript, Next.js and React. It covers job opening requests and approvals, candidate management through a Kanban pipeline and an integrated Candidate Portal for applications, tracking and synchronization.\n\nI refactored the WhatsApp debt collection agent with FastAPI and LangGraph, integrating it with the Agrosys ERP through an MCP Server, with automated messages and human handoff.\n\nI maintained the group's portals and analytics solutions, including Insights360 and Power BI Embedded, with Microsoft Entra ID, RLS and Azure DevOps integration.\n\nI automated builds and deployments with CI/CD pipelines in Azure DevOps, Docker and Kubernetes."
     },
     "atalaia_dev": {
       "role": "Mid-level Full Stack Developer",
+      "summary": "I built a collections agent that automates parts of payment negotiations on WhatsApp.",
       "description": "I designed and built a debt collection agent integrated with WhatsApp, automating negotiation steps and contributing to the recovery of outstanding payments.\n\nI built Python data integrations and automations to collect, process and deliver information for corporate applications and business analysis.\n\nI deployed Metabase, integrating data, building analytical models and creating dashboards to support business decisions.\n\nI delivered internal systems for booking vehicles, accommodation and meeting rooms, with NestJS APIs and React and TypeScript interfaces."
     },
     "atalaia_it": {
       "role": "IT Technician",
+      "summary": "I automated routine tasks with Python and Selenium and earned a promotion to Full Stack Developer.",
       "description": "I provided technical support, maintained IT infrastructure and supported corporate systems to help keep operations running.\n\nI developed up to 20 RPA solutions with Python and Selenium to automate repetitive operational work and reduce manual tasks.\n\nI contributed to the Atalaia Alimentos website in Django, including configuration and deployment on a GoDaddy VPS.\n\nAs my responsibilities expanded into software development and process automation, I was promoted internally to Full Stack Developer."
     },
     "inss": {
       "role": "IT Intern",
+      "summary": "I restored operating systems and helped users resolve network and hardware issues.",
       "description": "I maintained computers and supported users with hardware, software and networking issues. I also recovered systems and reinstalled operating systems."
     },
-    "eyebrow": "Background"
+    "eyebrow": "Background",
+    "show_details": "View details",
+    "hide_details": "Hide details",
+    "skill_names": {
+      "Suporte Técnico": "Technical support",
+      "Redes": "Networking",
+      "Infraestrutura": "Infrastructure"
+    }
   },
   "skills": {
     "title": "Tools I work with",
