@@ -96,7 +96,7 @@ const emailCopied = ref(false)
 function scrollToSection(id: string) {
   closePalette()
   const el = document.getElementById(id)
-  el?.scrollIntoView({ behavior: 'smooth' })
+  el?.scrollIntoView()
 }
 
 async function copyEmailAction() {
@@ -341,7 +341,7 @@ onUnmounted(() => {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 14px 18px;
+  padding: $space-8 $space-16;
   border-bottom: 1px solid $border;
 }
 
@@ -354,7 +354,7 @@ onUnmounted(() => {
   flex: 1;
   min-width: 0;
   border: 0;
-  outline: none;
+  min-height: 44px;
   background: transparent;
   color: $secondary;
   font-family: $font;
@@ -390,6 +390,7 @@ onUnmounted(() => {
 
 .cmd__item {
   width: 100%;
+  min-height: 44px;
   display: flex;
   align-items: center;
   justify-content: space-between;

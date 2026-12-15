@@ -5,6 +5,7 @@ export interface IExperience {
   startDate: string
   finishDate?: string
   skills: string[]
+  projectSlugs?: string[]
   companyUrl?: string
   location?: string
   workMode?: 'onsite' | 'remote'

@@ -122,10 +122,10 @@ onUnmounted(() => {
 }
 
 .top__inner {
-  max-width: 1180px;
+  max-width: $content-width;
   min-height: 72px;
   margin: 0 auto;
-  padding: 12px 48px;
+  padding: $space-12 var(--gutter);
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
@@ -137,6 +137,7 @@ onUnmounted(() => {
   align-items: center;
   gap: 10px;
   min-height: 44px;
+  min-width: 44px;
   width: fit-content;
   white-space: nowrap;
 }
@@ -173,9 +174,11 @@ onUnmounted(() => {
 
 .top__link {
   position: relative;
+  min-width: 44px;
+  justify-content: center;
   display: inline-flex;
   align-items: center;
-  min-height: 40px;
+  min-height: 44px;
   padding: 8px 12px;
   border-radius: 7px;
   font-size: 13.5px;
@@ -205,7 +208,7 @@ onUnmounted(() => {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  min-height: 40px;
+  min-height: 44px;
   padding: 7px 10px;
   border-radius: 7px;
   border: 1px solid $border;
@@ -245,7 +248,7 @@ onUnmounted(() => {
   border: 1px solid $border;
   border-radius: 7px;
   padding: 8px 11px;
-  min-height: 40px;
+  min-height: 44px;
   background: rgba($surface, 0.8);
   cursor: pointer;
   transition: border-color $transition-fast, background-color $transition-fast;
@@ -269,7 +272,6 @@ onUnmounted(() => {
   .top__inner {
     grid-template-columns: auto 1fr auto;
     gap: 12px;
-    padding-inline: 24px;
   }
 
   .top__link {
@@ -288,7 +290,7 @@ onUnmounted(() => {
     justify-content: space-between;
     gap: 10px;
     min-height: 68px;
-    padding: 10px 20px;
+    padding-block: 10px;
   }
 
   .top__nav {
@@ -297,7 +299,6 @@ onUnmounted(() => {
 
   .cmd-trigger {
     min-width: 44px;
-    min-height: 44px;
     justify-content: center;
     padding: 10px;
   }
@@ -333,8 +334,7 @@ onUnmounted(() => {
   .top__mobile-nav nav {
     position: absolute;
     top: calc(100% + 6px);
-    left: 20px;
-    right: 20px;
+    inset-inline: var(--gutter);
     display: grid;
     gap: 2px;
     padding: 8px;
@@ -372,10 +372,6 @@ onUnmounted(() => {
 }
 
 @media (max-width: 400px) {
-  .top__inner {
-    padding-inline: 16px;
-  }
-
   .top__name {
     font-size: 14px;
   }
@@ -386,6 +382,12 @@ onUnmounted(() => {
 
   .top__mobile-nav summary {
     min-width: 44px;
+  }
+}
+
+@media (max-width: 359px) {
+  .top__name {
+    display: none;
   }
 }
 </style>

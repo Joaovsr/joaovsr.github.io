@@ -2,14 +2,23 @@
 $mobile: 768px;
 $tablet: 1024px;
 
+$content-width: 1180px;
+$space-8: 8px;
+$space-12: 12px;
+$space-16: 16px;
+$space-24: 24px;
+$space-32: 32px;
+$space-48: 48px;
+$space-64: 64px;
+
 // ─── Z-index ──────────────────────────────────────────────────────────────────
 $z-nav: 100;
 $z-overlay: 200;
 
 // ─── Transitions ──────────────────────────────────────────────────────────────
 $transition-fast: 0.16s ease;
-$transition-base: 0.26s cubic-bezier(0.22, 1, 0.36, 1);
-$transition-slow: 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+$transition-base: 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+$transition-slow: 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 
 // ─── Editorial Engineering Palette (Refined Dark) ─────────────────────────────
 $bg:           #0b0d12;
@@ -21,11 +30,17 @@ $glow:         #9ec5fe;
 $positive:     #5cc98f;
 $secondary:    #edf0f5;
 $muted:        #9aa3b2;
-$dim:          #707a8a;
+$dim:          $muted;
+$decoration:   #707a8a;
 $border:       rgba(237, 240, 245, 0.09);
 $border-strong: rgba(237, 240, 245, 0.18);
 
 // ─── Typography ───────────────────────────────────────────────────────────────
+$type-name:  clamp(2.25rem, 1.25rem + 4.75vw, 4.75rem);
+$type-title: clamp(1.75rem, 1.45rem + 1.5vw, 2.5rem);
+$type-body:  clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+$type-meta:  clamp(0.8125rem, 0.7875rem + 0.125vw, 0.875rem);
+
 $font-display: 'Metropolis', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 $font:         'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 $mono:         'JetBrains Mono', ui-monospace, monospace;

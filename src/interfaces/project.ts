@@ -5,5 +5,6 @@ export interface IProject {
   repoUrl?: string
   siteUrl?: string
   status?: 'private' | 'public'
+  cover?: string
   images?: string[]
 }
