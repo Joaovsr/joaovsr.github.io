@@ -83,7 +83,7 @@
     "clear": "Clear selection"
   },
   "projects": {
-    "title": "Selected work",
+    "title": "Projects",
     "private_label": "Private project",
     "repo_label": "View on GitHub",
     "site_label": "View site",
@@ -96,7 +96,8 @@
       "name": "InCubo",
       "category": "Corporate app / Fictor Alimentos",
       "image_alt": "Internal announcements screen in the InCubo mobile app",
-      "summary": "Bookings, announcements and business data in one app. I built the mobile app, web interface and backend connecting the group's operations."
+      "summary": "Teams make reservations, read announcements and check business metrics in one app.",
+      "cover_alt": "InCubo home screen and a close-up of an internal announcement"
     },
     "fictor360_pbi": {
       "description": "I integrated Power BI reports into the super-app. Each person sees the data allowed by their profile, using user and Azure AD group rules.",
@@ -116,7 +117,8 @@
       "name": "People management",
       "category": "Recruitment / Applied AI",
       "image_alt": "Fictor Alimentos people management platform interface",
-      "summary": "From opening a role to the interview: approvals, Kanban and résumé analysis in one HR platform."
+      "summary": "HR teams track approvals, candidates and résumé reviews in one place.",
+      "cover_alt": "Scores and skills analysis from a job fit assessment"
     },
     "fictor360_ai": {
       "description": "An agent that takes natural language questions, generates DAX queries and accesses Power BI semantic models. Answers stream back alongside the queried data.",
@@ -126,7 +128,8 @@
       "name": "Fictor360 AI",
       "category": "AI agent / Data analysis",
       "image_alt": "Fictor360 conversational agent alongside a dashboard",
-      "summary": "Questions become Power BI queries, with answers and charts on the same screen."
+      "summary": "Ask a question in Portuguese and get a chart from your Power BI data without writing DAX.",
+      "cover_alt": "Power BI chart and a question in Portuguese about totals by company in Fictor360 AI"
     },
     "candidate_portal": {
       "description": "A public recruitment portal connected to the internal HR system, with Google, LinkedIn or email login, résumé analysis and webhook synchronization.",
@@ -155,7 +158,6 @@
     "screenshots_pending": "Screenshots coming soon.",
     "see_details": "View project",
     "close": "Close",
-    "intro": "Web and mobile applications, AI agents and integrations I built in personal and professional projects.",
     "open": "View project {name}",
     "enlarge": "Enlarge image {number}",
     "image_hint": "Click an image to view it at its original size.",
@@ -164,12 +166,13 @@
     "arcade_ai": {
       "name": "Arcade AI",
       "category": "Game platform / AI agents",
-      "summary": "A React and Canvas arcade with Tetris, Snake and Breakout playable manually or by real-time AI agents via OpenAI, LM Studio or a local heuristic.",
+      "summary": "Play manually or compare your moves with an AI agent’s decisions in real time.",
       "description": "An arcade platform built with React, TypeScript and HTML5 Canvas featuring classic games (Tetris, Snake and Breakout) with a real-time autonomous AI mode. Each game uses a tailored move planner supporting OpenAI (Decisions and Responses API), local LM Studio models, an offline heuristic and a live decision panel.",
       "problem": "Having language models play different real-time arcade classics requires adapting the decision space per game, handling latency under continuous gameplay and making the agent's reasoning observable on the board.",
       "solution": "I expanded the initial Tetris engine into a multi-game platform with a home catalog, quick game switching, procedural Web Audio and keyboard/touch controls. I built game-specific planners: piece-by-piece evaluation for Tetris, full-route path planning for Snake and predictive trajectory aiming for Breakout. A Vite server proxy connects OpenAI Decisions, OpenAI Responses and LM Studio alongside a local heuristic solver, rendering Canvas target overlays and a live log of confidence, latency and token usage.",
       "result": "A catalog with Tetris, Snake and Breakout playable manually or autonomously with live AI inspection, backed by unit tests and upcoming titles planned (Pong, 2048 and Space Invaders). OpenAI and LM Studio run through the local Vite proxy, while the local heuristic runs standalone.",
-      "image_alt": "Arcade AI interface showing the game catalog and live AI agents playing Tetris, Snake and Breakout"
+      "image_alt": "Arcade AI interface showing the game catalog and live AI agents playing Tetris, Snake and Breakout",
+      "cover_alt": "A game of Breakout alongside the AI agent’s live decisions"
     },
     "yt_signals": {
       "name": "YT Signals",
@@ -224,8 +227,11 @@
     "filter_fullstack": "Full Stack",
     "filter_mobile_data": "Mobile & Data",
     "filter_public": "Open source",
-    "more_title": "More projects and prototypes",
-    "count": "{count} projects"
+    "count": "{count} projects",
+    "view_all": "View all projects ({count})",
+    "show_featured": "Show highlights",
+    "clear_filter": "Clear filter",
+    "filter_label": "Filter projects"
   },
   "ask": {
     "related_questions": "Related questions",

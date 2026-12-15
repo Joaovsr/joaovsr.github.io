@@ -83,7 +83,7 @@
     "clear": "Limpar seleção"
   },
   "projects": {
-    "title": "Trabalhos selecionados",
+    "title": "Projetos",
     "private_label": "Projeto privado",
     "repo_label": "Ver no GitHub",
     "site_label": "Ver site",
@@ -96,7 +96,8 @@
       "name": "InCubo",
       "category": "Aplicativo corporativo / Fictor Alimentos",
       "image_alt": "Tela de comunicados internos do aplicativo InCubo",
-      "summary": "Reservas, comunicados e indicadores no mesmo aplicativo. Desenvolvi a versão mobile, a interface web e o backend que conecta as operações do grupo."
+      "summary": "As equipes fazem reservas, leem comunicados e consultam indicadores no mesmo aplicativo.",
+      "cover_alt": "Tela inicial do InCubo e detalhe de um comunicado interno"
     },
     "fictor360_pbi": {
       "description": "Integrei relatórios do Power BI ao super-app. Cada pessoa acessa os dados permitidos para seu perfil, com regras por usuário e grupo do Azure AD.",
@@ -116,7 +117,8 @@
       "name": "Gestão de pessoas",
       "category": "Recrutamento / IA aplicada",
       "image_alt": "Interface da plataforma de gestão de pessoas da Fictor Alimentos",
-      "summary": "Da abertura da vaga à entrevista: aprovações, Kanban e análise de currículos em uma plataforma de RH."
+      "summary": "O RH acompanha aprovações, candidatos e análises de currículos em um só lugar.",
+      "cover_alt": "Pontuações e análise de competências na avaliação de aderência ao cargo"
     },
     "fictor360_ai": {
       "description": "Agente que recebe perguntas em linguagem natural, gera consultas DAX e acessa modelos semânticos do Power BI. As respostas chegam por streaming, junto dos dados consultados.",
@@ -126,7 +128,8 @@
       "name": "Fictor360 AI",
       "category": "Agente de IA / Análise de dados",
       "image_alt": "Fictor360 com agente conversacional ao lado do dashboard",
-      "summary": "Perguntas em português viram consultas aos dados do Power BI, com respostas e gráficos na mesma tela."
+      "summary": "Basta perguntar em português para obter gráficos com dados do Power BI, sem escrever DAX.",
+      "cover_alt": "Gráfico do Power BI e pergunta em português sobre os valores por empresa no Fictor360 AI"
     },
     "candidate_portal": {
       "description": "Portal público de recrutamento integrado ao sistema interno de RH, com login por Google, LinkedIn ou e-mail, análise de currículos e sincronização por webhooks.",
@@ -155,7 +158,6 @@
     "screenshots_pending": "Screenshots em breve.",
     "see_details": "Ver projeto",
     "close": "Fechar",
-    "intro": "Aplicações web e mobile, agentes de IA e integrações que desenvolvi em projetos pessoais e profissionais.",
     "open": "Ver projeto {name}",
     "enlarge": "Ampliar imagem {number}",
     "image_hint": "Clique na imagem para abrir em tamanho original.",
@@ -164,12 +166,13 @@
     "arcade_ai": {
       "name": "Arcade AI",
       "category": "Plataforma de jogos / Agentes de IA",
-      "summary": "Arcade em React e Canvas com Tetris, Snake e Breakout jogáveis manualmente ou por agentes de IA em tempo real via OpenAI, LM Studio ou heurística local.",
+      "summary": "Jogue manualmente ou compare suas jogadas com as decisões de um agente de IA em tempo real.",
       "description": "Plataforma arcade em React, TypeScript e HTML5 Canvas com catálogo de clássicos (Tetris, Snake e Breakout) e modo de agente autônomo em tempo real. Cada jogo conta com planejamento de jogadas específico, suporte a OpenAI (Decisions e Responses API), modelos locais no LM Studio, heurística offline e painel ao vivo das decisões.",
       "problem": "Colocar modelos de linguagem para jogar diferentes clássicos em tempo real exige adaptar o espaço de decisão de cada jogo, lidar com latência durante a ação contínua e manter o raciocínio do agente observável sobre o tabuleiro.",
       "solution": "Evoluí a engine inicial de Tetris para uma plataforma multi-jogo com catálogo inicial, troca rápida entre títulos, áudio procedural em Web Audio e controles de teclado e toque. Implementei planejadores dedicados por jogo: avaliação peça a peça no Tetris, planejamento de rotas completas no Snake e mira preditiva por trajetória no Breakout. Um proxy no servidor Vite conecta OpenAI Decisions, OpenAI Responses e LM Studio, além do modo heurístico local, exibindo alvo no Canvas e log em tempo real com confiança, latência e tokens.",
       "result": "Catálogo com Tetris, Snake e Breakout jogáveis manualmente ou com IA ao vivo, acompanhados de testes unitários e previsão de novos títulos (Pong, 2048 e Space Invaders). Os provedores OpenAI e LM Studio rodam pelo proxy local do Vite, enquanto o modo heurístico funciona de forma independente.",
-      "image_alt": "Interface do Arcade AI exibindo o catálogo de jogos e agentes jogando Tetris, Snake e Breakout ao vivo"
+      "image_alt": "Interface do Arcade AI exibindo o catálogo de jogos e agentes jogando Tetris, Snake e Breakout ao vivo",
+      "cover_alt": "Partida de Breakout ao lado das decisões do agente em tempo real"
     },
     "yt_signals": {
       "name": "YT Signals",
@@ -224,8 +227,11 @@
     "filter_fullstack": "Full Stack",
     "filter_mobile_data": "Mobile e Dados",
     "filter_public": "Código aberto",
-    "more_title": "Mais projetos e protótipos",
-    "count": "{count} projetos"
+    "count": "{count} projetos",
+    "view_all": "Ver todos os projetos ({count})",
+    "show_featured": "Mostrar destaques",
+    "clear_filter": "Limpar filtro",
+    "filter_label": "Filtrar projetos"
   },
   "ask": {
     "related_questions": "Perguntas relacionadas",
