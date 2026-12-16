@@ -52,6 +52,28 @@ def check_catalog(page):
     expect(toggle).to_have_attribute("aria-expanded", "false")
 
 
+def check_copy_denied(page):
+    address = page.locator('#contact a[href^="mailto:"]').inner_text()
+    page.evaluate("""() => {
+        navigator.clipboard.writeText = async () => { throw new DOMException('Denied', 'NotAllowedError') }
+    }""")
+    launcher = page.locator(".cmd-trigger")
+    launcher.click()
+    query = page.get_by_role("combobox")
+    query.fill("email")
+    query.press("Enter")
+    status = page.get_by_role("dialog").get_by_role("status")
+    expect(status).to_have_text("Não foi possível copiar. Copie o endereço manualmente.")
+    expect(status).to_be_visible()
+    assert page.evaluate("getSelection().toString()") == address
+    expect(query).to_be_focused()
+    query.fill("Theo GLPI")
+    expect(status).to_be_empty()
+    expect(page.get_by_role("option", selected=True)).to_contain_text("Theo GLPI")
+    page.keyboard.press("Escape")
+    expect(launcher).to_be_focused()
+
+
 def check_navigation(page):
     # Education and Contact can share the same final scroll position.
     page.set_viewport_size({"width": 1440, "height": 1400})
@@ -72,6 +94,7 @@ if __name__ == "__main__":
             expect(page.locator("h1")).to_be_visible()
             page.evaluate("document.fonts.ready")
             check_catalog(page)
+            check_copy_denied(page)
             if width == 1440:
                 check_navigation(page)
             page.close()

@@ -58,6 +58,7 @@
         <p v-else class="cmd__empty">{{ t('command.empty') }}</p>
       </div>
 
+      <p class="cmd__feedback" role="status">{{ copyFeedback ? t(copyFeedback) : '' }}</p>
       <footer class="cmd__footer">
         <span><kbd>↑↓</kbd> {{ t('command.hint_nav') }}</span>
         <span><kbd>↵</kbd> {{ t('command.hint_select') }}</span>
@@ -102,19 +103,29 @@ const dialog = ref<HTMLDialogElement | null>(null)
 const inputRef = ref<HTMLInputElement | null>(null)
 const query = ref('')
 const activeIndex = ref(0)
-const emailCopied = ref(false)
+const copyFeedback = ref('')
+let copyTimer: number | undefined
 
 let pendingProject: IProject | null = null
 
+function clearCopyFeedback() {
+  window.clearTimeout(copyTimer)
+  copyFeedback.value = ''
+}
+
 async function copyEmailAction() {
+  clearCopyFeedback()
+  const search = query.value
   try {
     await navigator.clipboard.writeText(profile.email)
-    emailCopied.value = true
-    window.setTimeout(() => {
-      emailCopied.value = false
-    }, 1800)
+    if (!dialog.value?.open || query.value !== search) return
+    copyFeedback.value = 'command.action_email_copied'
+    copyTimer = window.setTimeout(clearCopyFeedback, 1800)
   } catch {
-    window.location.href = `mailto:${profile.email}`
+    if (!dialog.value?.open || query.value !== search) return
+    copyFeedback.value = 'contact.copy_failed'
+    const address = dialog.value.querySelector('#act-email .cmd__item-sub')
+    if (address) window.getSelection()?.selectAllChildren(address)
   }
 }
 
@@ -134,7 +145,7 @@ const allItems = computed<CommandItem[]>(() => {
     {
       id: 'act-email',
       group: 'actions',
-      title: emailCopied.value ? t('command.action_email_copied') : t('command.action_email'),
+      title: t('command.action_email'),
       subtitle: profile.email,
       keywords: 'email contato mail copiar copy',
       run: () => {
@@ -248,6 +259,7 @@ const groupedItems = computed(() => {
 const orderedFlat = computed(() => groupedItems.value.flatMap(g => g.items))
 
 watch(query, () => {
+  clearCopyFeedback()
   activeIndex.value = 0
   dialog.value?.querySelector('.cmd__list')?.scrollTo(0, 0)
 })
@@ -276,6 +288,7 @@ function closePalette() {
 }
 
 function onClose() {
+  clearCopyFeedback()
   document.body.style.overflow = ''
   emit('close')
   // Native close restores focus to the launcher before the detail takes over.
@@ -338,6 +351,7 @@ onMounted(() => {
 })
 
 onUnmounted(() => {
+  clearCopyFeedback()
   window.removeEventListener('keydown', onGlobalKeydown)
   document.body.style.overflow = ''
 })
@@ -458,6 +472,18 @@ onUnmounted(() => {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+#act-email .cmd__item-sub {
+  user-select: text;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.cmd__feedback:not(:empty) {
+  padding: $space-8 $space-16;
+  color: $muted;
+  font-size: $type-meta;
 }
 
 .cmd__item-meta {
