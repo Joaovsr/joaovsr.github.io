@@ -12,6 +12,7 @@ export const experiences: IExperience[] = [
   {
     slug: 'fictor',
     company: 'Fictor Alimentos',
+    projectSlugs: ['hr_platform', 'super_app'],
     startDate: '2025-03',
     finishDate: '2026-05',
     location: 'Belo Horizonte, MG',

@@ -8,7 +8,7 @@ import { education, certifications } from '@/data/education'
 import { skillCatalog } from '@/data/skills'
 import { formatDate } from '@/utils/portfolio'
 
-const ACCENT = [124, 92, 255] as const
+const ACCENT = [31, 85, 158] as const
 const TEXT = [30, 32, 42] as const
 const MUTED = [100, 105, 120] as const
 const RULE = [220, 222, 232] as const
@@ -68,6 +68,10 @@ function paragraph(c: Cursor, text: string, opts?: { size?: number; lineHeight?:
   setColor(c.doc, color)
   const lines = c.doc.splitTextToSize(text, CONTENT_W) as string[]
   for (const line of lines) {
+    if (!line) {
+      c.y += 1
+      continue
+    }
     ensurePage(c, lh)
     c.doc.text(line, MARGIN, c.y)
     c.y += lh
@@ -102,7 +106,7 @@ function chips(c: Cursor, items: string[]) {
 }
 
 export function useCvPdf() {
-  const { t, tm, locale } = useI18n()
+  const { t, te, tm, locale } = useI18n()
   const currentLocale = computed(() => locale.value as Locale)
   const languages = computed(() => tm('about.languages') as Array<{ name: string; level: string }>)
 
@@ -168,10 +172,15 @@ export function useCvPdf() {
       }
 
       // Description
-      paragraph(c, t(`experience.${exp.slug}.description`), { size: 9, lineHeight: 4.4 })
+      paragraph(c, t(`experience.${exp.slug}.description`), { size: 9, lineHeight: 4.2 })
 
       // Skills
-      if (exp.skills.length) chips(c, exp.skills)
+      if (exp.skills.length) {
+        chips(c, exp.skills.map(skill => {
+          const key = 'experience.skill_names.' + skill
+          return te(key) ? t(key) : skill
+        }))
+      }
       c.y += 2
     }
 
@@ -213,6 +222,11 @@ export function useCvPdf() {
       const periodW = doc.getTextWidth(period)
       doc.text(period, PAGE_W - MARGIN - periodW, c.y)
       c.y += 6
+      const focusKey = `education.${edu.slug}.focus`
+      if (te(focusKey)) {
+        paragraph(c, t(focusKey), { size: 9, lineHeight: 4.2 })
+        c.y += 2
+      }
     }
 
     // ─── Certifications ────────────────────────────────────────────────

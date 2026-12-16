@@ -1,248 +1,103 @@
 <template>
   <section id="projects" class="section projects" aria-labelledby="projects-title">
     <div class="projects__header">
-      <div class="section__head projects__head">
-        <h2 id="projects-title" class="section__title">{{ t('projects.title') }}</h2>
-        <p class="section__sub">{{ t('projects.intro') }}</p>
-      </div>
-
-      <div class="projects__filters" role="tablist" :aria-label="t('projects.title')">
-        <button
-          v-for="filter in FILTERS"
-          :key="filter.id"
-          type="button"
-          role="tab"
-          class="filter-tab"
-          :class="{ active: activeFilter === filter.id }"
-          :aria-selected="activeFilter === filter.id"
-          @click="activeFilter = filter.id"
-        >
-          <span>{{ t(filter.labelKey) }}</span>
-          <span class="filter-tab__count">{{ filterCounts[filter.id] }}</span>
-        </button>
-      </div>
+      <h2 id="projects-title" class="section__title">{{ t('projects.title') }}</h2>
+      <button
+        ref="toggle"
+        type="button"
+        class="text-link"
+        :aria-expanded="expanded"
+        aria-controls="project-list"
+        @click="toggleCatalog"
+      >
+        {{ expanded ? t('projects.show_featured') : t('projects.view_all', { count: projectCatalog.all.length }) }}
+        <svg class="chevron" viewBox="0 0 20 20" aria-hidden="true">
+          <path d="m4 7 6 6 6-6" />
+        </svg>
+      </button>
     </div>
 
-    <template v-if="activeFilter === 'all'">
-      <!-- Lead featured case study -->
-      <article v-if="leadProject" class="lead-card" :aria-labelledby="`project-${leadProject.slug}`">
-        <div class="lead-card__media">
-          <img
-            v-if="leadProject.images?.[0]"
-            :src="leadProject.images[0]"
-            :alt="t(`projects.${leadProject.slug}.image_alt`)"
-            loading="eager"
-          />
-        </div>
-        <div class="lead-card__body">
-          <div class="card-meta">
-            <span class="card-category">{{ t(`projects.${leadProject.slug}.category`) }}</span>
-            <span v-if="leadProject.status" class="status-badge" :class="`status-badge--${leadProject.status}`">
-              {{ t(`projects.${leadProject.status}_label`) }}
-            </span>
-          </div>
-          <h3 :id="`project-${leadProject.slug}`" class="lead-card__title">{{ t(`projects.${leadProject.slug}.name`) }}</h3>
-          <p class="lead-card__desc">{{ t(`projects.${leadProject.slug}.description`) }}</p>
-          <div class="card-tech">
-            <span v-for="tech in leadProject.technologies.slice(0, 6)" :key="tech" class="chip chip--sm">{{ tech }}</span>
-          </div>
-          <div class="card-actions">
-            <button
-              class="card-action-primary"
-              type="button"
-              :aria-label="t('projects.open', { name: t(`projects.${leadProject.slug}.name`) })"
-              @click="emit('select', leadProject)"
-            >
-              {{ t('projects.see_details') }} <span class="card-arrow" aria-hidden="true">→</span>
-            </button>
-            <a
-              v-if="leadProject.repoUrl"
-              class="card-action-repo"
-              :href="leadProject.repoUrl"
-              target="_blank"
-              rel="noopener noreferrer"
-              :aria-label="t('projects.repo_label') + ': ' + leadProject.title"
-            >
-              GitHub <span aria-hidden="true">↗</span>
-            </a>
-          </div>
-        </div>
-      </article>
-
-      <!-- Visual featured showcase grid (2 columns) -->
-      <div class="showcase-grid">
-        <article
-          v-for="proj in featuredVisualProjects"
-          :key="proj.slug"
-          class="showcase-card"
-          :aria-labelledby="`project-${proj.slug}`"
-        >
-          <div class="showcase-card__media" :class="{ 'showcase-card__media--mobile': isMobileShot(proj.slug) }">
-            <div v-if="isMobileShot(proj.slug)" class="phone-frame">
-              <img
-                :src="proj.images![0]"
-                :alt="t(`projects.${proj.slug}.image_alt`)"
-                loading="lazy"
-              />
-            </div>
-            <img
-              v-else-if="proj.images?.[0]"
-              :src="proj.images[0]"
-              :alt="t(`projects.${proj.slug}.image_alt`)"
-              loading="lazy"
-            />
-          </div>
-
-          <div class="showcase-card__body">
-            <div class="card-meta">
-              <span class="card-category">{{ t(`projects.${proj.slug}.category`) }}</span>
-              <span v-if="proj.status" class="status-badge" :class="`status-badge--${proj.status}`">
-                {{ t(`projects.${proj.status}_label`) }}
-              </span>
-            </div>
-            <h3 :id="`project-${proj.slug}`" class="showcase-card__title">{{ t(`projects.${proj.slug}.name`) }}</h3>
-            <p class="showcase-card__desc">{{ t(`projects.${proj.slug}.summary`) }}</p>
-            <div class="card-tech">
-              <span v-for="tech in proj.technologies.slice(0, 5)" :key="tech" class="chip chip--sm">{{ tech }}</span>
-            </div>
-            <div class="card-actions">
-              <button
-                class="card-action-primary"
-                type="button"
-                :aria-label="t('projects.open', { name: t(`projects.${proj.slug}.name`) })"
-                @click="emit('select', proj)"
-              >
-                {{ t('projects.see_details') }} <span class="card-arrow" aria-hidden="true">→</span>
-              </button>
-              <a
-                v-if="proj.repoUrl"
-                class="card-action-repo"
-                :href="proj.repoUrl"
-                target="_blank"
-                rel="noopener noreferrer"
-                :aria-label="t('projects.repo_label') + ': ' + proj.title"
-              >
-                GitHub <span aria-hidden="true">↗</span>
-              </a>
-            </div>
-          </div>
-        </article>
-      </div>
-
-      <!-- Remaining projects & open-source agents -->
-      <div class="archive">
-        <h3 class="archive__heading">{{ t('projects.more_title') }}</h3>
-        <div class="archive__grid">
-          <article
-            v-for="proj in archiveProjects"
-            :key="proj.slug"
-            class="archive-card"
-            :aria-labelledby="`project-${proj.slug}`"
+    <div id="project-list" :class="expanded ? 'catalog' : 'highlights'">
+      <template v-if="expanded">
+        <div ref="filterBar" class="filters" role="group" :aria-label="t('projects.filter_label')">
+          <button
+            v-for="(list, filter) in projectCatalog"
+            :key="filter"
+            type="button"
+            class="btn btn--ghost"
+            :aria-pressed="activeFilter === filter"
+            @click="activeFilter = filter"
           >
-            <div v-if="proj.images?.[0]" class="archive-card__thumb">
-              <img
-                :src="proj.images[0]"
-                :alt="t(`projects.${proj.slug}.image_alt`)"
-                loading="lazy"
-              />
-            </div>
-            <div class="archive-card__body">
-              <div class="card-meta">
-                <span class="card-category">{{ t(`projects.${proj.slug}.category`) }}</span>
-                <span v-if="proj.status" class="status-badge" :class="`status-badge--${proj.status}`">
-                  {{ t(`projects.${proj.status}_label`) }}
-                </span>
-              </div>
-              <h4 :id="`project-${proj.slug}`" class="archive-card__title">{{ t(`projects.${proj.slug}.name`) }}</h4>
-              <p class="archive-card__desc">{{ t(`projects.${proj.slug}.description`) }}</p>
-              <div class="card-tech">
-                <span v-for="tech in proj.technologies.slice(0, 4)" :key="tech" class="chip chip--sm">{{ tech }}</span>
-              </div>
-              <div class="card-actions">
-                <button
-                  class="card-action-primary"
-                  type="button"
-                  :aria-label="t('projects.open', { name: t(`projects.${proj.slug}.name`) })"
-                  @click="emit('select', proj)"
-                >
-                  {{ t('projects.see_details') }} <span class="card-arrow" aria-hidden="true">→</span>
-                </button>
-                <a
-                  v-if="proj.repoUrl"
-                  class="card-action-repo"
-                  :href="proj.repoUrl"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  :aria-label="t('projects.repo_label') + ': ' + proj.title"
-                >
-                  GitHub <span aria-hidden="true">↗</span>
-                </a>
-              </div>
-            </div>
-          </article>
+            {{ t('projects.filter_' + filter) }} <span>{{ list.length }}</span>
+          </button>
         </div>
-      </div>
-    </template>
+        <div class="results">
+          <span role="status">{{ t('projects.count', { count: visibleProjects.length }) }}</span>
+          <button v-if="activeFilter !== 'all'" type="button" class="text-link" @click="resetFilter">
+            {{ t('projects.clear_filter') }} <span aria-hidden="true">×</span>
+          </button>
+        </div>
+      </template>
 
-    <!-- Filtered view -->
-    <div v-else class="showcase-grid showcase-grid--filtered">
       <article
-        v-for="proj in filteredProjects"
-        :key="proj.slug"
-        class="showcase-card"
-        :class="{ 'showcase-card--no-media': !proj.images?.length }"
-        :aria-labelledby="`project-${proj.slug}`"
+        v-for="project in visibleProjects"
+        :key="project.slug"
+        class="project"
+        :aria-labelledby="'project-' + project.slug"
       >
-        <div
-          v-if="proj.images?.[0]"
-          class="showcase-card__media"
-          :class="{ 'showcase-card__media--mobile': isMobileShot(proj.slug) }"
-        >
-          <div v-if="isMobileShot(proj.slug)" class="phone-frame">
-            <img
-              :src="proj.images[0]"
-              :alt="t(`projects.${proj.slug}.image_alt`)"
-              loading="lazy"
-            />
+        <div v-if="!expanded" class="project__media">
+          <div class="cover" :class="'cover--' + project.slug">
+            <template v-if="coverOf(project)">
+              <div class="cover__context" aria-hidden="true">
+                <img :src="coverOf(project)" alt="" loading="lazy" />
+              </div>
+              <div class="cover__detail">
+                <img
+                  :src="coverOf(project)"
+                  :alt="coverAlt(project)"
+                  loading="lazy"
+                />
+              </div>
+            </template>
+            <span v-else aria-hidden="true">{{ t('projects.' + project.slug + '.name') }}</span>
           </div>
-          <img
-            v-else
-            :src="proj.images[0]"
-            :alt="t(`projects.${proj.slug}.image_alt`)"
-            loading="lazy"
-          />
         </div>
-
-        <div class="showcase-card__body">
-          <div class="card-meta">
-            <span class="card-category">{{ t(`projects.${proj.slug}.category`) }}</span>
-            <span v-if="proj.status" class="status-badge" :class="`status-badge--${proj.status}`">
-              {{ t(`projects.${proj.status}_label`) }}
+        <div class="project__body">
+          <div class="project__heading">
+            <h3 :id="'project-' + project.slug">{{ t('projects.' + project.slug + '.name') }}</h3>
+            <span v-if="project.status" class="badge" :class="{ 'badge--public': project.status === 'public' }">
+              {{ t('projects.' + project.status + '_label') }}
             </span>
           </div>
-          <h3 :id="`project-${proj.slug}`" class="showcase-card__title">{{ t(`projects.${proj.slug}.name`) }}</h3>
-          <p class="showcase-card__desc">{{ t(`projects.${proj.slug}.description`) }}</p>
-          <div class="card-tech">
-            <span v-for="tech in proj.technologies.slice(0, 5)" :key="tech" class="chip chip--sm">{{ tech }}</span>
-          </div>
-          <div class="card-actions">
+          <p>{{ t('projects.' + project.slug + '.summary') }}</p>
+          <ul v-if="!expanded" class="project__tech" :aria-label="t('projects.tech_label')">
+            <li v-for="tech in project.technologies.slice(0, 3)" :key="tech">{{ tech }}</li>
+          </ul>
+          <div class="project__actions">
             <button
-              class="card-action-primary"
               type="button"
-              :aria-label="t('projects.open', { name: t(`projects.${proj.slug}.name`) })"
-              @click="emit('select', proj)"
+              class="text-link project__open"
+              :aria-label="t('projects.open', { name: t('projects.' + project.slug + '.name') })"
+              aria-haspopup="dialog"
+              @click="openProject($event, project)"
             >
-              {{ t('projects.see_details') }} <span class="card-arrow" aria-hidden="true">→</span>
+              {{ t('projects.see_details') }}
+              <svg viewBox="0 0 20 20" aria-hidden="true">
+                <path d="M2 10h15m-6-6 6 6-6 6" />
+              </svg>
             </button>
             <a
-              v-if="proj.repoUrl"
-              class="card-action-repo"
-              :href="proj.repoUrl"
+              v-if="project.repoUrl"
+              class="text-link project__repo"
+              :href="project.repoUrl"
               target="_blank"
               rel="noopener noreferrer"
-              :aria-label="t('projects.repo_label') + ': ' + proj.title"
+              :aria-label="t('projects.repo_label') + ': ' + t('projects.' + project.slug + '.name')"
             >
-              GitHub <span aria-hidden="true">↗</span>
+              GitHub
+              <svg viewBox="0 0 20 20" aria-hidden="true">
+                <path d="M5 15 15 5M5 5h10v10" />
+              </svg>
             </a>
           </div>
         </div>
@@ -252,514 +107,400 @@
 </template>
 
 <script lang="ts" setup>
-import { computed, ref } from 'vue'
+import { computed, nextTick, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { projects } from '@/data/projects'
+import { featuredProjects, projectCatalog } from '@/data/projects'
 import type { IProject } from '@/interfaces/project'
 
-type FilterId = 'all' | 'ai' | 'fullstack' | 'mobile_data' | 'public'
-
 const emit = defineEmits<{ (e: 'select', project: IProject): void }>()
+const { t, te } = useI18n()
+const toggle = ref<HTMLButtonElement>()
+const filterBar = ref<HTMLElement>()
+const expanded = ref(false)
+const activeFilter = ref<keyof typeof projectCatalog>('all')
+const visibleProjects = computed(() => expanded.value ? projectCatalog[activeFilter.value] : featuredProjects)
+const coverOf = (project: IProject) => project.cover ?? project.images?.[0]
 
-const { t } = useI18n()
-const activeFilter = ref<FilterId>('all')
-
-const FILTERS: Array<{ id: FilterId; labelKey: string }> = [
-  { id: 'all', labelKey: 'projects.filter_all' },
-  { id: 'ai', labelKey: 'projects.filter_ai' },
-  { id: 'fullstack', labelKey: 'projects.filter_fullstack' },
-  { id: 'mobile_data', labelKey: 'projects.filter_mobile_data' },
-  { id: 'public', labelKey: 'projects.filter_public' }
-]
-
-const PROJECT_GROUPS: Record<string, Array<Exclude<FilterId, 'all' | 'public'>>> = {
-  fictor360_ai: ['ai', 'fullstack'],
-  hr_platform: ['ai', 'fullstack'],
-  arcade_ai: ['ai', 'fullstack'],
-  agente_financeiro: ['ai'],
-  super_app: ['fullstack', 'mobile_data'],
-  yt_signals: ['ai', 'fullstack'],
-  ask_about_me: ['ai'],
-  theo_glpi: ['ai'],
-  candidate_portal: ['fullstack', 'ai'],
-  fictor360_pbi: ['fullstack', 'mobile_data'],
-  data_pipeline: ['mobile_data'],
-  filmoteca_tmdb: ['mobile_data']
+function coverAlt(project: IProject) {
+  const key = 'projects.' + project.slug
+  return t(te(key + '.cover_alt') ? key + '.cover_alt' : key + '.image_alt.0')
 }
 
-const FEATURED_SLUGS = new Set([
-  'fictor360_ai',
-  'hr_platform',
-  'arcade_ai',
-  'yt_signals',
-  'candidate_portal',
-  'super_app',
-  'filmoteca_tmdb'
-])
-const MOBILE_SHOT_SLUGS = new Set(['super_app', 'filmoteca_tmdb'])
-
-const isMobileShot = (slug: string) => MOBILE_SHOT_SLUGS.has(slug)
-
-const matchesFilter = (proj: IProject, filter: FilterId) => {
-  if (filter === 'all') return true
-  if (filter === 'public') return proj.status === 'public'
-  return PROJECT_GROUPS[proj.slug]?.includes(filter) ?? false
+function resetFilter() {
+  activeFilter.value = 'all'
+  filterBar.value?.querySelector('button')?.focus()
 }
 
-const filterCounts = computed<Record<FilterId, number>>(() => ({
-  all: projects.length,
-  ai: projects.filter(p => matchesFilter(p, 'ai')).length,
-  fullstack: projects.filter(p => matchesFilter(p, 'fullstack')).length,
-  mobile_data: projects.filter(p => matchesFilter(p, 'mobile_data')).length,
-  public: projects.filter(p => matchesFilter(p, 'public')).length
-}))
+async function toggleCatalog() {
+  expanded.value = !expanded.value
+  await nextTick()
+  resetFilter()
+  if (!expanded.value) toggle.value?.focus()
+}
 
-const leadProject = computed(() => projects.find(p => p.slug === 'fictor360_ai') ?? projects[0])
-const featuredVisualProjects = computed(() =>
-  ['hr_platform', 'arcade_ai', 'yt_signals', 'candidate_portal', 'super_app', 'filmoteca_tmdb']
-    .map(slug => projects.find(p => p.slug === slug))
-    .filter((p): p is IProject => Boolean(p))
-)
-const archiveProjects = computed(() => projects.filter(p => !FEATURED_SLUGS.has(p.slug)))
-const filteredProjects = computed(() => projects.filter(p => matchesFilter(p, activeFilter.value)))
+function openProject(event: MouseEvent, project: IProject) {
+  // Safari doesn't focus buttons on pointer activation. Give the dialog a return target.
+  const button = event.currentTarget as HTMLButtonElement
+  button.focus({ preventScroll: true })
+  emit('select', project)
+}
 </script>
 
 <style lang="scss" scoped>
+.projects {
+  container-type: inline-size;
+  overflow-wrap: anywhere;
+
+  svg {
+    width: 1.1em;
+    height: 1.1em;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+  }
+}
+
+.projects__header, .results {
+  @include flex-between;
+  flex-wrap: wrap;
+  gap: $space-8;
+}
+
 .projects__header {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-  margin-bottom: 36px;
+  margin-bottom: $space-24;
+
+  [aria-expanded="true"] .chevron {
+    transform: rotate(180deg);
+  }
 }
 
-.projects__head {
-  margin-bottom: 0;
-}
-
-.projects__filters {
+.filters {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-}
+  gap: $space-8;
 
-.filter-tab {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 40px;
-  padding: 8px 14px;
-  border-radius: 8px;
-  border: 1px solid $border;
-  background: rgba($surface, 0.7);
-  font-size: 13px;
-  font-weight: 500;
-  color: $muted;
-  transition: border-color $transition-fast, background-color $transition-fast, color $transition-fast;
+  button {
+    padding-inline: $space-12;
 
-  &:hover {
-    color: $secondary;
-    border-color: $border-strong;
-  }
-
-  &.active {
-    background: $secondary;
-    border-color: $secondary;
-    color: $bg;
-
-    .filter-tab__count {
-      color: rgba($bg, 0.68);
+    &[aria-pressed="true"] {
+      background: $secondary;
+      color: $bg;
     }
   }
-}
 
-.filter-tab__count {
-  font-family: $mono;
-  font-size: 11px;
-  color: $dim;
-}
-
-/* Shared card micro-elements */
-.card-meta {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px 12px;
-  flex-wrap: wrap;
-}
-
-.card-category {
-  font-size: 12px;
-  font-weight: 500;
-  color: $primary;
-  line-height: 1.35;
-}
-
-.status-badge {
-  font-family: $mono;
-  font-size: 10.5px;
-  padding: 3px 8px;
-  border-radius: 5px;
-  border: 1px solid $border;
-  color: $muted;
-  background: rgba($elevated, 0.7);
-
-  &--public {
-    color: $positive;
-    border-color: rgba($positive, 0.25);
-    background: rgba($positive, 0.08);
+  span {
+    font-family: $mono;
   }
 }
 
-.card-tech {
+.results {
+  min-height: 52px;
+  font-size: $type-meta;
+  color: $muted;
+}
+
+.project {
+  position: relative;
+  isolation: isolate;
+}
+
+.project__body {
   display: flex;
+  flex-direction: column;
+  gap: $space-12;
+  min-width: 0;
+}
+
+.project__heading, .project__actions, .project__tech {
+  display: flex;
+  align-items: center;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: $space-8 $space-12;
 }
 
-.card-actions {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding-top: 14px;
-  margin-top: auto;
-  border-top: 1px solid $border;
+h3 {
+  font: 700 1.25rem/1.2 $font-display;
+  letter-spacing: -0.02em;
 }
 
-.card-action-primary {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 40px;
-  font-size: 13.5px;
-  font-weight: 500;
-  color: $secondary;
-  transition: color $transition-fast;
+.badge {
+  padding: 3px 7px;
+  border-radius: 5px;
+  background: $elevated;
+  color: #b8c2d1;
+  font-size: 0.75rem;
+  line-height: 1.4;
 
+  &--public {
+    background: rgba($positive, 0.1);
+    color: $positive;
+  }
+}
+
+p {
+  color: #b0b9c8;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+
+.project__tech {
+  color: $muted;
+  font: 400 $type-meta/1.5 $mono;
+  gap: 4px $space-8;
+
+  li + li::before {
+    content: '·';
+    margin-right: $space-8;
+    color: $decoration;
+  }
+}
+
+.project__actions {
+  gap: $space-8 $space-24;
+}
+
+.project__open {
   &::after {
     content: '';
     position: absolute;
     inset: 0;
-    z-index: 1;
+  }
+
+  svg {
+    transition: transform $transition-fast;
+  }
+
+  &:hover svg {
+    transform: translateX(3px);
   }
 }
 
-.card-action-repo {
+.project__repo {
   position: relative;
-  z-index: 2;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  min-height: 40px;
-  padding: 0 4px;
-  font-size: 13px;
-  font-weight: 500;
-  color: $muted;
-  transition: color $transition-fast;
-
-  &:hover {
-    color: $primary;
-  }
-}
-
-.card-arrow {
-  color: $primary;
-  transition: transform $transition-fast;
-}
-
-/* Lead featured card */
-.lead-card {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-  background: $surface;
-  border: 1px solid $border;
-  border-radius: 16px;
-  overflow: hidden;
-  margin-bottom: 24px;
-  transition: border-color $transition-base, transform $transition-base;
-
-  &:hover,
-  &:focus-within {
-    border-color: $border-strong;
-    transform: translateY(-2px);
-
-    .card-action-primary {
-      color: #ffffff;
-    }
-
-    .card-arrow {
-      transform: translateX(4px);
-    }
-
-    .lead-card__media img {
-      transform: scale(1.02);
-    }
-  }
-
-  @media (max-width: $tablet) {
-    grid-template-columns: 1fr;
-  }
-}
-
-.lead-card__media {
-  background: radial-gradient(circle at 35% 30%, rgba($primary, 0.1), #0b0e16 78%);
-  border-right: 1px solid $border;
-  padding: 20px;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  img {
-    width: 100%;
-    height: auto;
-    max-height: 360px;
-    object-fit: contain;
-    border-radius: 10px;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
-    transition: transform $transition-slow;
-  }
-
-  @media (max-width: $tablet) {
-    border-right: 0;
-    border-bottom: 1px solid $border;
-    padding: 16px;
-
-    img {
-      max-height: 300px;
-    }
-  }
-}
-
-.lead-card__body {
-  padding: 32px;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-
-  @media (max-width: $mobile) {
-    padding: 22px 20px;
-  }
-}
-
-.lead-card__title {
-  font-family: $font-display;
-  font-size: clamp(22px, 2.5vw, 28px);
-  font-weight: 700;
-  letter-spacing: -0.025em;
-  line-height: 1.2;
   color: $secondary;
 }
 
-.lead-card__desc {
-  font-size: 14.5px;
-  line-height: 1.7;
-  color: $muted;
-}
-
-/* Visual 2-up showcase grid */
-.showcase-grid {
+.highlights {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
+  gap: $space-24;
 
-  @media (max-width: $mobile) {
-    grid-template-columns: 1fr;
-    gap: 18px;
-  }
-}
+  .project {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid $border;
+    border-radius: 16px;
+    overflow: hidden;
+    background: $surface;
+    transition: border-color $transition-fast;
 
-.showcase-card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  background: $surface;
-  border: 1px solid $border;
-  border-radius: 14px;
-  overflow: hidden;
-  transition: border-color $transition-base, transform $transition-base;
-
-  &:hover,
-  &:focus-within {
-    border-color: $border-strong;
-    transform: translateY(-2px);
-
-    .card-action-primary {
-      color: #ffffff;
-    }
-
-    .card-arrow {
-      transform: translateX(4px);
-    }
-
-    .showcase-card__media > img {
-      transform: scale(1.025);
+    &:hover, &:focus-within {
+      border-color: rgba($primary, 0.55);
     }
   }
-}
 
-.showcase-card__media {
-  aspect-ratio: 16 / 10;
-  background: #0e111a;
-  border-bottom: 1px solid $border;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  > img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: top center;
-    transition: transform $transition-slow;
+  .project__body {
+    padding: $space-24 20px $space-12;
+    flex: 1;
   }
-}
 
-.showcase-card__media--mobile {
-  background: radial-gradient(circle at 50% 25%, rgba($primary, 0.14), rgba($bg, 0.92) 75%);
-  padding: 20px 24px 0;
-  align-items: flex-start;
-}
-
-.phone-frame {
-  width: min(210px, 52%);
-  aspect-ratio: 9 / 17.5;
-  border-radius: 22px 22px 0 0;
-  border: 4px solid #222736;
-  border-bottom: 0;
-  background: #0b0d12;
-  overflow: hidden;
-  box-shadow: 0 18px 38px rgba(0, 0, 0, 0.55);
-
-  img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: top center;
+  p {
+    flex: 1;
   }
-}
 
-.showcase-card__body {
-  padding: 24px;
-  display: flex;
-  flex-direction: column;
-  gap: 13px;
-  flex: 1;
-
-  @media (max-width: $mobile) {
-    padding: 20px;
-  }
-}
-
-.showcase-card__title {
-  font-family: $font-display;
-  font-size: 20px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  line-height: 1.25;
-  color: $secondary;
-}
-
-.showcase-card__desc {
-  font-size: 14px;
-  line-height: 1.65;
-  color: $muted;
-  flex: 1;
-}
-
-/* Archive / More projects */
-.archive {
-  margin-top: 52px;
-  padding-top: 40px;
-  border-top: 1px solid $border;
-}
-
-.archive__heading {
-  font-family: $font-display;
-  font-size: 20px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  color: $secondary;
-  margin-bottom: 24px;
-}
-
-.archive__grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
-
-  @media (max-width: $tablet) {
+  @container (min-width: 40rem) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  @media (max-width: $mobile) {
-    grid-template-columns: 1fr;
-  }
-}
+  @container (min-width: 59rem) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
 
-.archive-card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  background: rgba($surface, 0.75);
-  border: 1px solid $border;
-  border-radius: 12px;
-  overflow: hidden;
-  transition: border-color $transition-base, transform $transition-base;
+    .project:first-child {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: 54% 1fr;
 
-  &:hover,
-  &:focus-within {
-    border-color: $border-strong;
-    transform: translateY(-2px);
+      .project__body {
+        justify-content: center;
+        padding: $space-32 8%;
+        gap: $space-16;
+      }
 
-    .card-action-primary {
-      color: #ffffff;
-    }
+      h3 {
+        font-size: 1.875rem;
+      }
 
-    .card-arrow {
-      transform: translateX(4px);
+      p {
+        font-size: 1.0625rem;
+        flex: initial;
+      }
     }
   }
 }
 
-.archive-card__thumb {
-  aspect-ratio: 16 / 9;
-  background: #0e111a;
-  border-bottom: 1px solid $border;
-  overflow: hidden;
+.catalog {
+  .project {
+    padding-block: $space-16;
+    border-top: 1px solid $border;
+
+    &:hover h3 {
+      color: $glow;
+    }
+  }
+
+  .project__body {
+    gap: $space-8 $space-24;
+  }
+
+  @container (min-width: 43rem) {
+    .project__body {
+      display: grid;
+      grid-template-columns: 1fr 15rem;
+    }
+
+    .project__actions {
+      grid-area: 1 / 2 / 3;
+      align-self: center;
+    }
+  }
+}
+
+// Both frames use the same WebP. Coordinates are fractions of the original
+// screenshot, so the selected region scales with the 16:9 cover.
+@mixin crop($source-width, $x, $y, $width, $height) {
+  aspect-ratio: calc($width / $height);
 
   img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: top center;
+    width: calc(100% * $source-width / $width);
+    max-width: none;
+    position: absolute;
+    left: calc(-100% * $x / $width);
+    top: calc(-100% * $y / $height);
   }
 }
 
-.archive-card__body {
-  padding: 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 11px;
-  flex: 1;
+.project__media {
+  display: grid;
+  container-type: inline-size;
+  align-items: center;
+  background: $bg;
 }
 
-.archive-card__title {
-  font-family: $font-display;
-  font-size: 17px;
-  font-weight: 700;
-  letter-spacing: -0.015em;
-  line-height: 1.3;
-  color: $secondary;
+.cover {
+  @include flex-center;
+  aspect-ratio: 16 / 9;
+  position: relative;
+  overflow: hidden;
+  background: $elevated;
+  font: 700 1.5rem/1.2 $font-display;
 }
 
-.archive-card__desc {
-  font-size: 13.5px;
-  line-height: 1.65;
-  color: $muted;
-  flex: 1;
+.cover__context, .cover__detail {
+  position: absolute;
+  overflow: hidden;
+  border-radius: 8px;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.3);
+}
+
+.cover__detail {
+  width: 100%;
+}
+
+.cover--fictor360_ai {
+  background: radial-gradient(ellipse at 35% 110%, #437264, transparent 68%),
+    linear-gradient(115deg, #283a36, #0c2124);
+
+  .cover__context {
+    @include crop(1170, 105, 25, 598, 423);
+    width: 54%;
+    left: 5%;
+    transform: rotate(-4deg);
+  }
+
+  .cover__detail {
+    @include crop(1170, 905, 74, 265, 237);
+    width: 54%;
+    right: 5%;
+  }
+
+  @container (max-width: 28rem) {
+    .cover__context {
+      width: 61%;
+      top: 6%;
+      left: 9%;
+    }
+
+    .cover__detail {
+      @include crop(1170, 905, 240, 265, 70);
+      width: 79%;
+      bottom: 8%;
+    }
+  }
+}
+
+.cover--arcade_ai {
+  background: linear-gradient(125deg, #31254e, #19213d);
+
+  .cover__context {
+    @include crop(790, 170, 80, 258, 344);
+    width: 36%;
+    left: 6%;
+  }
+
+  .cover__detail {
+    @include crop(790, 554, 173, 176, 143);
+    width: 47%;
+    right: 6%;
+  }
+}
+
+.cover--hr_platform {
+  background: linear-gradient(125deg, #233966, #53699a);
+
+  .cover__context {
+    @include crop(790, 186, 458, 531, 183);
+    width: 83%;
+    bottom: 8%;
+  }
+
+  .cover__detail {
+    @include crop(790, 186, 207, 531, 96);
+    width: 89%;
+    top: 8%;
+  }
+}
+
+.cover--super_app {
+  background: linear-gradient(120deg, #354325, #687927);
+
+  .cover__context {
+    width: 23%;
+    left: 7%;
+    aspect-ratio: 1280 / 2629;
+    outline: 3px solid $bg;
+
+    // Hide the greeting and author on this particular app screen.
+    &::before, &::after {
+      content: '';
+      position: absolute;
+    }
+
+    &::before {
+      inset: 7% 10% 88% 3%;
+      background: #c6d400;
+    }
+
+    &::after {
+      inset: 82% 54% 12.75% 12%;
+      background: #eae9ec;
+    }
+  }
+
+  .cover__detail {
+    @include crop(420, 44, 177, 333, 160);
+    width: 59%;
+    right: 6%;
+  }
 }
 </style>

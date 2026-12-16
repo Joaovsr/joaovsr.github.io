@@ -15,9 +15,9 @@ export function useScrollReveal(rootRef: Ref<HTMLElement | undefined>) {
         revealed.add(entry.target)
         observer.unobserve(entry.target)
         const animation = entry.target.animate([
-          { opacity: 0, transform: 'translateY(20px)' },
-          { opacity: 1, transform: 'translateY(0)' }
-        ], { duration: 650, easing: 'cubic-bezier(.22, 1, .36, 1)' })
+          { opacity: 0.94 },
+          { opacity: 1 }
+        ], { duration: 320, easing: 'cubic-bezier(.22, 1, .36, 1)' })
         animations.add(animation)
         animation.onfinish = () => animations.delete(animation)
       }

@@ -2,8 +2,9 @@
   <dialog
     ref="dialog"
     class="cmd-dialog"
-    aria-label="Command palette"
+    :aria-label="t('command.button')"
     @close="onClose"
+    @keydown.esc.prevent="closePalette"
     @click="closeBackdrop"
   >
     <div class="cmd">
@@ -16,6 +17,11 @@
           ref="inputRef"
           v-model="query"
           type="search"
+          role="combobox"
+          :aria-label="t('command.placeholder')"
+          aria-expanded="true"
+          aria-controls="command-items"
+          :aria-activedescendant="orderedFlat[activeIndex]?.id"
           class="cmd__input"
           :placeholder="t('command.placeholder')"
           autocomplete="off"
@@ -24,19 +30,21 @@
         <kbd class="cmd__kbd">ESC</kbd>
       </div>
 
-      <div class="cmd__list" role="listbox">
+      <div id="command-items" class="cmd__list" role="listbox" :aria-label="t('command.button')">
         <template v-if="flatItems.length">
           <template v-for="group in groupedItems" :key="group.id">
             <div class="cmd__group">{{ group.label }}</div>
             <button
               v-for="item in group.items"
+              :id="item.id"
               :key="item.id"
               type="button"
               role="option"
+              tabindex="-1"
               class="cmd__item"
               :class="{ active: activeIndex === item.flatIndex }"
               :aria-selected="activeIndex === item.flatIndex"
-              @mouseenter="activeIndex = item.flatIndex"
+              @mousemove="activeIndex = item.flatIndex"
               @click="runItem(item)"
             >
               <span class="cmd__item-main">
@@ -50,6 +58,7 @@
         <p v-else class="cmd__empty">{{ t('command.empty') }}</p>
       </div>
 
+      <p class="cmd__feedback" role="status">{{ copyFeedback ? t(copyFeedback) : '' }}</p>
       <footer class="cmd__footer">
         <span><kbd>↑↓</kbd> {{ t('command.hint_nav') }}</span>
         <span><kbd>↵</kbd> {{ t('command.hint_select') }}</span>
@@ -62,6 +71,8 @@
 <script lang="ts" setup>
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { useRouter } from 'vue-router'
+import { NAV_SECTIONS } from '@/data/navigation'
 import { profile } from '@/data/profile'
 import { projects } from '@/data/projects'
 import { useCvPdf } from '@/composables/useCvPdf'
@@ -86,28 +97,35 @@ const emit = defineEmits<{
 }>()
 
 const { t } = useI18n()
+const router = useRouter()
 const { downloadCv } = useCvPdf()
 const dialog = ref<HTMLDialogElement | null>(null)
 const inputRef = ref<HTMLInputElement | null>(null)
 const query = ref('')
 const activeIndex = ref(0)
-const emailCopied = ref(false)
+const copyFeedback = ref('')
+let copyTimer: number | undefined
 
-function scrollToSection(id: string) {
-  closePalette()
-  const el = document.getElementById(id)
-  el?.scrollIntoView({ behavior: 'smooth' })
+let pendingProject: IProject | null = null
+
+function clearCopyFeedback() {
+  window.clearTimeout(copyTimer)
+  copyFeedback.value = ''
 }
 
 async function copyEmailAction() {
+  clearCopyFeedback()
+  const search = query.value
   try {
     await navigator.clipboard.writeText(profile.email)
-    emailCopied.value = true
-    window.setTimeout(() => {
-      emailCopied.value = false
-    }, 1800)
+    if (!dialog.value?.open || query.value !== search) return
+    copyFeedback.value = 'command.action_email_copied'
+    copyTimer = window.setTimeout(clearCopyFeedback, 1800)
   } catch {
-    window.location.href = `mailto:${profile.email}`
+    if (!dialog.value?.open || query.value !== search) return
+    copyFeedback.value = 'contact.copy_failed'
+    const address = dialog.value.querySelector('#act-email .cmd__item-sub')
+    if (address) window.getSelection()?.selectAllChildren(address)
   }
 }
 
@@ -127,7 +145,7 @@ const allItems = computed<CommandItem[]>(() => {
     {
       id: 'act-email',
       group: 'actions',
-      title: emailCopied.value ? t('command.action_email_copied') : t('command.action_email'),
+      title: t('command.action_email'),
       subtitle: profile.email,
       keywords: 'email contato mail copiar copy',
       run: () => {
@@ -169,14 +187,16 @@ const allItems = computed<CommandItem[]>(() => {
     }
   ]
 
-  const sectionIds = ['hero', 'projects', 'ask', 'now', 'experience', 'skills', 'contact'] as const
-  const sections: CommandItem[] = sectionIds.map(id => ({
+  const sections: CommandItem[] = NAV_SECTIONS.map(id => ({
     id: `sec-${id}`,
     group: 'sections',
     title: t(`nav.${id}`),
     meta: `#${id}`,
     keywords: `${id} ${t(`nav.${id}`)}`,
-    run: () => scrollToSection(id)
+    run: () => {
+      closePalette()
+      void router.push({ hash: `#${id}` })
+    }
   }))
 
   const projectItems: CommandItem[] = projects.map(proj => ({
@@ -185,10 +205,10 @@ const allItems = computed<CommandItem[]>(() => {
     title: t(`projects.${proj.slug}.name`),
     subtitle: proj.technologies.slice(0, 4).join(' · '),
     meta: proj.status === 'public' ? 'GitHub' : undefined,
-    keywords: `${proj.title} ${t(`projects.${proj.slug}.name`)} ${t(`projects.${proj.slug}.category`)} ${proj.technologies.join(' ')}`,
+    keywords: `${proj.slug} ${proj.title} ${t(`projects.${proj.slug}.name`)} ${t(`projects.${proj.slug}.category`)} ${proj.technologies.join(' ')}`,
     run: () => {
+      pendingProject = proj
       closePalette()
-      emit('select-project', proj)
     }
   }))
 
@@ -239,7 +259,9 @@ const groupedItems = computed(() => {
 const orderedFlat = computed(() => groupedItems.value.flatMap(g => g.items))
 
 watch(query, () => {
+  clearCopyFeedback()
   activeIndex.value = 0
+  dialog.value?.querySelector('.cmd__list')?.scrollTo(0, 0)
 })
 
 watch(
@@ -249,6 +271,7 @@ watch(
       query.value = ''
       activeIndex.value = 0
       dialog.value?.showModal()
+      dialog.value?.querySelector('.cmd__list')?.scrollTo(0, 0)
       document.body.style.overflow = 'hidden'
       await nextTick()
       inputRef.value?.focus()
@@ -265,12 +288,18 @@ function closePalette() {
 }
 
 function onClose() {
+  clearCopyFeedback()
   document.body.style.overflow = ''
   emit('close')
+  // Native close restores focus to the launcher before the detail takes over.
+  if (pendingProject) {
+    emit('select-project', pendingProject)
+    pendingProject = null
+  }
 }
 
 function closeBackdrop(event: MouseEvent) {
-  if (event.target !== dialog.value) return
+  if (!dialog.value || event.target !== dialog.value) return
   const bounds = dialog.value.getBoundingClientRect()
   if (
     event.clientX < bounds.left ||
@@ -299,12 +328,20 @@ function onInputKeydown(event: KeyboardEvent) {
     event.preventDefault()
     const current = orderedFlat.value[activeIndex.value]
     if (current) runItem(current)
+    return
+  } else {
+    return
   }
+  document.getElementById(orderedFlat.value[activeIndex.value].id)?.scrollIntoView({ block: 'nearest' })
 }
 
 function onGlobalKeydown(event: KeyboardEvent) {
   if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
     event.preventDefault()
+    if (!props.open && document.querySelector('dialog[open]')) return
+    if (document.activeElement === document.body || document.activeElement?.matches('main, main > section, .top__mobile-nav a')) {
+      document.querySelector<HTMLButtonElement>('.cmd-trigger')?.focus({ preventScroll: true })
+    }
     emit('toggle')
   }
 }
@@ -314,6 +351,7 @@ onMounted(() => {
 })
 
 onUnmounted(() => {
+  clearCopyFeedback()
   window.removeEventListener('keydown', onGlobalKeydown)
   document.body.style.overflow = ''
 })
@@ -322,7 +360,8 @@ onUnmounted(() => {
 <style scoped lang="scss">
 .cmd-dialog {
   width: min(600px, calc(100% - 28px));
-  margin: min(14vh, 110px) auto auto;
+  margin: min(10dvh, 110px) auto auto;
+  max-height: 85dvh;
   padding: 0;
   border: 1px solid $border-strong;
   border-radius: 16px;
@@ -337,11 +376,17 @@ onUnmounted(() => {
   backdrop-filter: blur(6px);
 }
 
+.cmd {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(85dvh - 2px);
+}
+
 .cmd__search {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 14px 18px;
+  padding: $space-8 $space-16;
   border-bottom: 1px solid $border;
 }
 
@@ -354,11 +399,11 @@ onUnmounted(() => {
   flex: 1;
   min-width: 0;
   border: 0;
-  outline: none;
+  min-height: 44px;
   background: transparent;
   color: $secondary;
   font-family: $font;
-  font-size: 15px;
+  font-size: 1rem;
 
   &::placeholder {
     color: $dim;
@@ -367,7 +412,7 @@ onUnmounted(() => {
 
 .cmd__kbd {
   font-family: $mono;
-  font-size: 10px;
+  font-size: $type-meta;
   color: $dim;
   padding: 3px 7px;
   border-radius: 5px;
@@ -376,7 +421,8 @@ onUnmounted(() => {
 }
 
 .cmd__list {
-  max-height: min(56vh, 420px);
+  max-height: min(56dvh, 420px);
+  overscroll-behavior: contain;
   overflow-y: auto;
   padding: 8px;
 }
@@ -384,12 +430,13 @@ onUnmounted(() => {
 .cmd__group {
   padding: 10px 10px 6px;
   font-family: $mono;
-  font-size: 10.5px;
+  font-size: $type-meta;
   color: $dim;
 }
 
 .cmd__item {
   width: 100%;
+  min-height: 44px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -420,17 +467,29 @@ onUnmounted(() => {
 }
 
 .cmd__item-sub {
-  font-size: 12px;
+  font-size: $type-meta;
   color: $dim;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
+#act-email .cmd__item-sub {
+  user-select: text;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.cmd__feedback:not(:empty) {
+  padding: $space-8 $space-16;
+  color: $muted;
+  font-size: $type-meta;
+}
+
 .cmd__item-meta {
   flex-shrink: 0;
   font-family: $mono;
-  font-size: 11px;
+  font-size: $type-meta;
   color: $primary;
 }
 
@@ -444,16 +503,17 @@ onUnmounted(() => {
 .cmd__footer {
   display: flex;
   align-items: center;
-  gap: 18px;
-  padding: 10px 18px;
+  gap: $space-8 $space-16;
+  flex-wrap: wrap;
+  padding: 10px $space-16;
   border-top: 1px solid $border;
   background: rgba($bg, 0.5);
-  font-size: 11.5px;
+  font-size: $type-meta;
   color: $dim;
 
   kbd {
     font-family: $mono;
-    font-size: 10px;
+    font-size: $type-meta;
     padding: 2px 5px;
     border-radius: 4px;
     border: 1px solid $border;

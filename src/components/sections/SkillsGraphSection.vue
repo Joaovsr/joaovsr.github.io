@@ -1,64 +1,65 @@
 <template>
   <section id="skills" class="section skills" aria-labelledby="skills-title">
-    <div class="section__head">
+    <div class="skills__head">
       <h2 id="skills-title" class="section__title">{{ t('skills.title') }}</h2>
-      <p class="section__sub">{{ t('skills.sub') }}</p>
+      <button
+        type="button"
+        class="text-link"
+        aria-controls="skills-list"
+        :aria-expanded="expanded"
+        @click="expanded = !expanded; selectedId = null"
+      >
+        {{ expanded ? t('skills.highlights') : t('skills.all', { count: skills.length }) }}
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12" /><path v-if="!expanded" d="M10 4v12" /></svg>
+      </button>
     </div>
 
-    <div class="skills__proof" aria-live="polite">
-      <template v-if="selectedSkill">
-        <div class="skills__proof-head">
-          <div class="skills__proof-title">
-            <span class="skills__proof-label">{{ t('skills.used_in') }}</span>
-            <span class="skills__proof-selected">{{ selectedSkill }}</span>
-          </div>
-          <button type="button" class="skills__clear" @click="selectedSkill = null">
-            {{ t('skills.clear') }}
-          </button>
-        </div>
+    <div id="skills-list">
+      <div v-for="group in expanded ? catalog : highlights" :key="group.key" class="skill-group">
+        <h3>{{ t('skills.categories.' + group.key) }}</h3>
+        <div class="skill-group__items">
+          <template v-for="{ id, name, icon, matches } in group.items" :key="id">
+            <button
+              v-if="matches.length"
+              :id="'skill-' + id"
+              type="button"
+              class="skill chip chip--skill"
+              :aria-pressed="selectedId === id"
+              :aria-label="t('skills.count', { name, count: matches.length }, matches.length)"
+              :aria-controls="selectedId === id ? 'skill-results' : undefined"
+              @click="toggleSkill(id)"
+            >
+              <component :is="icon" v-if="icon" aria-hidden="true" />
+              <span>{{ name }}</span> <span class="skill__count">{{ matches.length }}</span>
+            </button>
+            <span v-else class="skill">
+              <component :is="icon" v-if="icon" aria-hidden="true" />
+              <span>{{ name }}</span>
+            </span>
 
-        <div v-if="matchedProjects.length" class="skills__matches">
-          <button
-            v-for="proj in matchedProjects"
-            :key="proj.slug"
-            type="button"
-            class="skill-match"
-            @click="emit('select-project', proj)"
-          >
-            <span class="skill-match__name">{{ t(`projects.${proj.slug}.name`) }}</span>
-            <span class="skill-match__cat">{{ t(`projects.${proj.slug}.category`) }}</span>
-            <span class="skill-match__arrow" aria-hidden="true">→</span>
-          </button>
-        </div>
-        <p v-else class="skills__empty">{{ t('skills.no_projects') }}</p>
-      </template>
-
-      <p v-else class="skills__hint">{{ t('skills.select_hint') }}</p>
-    </div>
-
-    <div class="skills__grid">
-      <div v-for="cat in skillCatalog.categories" :key="cat" class="skill-group">
-        <div class="skill-group__head">
-          <h3 class="skill-group__name">{{ t(`skills.categories.${cat}`) }}</h3>
-          <span class="skill-group__count">{{ skillCatalog.byCategory[cat].length }}</span>
-        </div>
-
-        <div class="skill-group__tags">
-          <button
-            v-for="s in skillCatalog.byCategory[cat]"
-            :key="s.id"
-            type="button"
-            class="skill-tag"
-            :class="{
-              active: selectedSkill === s.name,
-              'has-projects': projectCountFor(s.name) > 0
-            }"
-            :aria-pressed="selectedSkill === s.name"
-            @click="toggleSkill(s.name)"
-          >
-            <component :is="s.icon" v-if="s.icon" class="skill-tag__icon" aria-hidden="true" />
-            <span>{{ s.name }}</span>
-          </button>
+            <section v-if="selectedId === id" id="skill-results" aria-labelledby="skill-results-title">
+              <div class="results__head">
+                <h4 id="skill-results-title">{{ t('skills.used_in', { name }) }}</h4>
+                <button type="button" class="text-link" @click="toggleSkill(id)">
+                  {{ t('skills.clear') }}
+                </button>
+              </div>
+              <div class="results__projects">
+                <button
+                  v-for="project in matches"
+                  :key="project.slug"
+                  type="button"
+                  class="skill-match"
+                  aria-haspopup="dialog"
+                  :aria-label="t('projects.open', { name: t('projects.' + project.slug + '.name') })"
+                  @click="openProject($event, project)"
+                >
+                  {{ t('projects.' + project.slug + '.name') }}
+                  <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6" /></svg>
+                </button>
+              </div>
+            </section>
+          </template>
         </div>
       </div>
     </div>
@@ -66,255 +67,186 @@
 </template>
 
 <script lang="ts" setup>
-import { computed, ref } from 'vue'
+import { nextTick, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { skillCatalog } from '@/data/skills'
+import { featuredSkillGroups, projectsForSkill, skillCatalog, skills } from '@/data/skills'
 import { projects } from '@/data/projects'
 import type { IProject } from '@/interfaces/project'
 
 const emit = defineEmits<{ (e: 'select-project', project: IProject): void }>()
-
 const { t } = useI18n()
-const selectedSkill = ref<string | null>(null)
+const expanded = ref(false)
+const selectedId = ref<number | null>(null)
+const byId = new Map(skills.map(skill => [
+  skill.id, { ...skill, matches: projectsForSkill(skill.name, projects) }
+]))
+const highlights = featuredSkillGroups.map(({ key, ids }) => ({
+  key, items: ids.map(id => byId.get(id)!)
+}))
+const catalog = skillCatalog.categories.map(key => ({
+  key, items: skillCatalog.byCategory[key].map(skill => byId.get(skill.id)!)
+}))
 
-const SKILL_ALIASES: Record<string, string[]> = {
-  'Generative AI': ['OpenAI', 'Azure OpenAI', 'LangChain'],
-  RAG: ['pgvector', 'Azure OpenAI', 'OpenAI'],
-  Agents: ['LangChain', 'OpenAI', 'Azure OpenAI', 'Power BI MCP'],
-  'Tool Calling': ['Power BI MCP', 'OpenAI', 'LangChain'],
-  'Vector Databases': ['pgvector'],
-  WebSockets: ['WebSocket'],
-  SQL: ['SQL', 'PostgreSQL'],
-  'Power BI': ['Power BI', 'Power BI Embedded', 'Power BI MCP'],
-  'ETL / ELT': ['Pandas', 'Python'],
-  'JavaScript (ES6+)': ['JavaScript'],
-  'APIs REST': ['API', 'FastAPI', 'NestJS'],
-  Security: ['OAuth2', 'Azure AD', 'RLS', 'Webhooks HMAC']
+async function toggleSkill(id: number) {
+  selectedId.value = selectedId.value === id ? null : id
+  await nextTick()
+  const trigger = document.getElementById('skill-' + id)
+  trigger?.focus({ preventScroll: true })
+  const firstProject = document.querySelector('#skill-results .skill-match')
+  const target = firstProject && firstProject.getBoundingClientRect().bottom > window.innerHeight
+    ? firstProject
+    : trigger
+  target?.scrollIntoView({ block: 'nearest', behavior: 'instant' })
 }
 
-function projectsForSkill(skillName: string): IProject[] {
-  const needles = [skillName, ...(SKILL_ALIASES[skillName] ?? [])].map(s => s.toLowerCase())
-  return projects.filter(proj =>
-    proj.technologies.some(tech => {
-      const normalized = tech.toLowerCase()
-      return needles.some(n => normalized === n || normalized.includes(n))
-    })
-  )
-}
-
-const projectCountCache = new Map<string, number>()
-function projectCountFor(skillName: string): number {
-  if (!projectCountCache.has(skillName)) {
-    projectCountCache.set(skillName, projectsForSkill(skillName).length)
-  }
-  return projectCountCache.get(skillName) ?? 0
-}
-
-const matchedProjects = computed(() =>
-  selectedSkill.value ? projectsForSkill(selectedSkill.value) : []
-)
-
-function toggleSkill(name: string) {
-  selectedSkill.value = selectedSkill.value === name ? null : name
+function openProject(event: MouseEvent, project: IProject) {
+  // Give the native dialog a return target even on browsers that don't focus on tap.
+  const button = event.currentTarget as HTMLButtonElement
+  button.focus({ preventScroll: true })
+  emit('select-project', project)
 }
 </script>
 
 <style lang="scss" scoped>
-.skills__proof {
-  margin-bottom: 28px;
-  padding: 18px 22px;
-  border-radius: 12px;
-  border: 1px solid $border;
-  background: $surface;
-  min-height: 62px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 14px;
+.skills {
+  overflow-wrap: anywhere;
 }
 
-.skills__hint,
-.skills__empty {
-  font-size: 13.5px;
-  color: $muted;
-  line-height: 1.5;
-}
-
-.skills__proof-head {
+.skills__head, .results__head {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 12px;
+  gap: 0 $space-16;
 }
 
-.skills__proof-title {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
+.skills__head {
+  margin-bottom: $space-24;
 }
 
-.skills__proof-label {
-  font-size: 13px;
-  color: $dim;
+.text-link svg, .skill-match svg {
+  width: 1.1em;
+  height: 1.1em;
+  flex: none;
+  fill: none;
+  stroke: $primary;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
-.skills__proof-selected {
-  font-family: $mono;
-  font-size: 12.5px;
-  font-weight: 500;
-  color: $primary;
-  padding: 3px 9px;
-  border-radius: 6px;
-  background: rgba($primary, 0.12);
-}
+.skill-group {
+  display: grid;
+  grid-template-columns: 24% minmax(0, 1fr);
+  gap: $space-12 $space-24;
+  align-items: start;
+  border-top: 1px solid $border-strong;
+  padding-block: $space-16;
 
-.skills__clear {
-  font-size: 12.5px;
-  color: $muted;
-  min-height: 36px;
-  padding: 4px 10px;
-  border-radius: 6px;
-  border: 1px solid $border;
-  transition: color $transition-fast, border-color $transition-fast;
-
-  &:hover {
-    color: $secondary;
-    border-color: $border-strong;
+  &:last-child {
+    padding-bottom: 0;
   }
-}
 
-.skills__matches {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
+  h3 {
+    font: 600 1.125rem/1.4 $font-display;
+    letter-spacing: -0.015em;
+    padding-block: 10px;
+  }
 
-.skill-match {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 42px;
-  padding: 8px 14px;
-  border-radius: 8px;
-  border: 1px solid $border-strong;
-  background: rgba($bg, 0.55);
-  text-align: left;
-  transition: border-color $transition-fast, background-color $transition-fast;
+  @include mobile {
+    grid-template-columns: minmax(0, 1fr);
 
-  &:hover {
-    border-color: rgba($primary, 0.55);
-    background: rgba($primary, 0.08);
-
-    .skill-match__arrow {
-      transform: translateX(3px);
+    h3 {
+      padding: 0;
     }
   }
 }
 
-.skill-match__name {
-  font-size: 13.5px;
-  font-weight: 600;
-  color: $secondary;
-}
-
-.skill-match__cat {
-  font-size: 12px;
-  color: $dim;
-
-  @media (max-width: $mobile) {
-    display: none;
-  }
-}
-
-.skill-match__arrow {
-  color: $primary;
-  transition: transform $transition-fast;
-}
-
-.skills__grid {
+.skill-group__items, .results__projects {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
+  gap: $space-8;
+  grid-template-columns: repeat(auto-fill, minmax(min(10rem, 100%), 1fr));
+}
 
-  @media (max-width: $mobile) {
-    grid-template-columns: 1fr;
-    gap: 16px;
+.skill-group__items {
+  // Keep the active row intact when its full-width results are inserted.
+  grid-auto-flow: dense;
+
+  @media (width < 368px) {
+    grid-template-columns: repeat(auto-fill, minmax(min(8.75rem, 100%), 1fr));
+
+    .skill {
+      gap: 5px;
+      padding-inline: 6px;
+    }
   }
 }
 
-.skill-group {
-  background: rgba($surface, 0.65);
-  border: 1px solid $border;
-  border-radius: 14px;
-  padding: 22px;
+.skill {
   display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.skill-group__head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid $border;
-}
-
-.skill-group__name {
-  font-family: $font-display;
-  font-size: 16px;
-  font-weight: 700;
-  letter-spacing: -0.015em;
-  color: $secondary;
-}
-
-.skill-group__count {
-  font-family: $mono;
-  font-size: 11px;
-  color: $dim;
-}
-
-.skill-group__tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.skill-tag {
-  display: inline-flex;
   align-items: center;
-  gap: 6px;
-  min-height: 34px;
-  padding: 6px 11px;
-  border-radius: 7px;
-  border: 1px solid $border;
-  background: rgba($bg, 0.45);
-  font-size: 12.5px;
+  gap: $space-8;
+  padding: $space-8 10px;
   color: $muted;
-  transition: border-color $transition-fast, color $transition-fast, background-color $transition-fast;
+  text-align: left;
+  font: 500 0.875rem/1.4 $font;
 
-  &.has-projects {
-    color: rgba($secondary, 0.88);
+  svg {
+    width: 18px;
+    height: 18px;
+    flex: none;
   }
+
+  &.chip {
+    color: $secondary;
+    background: $surface;
+    border-color: $border-strong;
+
+    &:hover, &[aria-pressed="true"] {
+      background: rgba($primary, 0.12);
+      border-color: $primary;
+    }
+
+    &[aria-pressed="true"] {
+      box-shadow: inset 0 0 0 1px $primary;
+    }
+  }
+}
+
+.skill__count {
+  margin-left: auto;
+  font: 500 $type-meta $mono;
+  color: $primary;
+}
+
+#skill-results {
+  grid-column: 1 / -1;
+  padding: $space-8 $space-16 $space-16;
+  background: rgba($primary, 0.07);
+  border-radius: 8px;
+}
+
+.results__head {
+  margin-bottom: $space-8;
+}
+
+.skill-match {
+  scroll-margin-bottom: $space-24;
+  display: flex;
+  justify-content: space-between;
+  gap: $space-8;
+  align-items: center;
+  min-height: 44px;
+  padding: $space-8 $space-12;
+  border: 1px solid $border-strong;
+  border-radius: 6px;
+  background: $surface;
+  color: $secondary;
+  font-size: 0.875rem;
+  text-align: left;
 
   &:hover {
-    border-color: $border-strong;
-    color: $secondary;
-    background: $elevated;
-  }
-
-  &.active {
     border-color: $primary;
-    background: rgba($primary, 0.14);
-    color: #ffffff;
   }
-}
-
-.skill-tag__icon {
-  width: 14px;
-  height: 14px;
-  flex-shrink: 0;
 }
 </style>

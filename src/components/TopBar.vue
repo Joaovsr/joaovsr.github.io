@@ -1,19 +1,18 @@
 <template>
-  <header class="top">
+  <header ref="header" class="top">
     <div class="top__inner">
-      <a href="#hero" class="top__brand" :aria-label="profile.name">
-        <span class="top__mark" aria-hidden="true">JV</span>
-        <span class="top__name">{{ profile.nameShort }}</span>
+      <a href="#hero" class="top__brand" :aria-label="`JV ${profile.name}`">
+        <span class="top__mark" aria-hidden="true">JV</span> <span class="top__name">{{ profile.nameShort }}</span>
       </a>
 
       <nav class="top__nav" :aria-label="t('navigation')">
         <a
-          v-for="(s, i) in NAV_SECTIONS"
+          v-for="s in NAV_SECTIONS"
           :key="s"
           :href="`#${s}`"
           class="top__link"
-          :class="{ active: activeIdx === i }"
-          :aria-current="activeIdx === i ? 'location' : undefined"
+          :class="{ active: activeSection === s }"
+          :aria-current="activeSection === s ? 'location' : undefined"
         >
           {{ t(`nav.${s}`) }}
         </a>
@@ -23,8 +22,9 @@
         <button
           type="button"
           class="cmd-trigger"
-          :aria-label="`${t('command.button')} (Cmd+K)`"
-          @click="emit('open-command')"
+          :aria-label="`${t('command.button')} ⌘K`"
+          aria-keyshortcuts="Meta+k Control+k"
+          @click="openCommand"
         >
           <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
             <circle cx="9" cy="9" r="6" />
@@ -34,8 +34,8 @@
           <kbd class="cmd-trigger__kbd">⌘K</kbd>
         </button>
 
-        <details ref="mobileNav" class="top__mobile-nav" @keydown.esc.prevent="closeMobileNav">
-          <summary :aria-label="t('navigation')">
+        <details ref="mobileNav" class="top__mobile-nav" @keydown.esc.prevent="closeMobileNav" @focusout="onMenuFocusOut">
+          <summary :aria-label="`Menu · ${t('navigation')}`">
             <span>Menu</span>
             <svg class="top__menu-icon" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
               <path d="M3 6h14M3 10h14M3 14h14" />
@@ -43,11 +43,11 @@
           </summary>
           <nav :aria-label="t('navigation')">
             <a
-              v-for="(s, i) in NAV_SECTIONS"
+              v-for="s in NAV_SECTIONS"
               :key="s"
               :href="`#${s}`"
-              :class="{ active: activeIdx === i }"
-              :aria-current="activeIdx === i ? 'location' : undefined"
+              :class="{ active: activeSection === s }"
+              :aria-current="activeSection === s ? 'location' : undefined"
               @click="mobileNav?.removeAttribute('open')"
             >
               {{ t(`nav.${s}`) }}
@@ -55,7 +55,7 @@
           </nav>
         </details>
 
-        <button class="lang" type="button" :aria-label="t('change_language')" @click="toggleLocale">
+        <button class="lang" type="button" :aria-label="`PT / EN · ${t('change_language')}`" @click="toggleLocale">
           <span :class="{ 'lang__active': locale === 'pt-BR' }" lang="pt-BR">PT</span>
           <span class="lang__separator" aria-hidden="true">/</span>
           <span :class="{ 'lang__active': locale === 'en-US' }" lang="en-US">EN</span>
@@ -66,45 +66,92 @@
 </template>
 
 <script lang="ts" setup>
-import { onMounted, onUnmounted, ref } from 'vue'
+import { nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
+import { NAV_SECTIONS } from '@/data/navigation'
 import { useI18n } from 'vue-i18n'
 import { profile } from '@/data/profile'
 import { toggleLocale } from '@/plugins/i18n'
 
 const emit = defineEmits<{ (e: 'open-command'): void }>()
 
-const NAV_SECTIONS = ['hero', 'projects', 'ask', 'experience', 'skills', 'contact'] as const
-
 const { t, locale } = useI18n()
-const activeIdx = ref(0)
+const header = ref<HTMLElement>()
+const activeSection = ref<typeof NAV_SECTIONS[number]>('hero')
 const mobileNav = ref<HTMLDetailsElement>()
+
+function openCommand(event: MouseEvent) {
+  // Safari does not focus buttons on pointer activation.
+  if (event.currentTarget instanceof HTMLButtonElement) event.currentTarget.focus({ preventScroll: true })
+  emit('open-command')
+}
 
 function closeMobileNav() {
   mobileNav.value?.removeAttribute('open')
   mobileNav.value?.querySelector('summary')?.focus()
 }
 
-let observer: IntersectionObserver | null = null
+function onMenuFocusOut(event: FocusEvent) {
+  if (event.relatedTarget instanceof Node && !mobileNav.value?.contains(event.relatedTarget)) {
+    mobileNav.value?.removeAttribute('open')
+  }
+}
+
+let observer: ResizeObserver
+let headerHeight = 0
+
+function updateActiveSection() {
+  // Several anchors can share the final scroll position on tall screens.
+  if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1) {
+    const focused = document.activeElement
+    const target = NAV_SECTIONS.find(id => id === focused?.id)
+    activeSection.value = target && focused && focused.getBoundingClientRect().top >= headerHeight - 1
+      ? target
+      : 'contact'
+    return
+  }
+
+  let current: typeof activeSection.value = 'hero'
+  for (const id of NAV_SECTIONS) {
+    const section = document.getElementById(id)
+    if (!section || section.getBoundingClientRect().top > headerHeight + 32) break
+    current = id
+  }
+  activeSection.value = current
+}
+
+// Moving between clamped anchors doesn't dispatch a scroll event.
+function onFocusIn(event: FocusEvent) {
+  if (event.target instanceof HTMLElement && event.target.matches('main > section')) updateActiveSection()
+}
+
+function measureHeader() {
+  headerHeight = header.value!.offsetHeight
+  document.documentElement.style.setProperty('--top-height', headerHeight + 'px')
+  updateActiveSection()
+}
 
 onMounted(() => {
-  observer = new IntersectionObserver(
-    entries => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue
-        const idx = NAV_SECTIONS.findIndex(id => id === entry.target.id)
-        if (idx !== -1) activeIdx.value = idx
-      }
-    },
-    { threshold: 0, rootMargin: '-40% 0px -50% 0px' }
-  )
-  for (const id of NAV_SECTIONS) {
-    const el = document.getElementById(id)
-    if (el) observer.observe(el)
-  }
+  measureHeader()
+  observer = new ResizeObserver(measureHeader)
+  observer.observe(header.value!)
+  document.addEventListener('focusin', onFocusIn)
+  window.addEventListener('scroll', updateActiveSection, { passive: true })
 })
 
 onUnmounted(() => {
-  observer?.disconnect()
+  observer.disconnect()
+  document.removeEventListener('focusin', onFocusIn)
+  window.removeEventListener('scroll', updateActiveSection)
+  document.documentElement.style.removeProperty('--top-height')
+})
+
+// Translated text above the viewport can change the current section's offset.
+watch(locale, async () => {
+  const section = document.getElementById(activeSection.value)
+  if (!section) return
+  const top = section.getBoundingClientRect().top
+  await nextTick()
+  window.scrollBy({ top: section.getBoundingClientRect().top - top, behavior: 'instant' })
 })
 </script>
 
@@ -122,14 +169,14 @@ onUnmounted(() => {
 }
 
 .top__inner {
-  max-width: 1180px;
+  max-width: $content-width;
   min-height: 72px;
   margin: 0 auto;
-  padding: 12px 48px;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  padding: $space-12 var(--gutter);
+  display: flex;
+  justify-content: space-between;
   align-items: center;
-  gap: 20px;
+  gap: $space-12;
 }
 
 .top__brand {
@@ -137,6 +184,7 @@ onUnmounted(() => {
   align-items: center;
   gap: 10px;
   min-height: 44px;
+  min-width: 44px;
   width: fit-content;
   white-space: nowrap;
 }
@@ -150,7 +198,7 @@ onUnmounted(() => {
   background: $elevated;
   border: 1px solid $border-strong;
   font-family: $font-display;
-  font-size: 12px;
+  font-size: $type-meta;
   font-weight: 700;
   letter-spacing: -0.02em;
   color: $secondary;
@@ -168,17 +216,18 @@ onUnmounted(() => {
   display: flex;
   align-items: center;
   gap: 2px;
-  justify-self: center;
 }
 
 .top__link {
   position: relative;
+  min-width: 44px;
+  justify-content: center;
   display: inline-flex;
   align-items: center;
-  min-height: 40px;
-  padding: 8px 12px;
+  min-height: 44px;
+  padding: $space-8;
   border-radius: 7px;
-  font-size: 13.5px;
+  font-size: $type-meta;
   font-weight: 500;
   color: $muted;
   transition: color $transition-fast, background-color $transition-fast;
@@ -197,7 +246,6 @@ onUnmounted(() => {
 .top__actions {
   display: flex;
   align-items: center;
-  justify-self: end;
   gap: 8px;
 }
 
@@ -205,13 +253,13 @@ onUnmounted(() => {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  min-height: 40px;
+  min-height: 44px;
   padding: 7px 10px;
   border-radius: 7px;
   border: 1px solid $border;
   background: rgba($surface, 0.8);
   color: $muted;
-  font-size: 12.5px;
+  font-size: $type-meta;
   transition: border-color $transition-fast, color $transition-fast, background-color $transition-fast;
 
   &:hover {
@@ -223,7 +271,7 @@ onUnmounted(() => {
 
 .cmd-trigger__kbd {
   font-family: $mono;
-  font-size: 10.5px;
+  font-size: $type-meta;
   color: $dim;
   padding: 1px 5px;
   border-radius: 4px;
@@ -240,12 +288,12 @@ onUnmounted(() => {
   align-items: center;
   gap: 6px;
   font-family: $mono;
-  font-size: 11px;
+  font-size: $type-meta;
   color: $dim;
   border: 1px solid $border;
   border-radius: 7px;
   padding: 8px 11px;
-  min-height: 40px;
+  min-height: 44px;
   background: rgba($surface, 0.8);
   cursor: pointer;
   transition: border-color $transition-fast, background-color $transition-fast;
@@ -265,30 +313,11 @@ onUnmounted(() => {
   color: $dim;
 }
 
-@media (max-width: $tablet) {
+@media (max-width: 1140px) {
   .top__inner {
-    grid-template-columns: auto 1fr auto;
-    gap: 12px;
-    padding-inline: 24px;
-  }
-
-  .top__link {
-    padding-inline: 9px;
-    font-size: 12.5px;
-  }
-
-  .cmd-trigger__label {
-    display: none;
-  }
-}
-
-@media (max-width: $mobile) {
-  .top__inner {
-    display: flex;
-    justify-content: space-between;
     gap: 10px;
     min-height: 68px;
-    padding: 10px 20px;
+    padding-block: 10px;
   }
 
   .top__nav {
@@ -297,12 +326,11 @@ onUnmounted(() => {
 
   .cmd-trigger {
     min-width: 44px;
-    min-height: 44px;
     justify-content: center;
     padding: 10px;
   }
 
-  .cmd-trigger__kbd {
+  .cmd-trigger__label, .cmd-trigger__kbd {
     display: none;
   }
 
@@ -320,7 +348,7 @@ onUnmounted(() => {
     border: 1px solid $border;
     border-radius: 7px;
     background: $surface;
-    font-size: 13px;
+    font-size: $type-meta;
     color: $secondary;
     cursor: pointer;
     list-style: none;
@@ -333,8 +361,10 @@ onUnmounted(() => {
   .top__mobile-nav nav {
     position: absolute;
     top: calc(100% + 6px);
-    left: 20px;
-    right: 20px;
+    inset-inline: var(--gutter);
+    max-height: calc(100dvh - var(--top-height) - 16px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
     display: grid;
     gap: 2px;
     padding: 8px;
@@ -371,11 +401,7 @@ onUnmounted(() => {
   }
 }
 
-@media (max-width: 400px) {
-  .top__inner {
-    padding-inline: 16px;
-  }
-
+@media (max-width: 460px) {
   .top__name {
     font-size: 14px;
   }
@@ -386,6 +412,12 @@ onUnmounted(() => {
 
   .top__mobile-nav summary {
     min-width: 44px;
+  }
+}
+
+@media (max-width: 359px) {
+  .top__name {
+    display: none;
   }
 }
 </style>

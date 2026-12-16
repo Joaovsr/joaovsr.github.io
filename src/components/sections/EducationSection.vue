@@ -1,32 +1,42 @@
 <template>
-  <section class="section edu" aria-labelledby="education-title">
-    <div class="section__head">
+  <section id="education" class="section edu" aria-labelledby="education-title">
+    <div>
       <h2 id="education-title" class="section__title">{{ t('education.title') }}</h2>
+      <ul>
+        <li v-for="edu in education" :key="edu.slug" class="degree">
+          <span class="eyebrow">
+            {{ formatDate(edu.startDate, locale) }} — {{ edu.finishDate ? formatDate(edu.finishDate, locale) : t('education.ongoing') }}
+          </span>
+          <h3>{{ t(`education.${edu.slug}.degree`) }}</h3>
+          <p>{{ edu.institution }}</p>
+          <p v-if="te(`education.${edu.slug}.focus`)" class="degree__focus">{{ t(`education.${edu.slug}.focus`) }}</p>
+        </li>
+      </ul>
     </div>
 
-    <div class="edu__grid">
-      <div class="edu__col">
-        <article v-for="edu in education" :key="edu.slug" class="edu-item">
-          <div class="edu-item__top">
-            <span class="edu-item__period">
-              {{ formatDate(edu.startDate, locale) }} — {{ edu.finishDate ? formatDate(edu.finishDate, locale) : t('education.ongoing') }}
-            </span>
-            <span v-if="!edu.finishDate" class="edu-item__badge">{{ t('education.ongoing') }}</span>
-          </div>
-          <h3 class="edu-item__deg">{{ t(`education.${edu.slug}.degree`) }}</h3>
-          <p class="edu-item__inst">{{ edu.institution }}</p>
-        </article>
-      </div>
-
-      <div class="certs">
-        <h3 class="certs__title">{{ t('education.certifications_title') }}</h3>
-        <ul class="certs__list">
-          <li v-for="cert in certifications" :key="cert.id" class="cert">
-            <span class="cert__title">{{ cert.title }}</span>
-            <span class="cert__issuer">{{ cert.issuer }}</span>
+    <div class="certs">
+      <h3 class="section__title">{{ t('education.certifications_title') }}</h3>
+      <ul>
+        <li v-for="cert in featured" :key="cert.id">
+          {{ cert.title }}
+          <p>{{ cert.issuer }}</p>
+        </li>
+      </ul>
+      <details v-if="remaining.length">
+        <summary class="text-link">
+          <span class="show">{{ t('education.more', { count: remaining.length }) }}</span>
+          <span class="hide">{{ t('education.less') }}</span>
+          <svg viewBox="0 0 16 16" aria-hidden="true">
+            <path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" />
+          </svg>
+        </summary>
+        <ul>
+          <li v-for="cert in remaining" :key="cert.id">
+            {{ cert.title }}
+            <p>{{ cert.issuer }}</p>
           </li>
         </ul>
-      </div>
+      </details>
     </div>
   </section>
 </template>
@@ -36,125 +46,78 @@ import { useI18n } from 'vue-i18n'
 import { education, certifications } from '@/data/education'
 import { formatDate } from '@/utils/portfolio'
 
-const { t, locale } = useI18n()
+const { t, te, locale } = useI18n()
+const featured = certifications.slice(0, 3)
+const remaining = certifications.slice(featured.length)
 </script>
 
 <style lang="scss" scoped>
-.edu__grid {
+.edu {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 48px;
-  align-items: start;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: $space-64;
+  overflow-wrap: anywhere;
 
-  @media (max-width: $tablet) {
-    grid-template-columns: 1fr;
-    gap: 36px;
+  @include mobile {
+    grid-template-columns: minmax(0, 1fr);
+    gap: $space-32;
   }
 }
 
-.edu__col {
-  display: flex;
-  flex-direction: column;
+.section__title {
+  margin-bottom: $space-24;
 }
 
-.edu-item {
-  padding: 20px 0;
+li {
   border-top: 1px solid $border;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
+  padding-block: $space-16;
+  line-height: 1.5;
 
-  &:first-child {
-    padding-top: 0;
-    border-top: 0;
+  p {
+    color: $muted;
+    font-size: $type-meta;
+    font-weight: 400;
+    margin-top: 4px;
   }
 }
 
-.edu-item__top {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
+.degree h3 {
+  font: 700 clamp(1.125rem, 1rem + 0.4vw, 1.375rem)/1.3 $font-display;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  margin-top: $space-8;
 }
 
-.edu-item__period {
-  font-family: $mono;
-  font-size: 12px;
-  color: $primary;
+p.degree__focus {
+  font-size: 1rem;
+  margin-top: $space-12;
 }
 
-.edu-item__badge {
-  font-family: $mono;
-  font-size: 10.5px;
-  padding: 2px 8px;
-  border-radius: 5px;
-  color: $accent;
-  border: 1px solid rgba($accent, 0.28);
-  background: rgba($accent, 0.08);
+.degree:last-child {
+  padding-bottom: 0;
 }
 
-.edu-item__deg {
-  font-family: $font-display;
-  font-size: 16.5px;
-  font-weight: 700;
-  letter-spacing: -0.015em;
-  line-height: 1.35;
-  color: $secondary;
-}
-
-.edu-item__inst {
-  font-size: 13.5px;
-  color: $muted;
-}
-
-.certs {
-  background: rgba($surface, 0.65);
-  border: 1px solid $border;
-  border-radius: 14px;
-  padding: 24px;
-}
-
-.certs__title {
-  font-family: $font-display;
-  font-size: 16px;
-  font-weight: 700;
-  letter-spacing: -0.015em;
-  color: $secondary;
-  margin-bottom: 14px;
-}
-
-.certs__list {
-  display: flex;
-  flex-direction: column;
-}
-
-.cert {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  padding: 11px 0;
-  border-top: 1px solid $border;
-
-  &:first-child {
-    border-top: 0;
-    padding-top: 4px;
-  }
-
-  &:last-child {
-    padding-bottom: 0;
-  }
-}
-
-.cert__title {
-  font-size: 13.5px;
+.certs li {
   font-weight: 500;
-  color: $secondary;
-  line-height: 1.45;
 }
 
-.cert__issuer {
-  font-family: $mono;
-  font-size: 11px;
-  color: $dim;
+summary {
+  cursor: pointer;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+
+  svg {
+    width: 1.1em;
+  }
+}
+
+details:not([open]) .hide, details[open] .show {
+  display: none;
+}
+
+details[open] summary svg {
+  transform: rotate(180deg);
 }
 </style>

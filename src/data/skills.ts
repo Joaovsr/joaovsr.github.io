@@ -1,3 +1,4 @@
+import type { IProject } from '@/interfaces/project'
 import type { ISkill } from '@/interfaces/skill'
 import ReactLogo from '@/components/icons/skills/ReactLogo.vue'
 import VueLogo from '@/components/icons/skills/VueLogo.vue'
@@ -149,4 +150,44 @@ export const skillCatalog = {
   all: skills,
   byCategory: buildByCategory(),
   categories: CATEGORY_ORDER
+}
+
+// Presentation only. The CV and the expanded catalog keep the categories above.
+export const featuredSkillGroups = [
+  { key: 'ai', ids: [2, 3, 4, 16] },
+  { key: 'backend', ids: [22, 25, 21, 23] },
+  { key: 'interfaces', ids: [65, 61, 66] },
+  { key: 'infrastructure', ids: [54, 47, 53] }
+]
+
+const technologyNames: Record<string, string[]> = {
+  'JavaScript (ES6+)': ['JavaScript'],
+  WebSockets: ['WebSocket'],
+  'Power BI': ['Power BI Embedded', 'Power BI MCP'],
+  SQL: ['PostgreSQL'],
+  'Vector Databases': ['pgvector']
+}
+
+// Additional relationships documented in the project descriptions and solutions.
+// An AI provider, vector store or framework alone doesn't establish a specific use.
+const confirmedSkills: Record<string, string[]> = {
+  fictor360_ai: ['Generative AI', 'Agents', 'LangGraph', 'Prompt Engineering'],
+  hr_platform: ['RAG', 'Security'],
+  arcade_ai: ['Generative AI', 'Agents'],
+  agente_financeiro: ['Generative AI', 'Agents', 'Tool Calling', 'Security'],
+  super_app: ['Power BI', 'Azure DevOps', 'Push Notifications', 'Security'],
+  yt_signals: ['Generative AI'],
+  ask_about_me: ['Generative AI', 'RAG', 'Evals'],
+  theo_glpi: ['Generative AI', 'Agents'],
+  candidate_portal: ['Security'],
+  fictor360_pbi: ['Security'],
+  data_pipeline: ['ETL / ELT']
+}
+
+export function projectsForSkill(name: string, projects: IProject[]) {
+  const names = [name, ...(technologyNames[name] ?? [])].map(label => label.toLowerCase())
+  return projects.filter(project =>
+    project.technologies.some(tech => names.includes(tech.trim().toLowerCase())) ||
+    confirmedSkills[project.slug]?.includes(name)
+  )
 }

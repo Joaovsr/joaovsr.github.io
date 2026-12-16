@@ -115,7 +115,17 @@ console.log('Motion checked: pointer bounds, reset, touch, reduced motion, visib
 const { useScrollReveal } = await load('useScrollReveal')
 let reveals = 0
 let cancelled = 0
-const section = { animate() { reveals++; return { cancel() { cancelled++ } } } }
+const section = {
+  animate(keyframes, options) {
+    reveals++
+    assert.ok(options.duration > 0 && options.duration <= 400, 'Section entrance lasts at most 400 ms')
+    for (const frame of keyframes) {
+      assert.ok(frame.opacity > 0, 'Reading content stays visible throughout the entrance')
+      assert.equal(frame.transform, undefined, 'Section text stays in place')
+    }
+    return { cancel() { cancelled++ } }
+  }
+}
 globalThis.IntersectionObserver = class {
   constructor(callback) { this.callback = callback; observer = this }
   observe(target) { this.target = target }

@@ -13,10 +13,10 @@
   "nav": {
     "hero": "About",
     "projects": "Projects",
-    "ask": "Ask",
-    "now": "Now",
     "experience": "Experience",
+    "ask": "Ask",
     "skills": "Skills",
+    "education": "Education",
     "contact": "Contact"
   },
   "about": {
@@ -46,25 +46,37 @@
     "self_employed": {
       "company": "Self-employed",
       "role": "Full Stack Developer · AI Engineer",
+      "summary": "I build a conversational agent that qualifies leads and an AI platform that analyzes legal documents at scale.",
       "description": "I work on the architecture, development and maintenance of two strategic AI solutions: a conversational agent for lead qualification and conversion, and a platform for analyzing and processing large volumes of legal documents.\n\nI evaluate and benchmark large language models (LLMs), considering performance, response quality, latency and cost-effectiveness.\n\nI develop and evolve scalable AWS architectures using AWS Lambda and Amazon ECS, focusing on performance, scalability and cost optimization.\n\nI develop APIs and integrations in Python and TypeScript with FastAPI and NestJS, as well as solutions using RAG, embeddings, vector databases and semantic search."
     },
     "fictor": {
       "role": "Senior Full Stack Developer · Generative AI & AI Agents",
+      "summary": "I led development of InCubo, bringing vehicle and accommodation bookings, announcements and business metrics into one app.",
       "description": "I led the architecture and development of the corporate Super-App, building mobile, web and backend applications with Flutter, React and NestJS to centralize services, operational processes and internal communication across the group.\n\nI designed and developed a multitenant HR platform with RBAC using NestJS, TypeScript, Next.js and React. It covers job opening requests and approvals, candidate management through a Kanban pipeline and an integrated Candidate Portal for applications, tracking and synchronization.\n\nI refactored the WhatsApp debt collection agent with FastAPI and LangGraph, integrating it with the Agrosys ERP through an MCP Server, with automated messages and human handoff.\n\nI maintained the group's portals and analytics solutions, including Insights360 and Power BI Embedded, with Microsoft Entra ID, RLS and Azure DevOps integration.\n\nI automated builds and deployments with CI/CD pipelines in Azure DevOps, Docker and Kubernetes."
     },
     "atalaia_dev": {
       "role": "Mid-level Full Stack Developer",
+      "summary": "I built a collections agent that automates parts of payment negotiations on WhatsApp.",
       "description": "I designed and built a debt collection agent integrated with WhatsApp, automating negotiation steps and contributing to the recovery of outstanding payments.\n\nI built Python data integrations and automations to collect, process and deliver information for corporate applications and business analysis.\n\nI deployed Metabase, integrating data, building analytical models and creating dashboards to support business decisions.\n\nI delivered internal systems for booking vehicles, accommodation and meeting rooms, with NestJS APIs and React and TypeScript interfaces."
     },
     "atalaia_it": {
       "role": "IT Technician",
+      "summary": "I automated routine tasks with Python and Selenium and earned a promotion to Full Stack Developer.",
       "description": "I provided technical support, maintained IT infrastructure and supported corporate systems to help keep operations running.\n\nI developed up to 20 RPA solutions with Python and Selenium to automate repetitive operational work and reduce manual tasks.\n\nI contributed to the Atalaia Alimentos website in Django, including configuration and deployment on a GoDaddy VPS.\n\nAs my responsibilities expanded into software development and process automation, I was promoted internally to Full Stack Developer."
     },
     "inss": {
       "role": "IT Intern",
+      "summary": "I restored operating systems and helped users resolve network and hardware issues.",
       "description": "I maintained computers and supported users with hardware, software and networking issues. I also recovered systems and reinstalled operating systems."
     },
-    "eyebrow": "Background"
+    "eyebrow": "Background",
+    "show_details": "View details",
+    "hide_details": "Hide details",
+    "skill_names": {
+      "Suporte Técnico": "Technical support",
+      "Redes": "Networking",
+      "Infraestrutura": "Infrastructure"
+    }
   },
   "skills": {
     "title": "Tools I work with",
@@ -74,16 +86,23 @@
       "data": "Data",
       "devops": "DevOps / Infra",
       "mobile": "Mobile",
-      "frontend": "Frontend"
+      "frontend": "Frontend",
+      "interfaces": "Interfaces",
+      "infrastructure": "Infrastructure & data"
     },
     "sub": "Technologies I use daily. Select any technology to see which projects apply it.",
-    "used_in": "Related projects",
-    "select_hint": "Click any technology below to see the projects where it is used.",
-    "no_projects": "Used in daily engineering work and private deliveries outside the showcase.",
+    "all": "All technologies ({count})",
+    "highlights": "Show highlights",
+    "count": "{name} {count} project | {name} {count} projects",
+    "used_in": "Projects using {name}",
     "clear": "Clear selection"
   },
+  "projectDetail": {
+    "fit": "Fit image to window",
+    "show": "Show image {number} of {count} · {description}"
+  },
   "projects": {
-    "title": "Selected work",
+    "title": "Projects",
     "private_label": "Private project",
     "repo_label": "View on GitHub",
     "site_label": "View site",
@@ -92,11 +111,12 @@
       "description": "An internal app for Fictor Alimentos that brings together vehicle reservations, hotel bookings, announcements and dashboards. I built the mobile and web interfaces and backend, with corporate authentication and module-level permissions.",
       "problem": "Vehicle reservations lived in spreadsheets, announcements in emails and business metrics in separate portals. Hotel bookings were handled by phone.",
       "solution": "I built InCubo with Flutter, React and NestJS, integrating Azure AD login, module-level permissions, Firebase and RabbitMQ notifications, AI-assisted reservation validation and Power BI dashboards. It runs on Kubernetes with Azure DevOps deployment.",
-      "result": "The app was adopted across the group and replaced four separate systems. The project reported around 40% fewer operational IT requests.",
+      "result": "Teams can now book vehicles and accommodation in the app without relying on spreadsheets or phone calls.",
       "name": "InCubo",
       "category": "Corporate app / Fictor Alimentos",
-      "image_alt": "Internal announcements screen in the InCubo mobile app",
-      "summary": "Bookings, announcements and business data in one app. I built the mobile app, web interface and backend connecting the group's operations."
+      "image_alt": ["Internal announcements screen in the InCubo mobile app"],
+      "summary": "Teams make reservations, read announcements and check business metrics in one app.",
+      "cover_alt": "InCubo home screen and a close-up of an internal announcement"
     },
     "fictor360_pbi": {
       "description": "I integrated Power BI reports into the super-app. Each person sees the data allowed by their profile, using user and Azure AD group rules.",
@@ -105,7 +125,7 @@
       "result": "Access moved from individual licensing to a capacity-based model. Reports became available inside the app with per-user data permissions.",
       "name": "Fictor360",
       "category": "Data / Power BI Embedded",
-      "image_alt": "Fictor360 portal displaying Power BI reports",
+      "image_alt": ["Fictor360 portal displaying Power BI reports"],
       "summary": "Power BI dashboards inside the app, with access defined by each person's profile."
     },
     "hr_platform": {
@@ -115,18 +135,23 @@
       "result": "HR can track candidates and deadlines in a Kanban, with automatically scored résumés. Queued processing handles batches without blocking the interface.",
       "name": "People management",
       "category": "Recruitment / Applied AI",
-      "image_alt": "Fictor Alimentos people management platform interface",
-      "summary": "From opening a role to the interview: approvals, Kanban and résumé analysis in one HR platform."
+      "image_alt": [
+        "Fictor RH home page with the company mission and values",
+        "Job fit assessment with technical and behavioral scores"
+      ],
+      "summary": "HR teams track approvals, candidates and résumé reviews in one place.",
+      "cover_alt": "Scores and skills analysis from a job fit assessment"
     },
     "fictor360_ai": {
       "description": "An agent that takes natural language questions, generates DAX queries and accesses Power BI semantic models. Answers stream back alongside the queried data.",
       "problem": "For deeper analysis, managers depended on someone who knew DAX and the structure of their Power BI models.",
       "solution": "I connected the agent to Power BI through MCP, exposing tables, measures and relationships as context. The flow generates and validates DAX before execution. I used LangChain, LangGraph and Azure OpenAI, with WebSocket streaming and example question-query pairs to guide generation.",
-      "result": "Users can ask a question and receive data with a chart without writing DAX. The conversation sits alongside the dashboard during analysis.",
+      "result": "Managers can check the data behind each answer and continue their analysis without leaving the dashboard.",
       "name": "Fictor360 AI",
       "category": "AI agent / Data analysis",
-      "image_alt": "Fictor360 conversational agent alongside a dashboard",
-      "summary": "Questions become Power BI queries, with answers and charts on the same screen."
+      "image_alt": ["Fictor360 conversational agent alongside a dashboard"],
+      "summary": "Ask a question in Portuguese and get a chart from your Power BI data without writing DAX.",
+      "cover_alt": "Power BI chart and a question in Portuguese about totals by company in Fictor360 AI"
     },
     "candidate_portal": {
       "description": "A public recruitment portal connected to the internal HR system, with Google, LinkedIn or email login, résumé analysis and webhook synchronization.",
@@ -135,17 +160,20 @@
       "result": "Candidates follow their applications through the portal. HR receives scored résumés directly in the management system.",
       "name": "Candidate portal",
       "category": "Web / Recruitment",
-      "image_alt": "Fictor Alimentos jobs and applications portal",
+      "image_alt": [
+        "Candidate portal home page with key figures and job opportunities at Fictor Alimentos",
+        "Candidate portal sign-in with Google, LinkedIn or email"
+      ],
       "summary": "A place to find roles, send a résumé and follow an application, connected to the HR system."
     },
     "data_pipeline": {
       "description": "Python pipelines for extracting, transforming and loading internal data. I deployed Metabase so managers could access their metrics, with dashboards and consolidation in Power BI.",
       "problem": "ERP systems, spreadsheets and APIs supplied inconsistent formats. Consolidation was manual, and managers depended on IT to retrieve metrics.",
       "solution": "I automated extraction and transformation with Python and Pandas, deployed Metabase and connected dashboards to Power BI for company reporting.",
-      "result": "More than ten automated dashboards run daily. Managers access their metrics without asking IT for each query.",
+      "result": "Managers can check metrics updated daily without asking IT to run each analysis.",
       "name": "Data pipelines",
       "category": "Automation / Business intelligence",
-      "image_alt": "Illustrative diagram of a Python data pipeline",
+      "image_alt": ["Illustrative diagram of a Python data pipeline"],
       "summary": "ERP, spreadsheet and API data brought together with Python to power the company's reporting."
     },
     "problem_label": "The problem",
@@ -155,7 +183,6 @@
     "screenshots_pending": "Screenshots coming soon.",
     "see_details": "View project",
     "close": "Close",
-    "intro": "Web and mobile applications, AI agents and integrations I built in personal and professional projects.",
     "open": "View project {name}",
     "enlarge": "Enlarge image {number}",
     "image_hint": "Click an image to view it at its original size.",
@@ -164,12 +191,18 @@
     "arcade_ai": {
       "name": "Arcade AI",
       "category": "Game platform / AI agents",
-      "summary": "A React and Canvas arcade with Tetris, Snake and Breakout playable manually or by real-time AI agents via OpenAI, LM Studio or a local heuristic.",
+      "summary": "Play manually or compare your moves with an AI agent’s decisions in real time.",
       "description": "An arcade platform built with React, TypeScript and HTML5 Canvas featuring classic games (Tetris, Snake and Breakout) with a real-time autonomous AI mode. Each game uses a tailored move planner supporting OpenAI (Decisions and Responses API), local LM Studio models, an offline heuristic and a live decision panel.",
       "problem": "Having language models play different real-time arcade classics requires adapting the decision space per game, handling latency under continuous gameplay and making the agent's reasoning observable on the board.",
       "solution": "I expanded the initial Tetris engine into a multi-game platform with a home catalog, quick game switching, procedural Web Audio and keyboard/touch controls. I built game-specific planners: piece-by-piece evaluation for Tetris, full-route path planning for Snake and predictive trajectory aiming for Breakout. A Vite server proxy connects OpenAI Decisions, OpenAI Responses and LM Studio alongside a local heuristic solver, rendering Canvas target overlays and a live log of confidence, latency and token usage.",
-      "result": "A catalog with Tetris, Snake and Breakout playable manually or autonomously with live AI inspection, backed by unit tests and upcoming titles planned (Pong, 2048 and Space Invaders). OpenAI and LM Studio run through the local Vite proxy, while the local heuristic runs standalone.",
-      "image_alt": "Arcade AI interface showing the game catalog and live AI agents playing Tetris, Snake and Breakout"
+      "result": "In Tetris, Snake and Breakout, players can see the target of each move and test the agent even without connecting to an AI service.",
+      "image_alt": [
+        "Arcade AI catalog with Tetris, Snake and Breakout available to play or test with AI",
+        "Tetris game showing the next pieces and agent decisions",
+        "Snake game with the snake approaching food and the agent panel alongside",
+        "Breakout game showing the ball trajectory and agent decisions"
+      ],
+      "cover_alt": "A game of Breakout alongside the AI agent’s live decisions"
     },
     "yt_signals": {
       "name": "YT Signals",
@@ -179,7 +212,7 @@
       "problem": "Understanding audience feedback requires reviewing scattered messages and manually connecting opinions, topics and examples.",
       "solution": "I integrated the YouTube Data API with OpenAI to structure comments into topics, sentiment and insights. I built the React interface, Node.js server and a Chrome extension that opens an analysis from a video, with local history and graph navigation.",
       "result": "A locally runnable web application and extension with a summary, map and comments supporting each topic. The extension has not been published in the store; public API access and usage limits are still evolving.",
-      "image_alt": "YT Signals map showing topics, comments and a summary of a YouTube video analysis"
+      "image_alt": ["YT Signals map showing topics, comments and a summary of a YouTube video analysis"]
     },
     "agente_financeiro": {
       "name": "Agente Financeiro",
@@ -207,7 +240,7 @@
       "problem": "Exploring a movie catalog and maintaining a personal collection requires combining remote search, filters, pagination and access to favorites without a network connection.",
       "solution": "I built the application in Kotlin, using Jetpack Compose for the main screens, an XML Fragment for details and the TMDB API through Retrofit and Paging 3. Favorites are stored locally with Room.",
       "result": "An application with an editorial home screen, filtered search, movie details and a local collection of favorites. The current version requires no login and does not synchronize the collection with a TMDB account.",
-      "image_alt": "Filmoteca TMDB home screen with a featured movie and catalog carousels"
+      "image_alt": ["Filmoteca TMDB home screen with a featured movie and catalog carousels"]
     },
     "ask_about_me": {
       "name": "Ask About Me",
@@ -224,13 +257,16 @@
     "filter_fullstack": "Full Stack",
     "filter_mobile_data": "Mobile & Data",
     "filter_public": "Open source",
-    "more_title": "More projects and prototypes",
-    "count": "{count} projects"
+    "count": "{count} projects",
+    "view_all": "View all projects ({count})",
+    "show_featured": "Show highlights",
+    "clear_filter": "Clear filter",
+    "filter_label": "Filter projects"
   },
   "ask": {
-    "related_questions": "Related questions",
-    "prompt_title": "Choose a question to begin",
-    "prompt_body": "Explore details about my background, AI agent architecture, backend, mobile work and education.",
+    "related_questions": "Keep the conversation going",
+    "example": "Example",
+    "how": "How it works",
     "q21": "Who are you and what do you do?",
     "q21_chunk1": "João Vinicius Rodrigues: web and mobile development, from backend and frontend to deployment.",
     "q21_chunk2": "Work with AI agents, RAG and system integrations, supported by experience in IT support and infrastructure.",
@@ -255,7 +291,7 @@
     "q26_chunk1": "Email: joaovinicius2525{'@'}gmail.com.",
     "q26_chunk2": "GitHub: joaovsr. LinkedIn: joaovinirodrigues.",
     "q26_answer": "You can email me at joaovinicius2525{'@'}gmail.com or contact me on LinkedIn under joaovinirodrigues. My GitHub username is joaovsr. The links are in the portfolio's contact section.",
-    "more_questions": "More questions",
+    "more_questions": "All questions ({count})",
     "q9": "What kind of project can we build together?",
     "q9_chunk1": "Self-employed work on lead qualification and conversion, legal document analysis and scalable AWS architectures.",
     "q9_chunk2": "Experience with web and mobile applications, internal systems and corporate integrations.",
@@ -305,12 +341,11 @@
     "q20_chunk2": "Documents produce reviewable proposals before entries are recorded. The project is still being validated for continuous use.",
     "q20_answer": "In the finance agent, the model interprets the message and requests tools, while the server validates authorization, business rules, calculations and writes. Documents produce proposals that must be reviewed and confirmed before entries are recorded. This project is still being validated for continuous use.",
     "title": "Ask about me",
-    "sub": "Explore my background, where I've worked and how I work. Choose a question and follow the related suggestions. This demonstration uses prepared answers and illustrative similarity values.",
-    "loading": "Preparing the answer.",
-    "answer_label": "Demonstration answer",
+    "sub": "This simulation uses prepared answers and illustrative similarity scores.",
+    "loading": "Preparing the answer…",
+    "explanation": "Search compares the question with excerpts from the portfolio. In an AI system, the closest matches would give the model context for its answer.",
     "similarity_label": "Illustrative similarity",
-    "retrieved": "Demonstration context",
-    "chunks": "excerpts",
+    "hide_questions": "Hide all questions",
     "pipeline": {
       "query": "question",
       "embed": "embed",
@@ -355,9 +390,11 @@
     "title": "Education",
     "certifications_title": "Certifications",
     "ongoing": "Ongoing",
-    "in_progress": "In progress",
+    "more": "Show {count} more certifications",
+    "less": "Show fewer certifications",
     "usp": {
-      "degree": "Lato Sensu Postgraduate MBA in Data Science, Artificial Intelligence and Analytics"
+      "degree": "Lato Sensu Postgraduate MBA in Data Science, Artificial Intelligence and Analytics",
+      "focus": "Deepening statistical foundations, LLM benchmarking (quality, latency and cost) and observability practices for applied AI systems in production."
     },
     "estacio": {
       "degree": "Information Technology Management"
@@ -368,55 +405,27 @@
   },
   "contact": {
     "title": "Let's talk.",
-    "subtitle": "I'm open to remote opportunities in software development and AI. Here's where you can find me.",
+    "subtitle": "I'm open to remote opportunities in software development and AI.",
     "email_label": "Send email",
     "copy_label": "Copy email",
-    "copied": "Copied!",
+    "copied": "Email copied.",
+    "copy_failed": "Couldn’t copy the email. Copy the address manually.",
     "github_label": "View GitHub",
     "linkedin_label": "View LinkedIn",
     "footer": "Built with Vue 3, TypeScript and SCSS"
   },
   "hero": {
-    "ask_cta": "Ask about me",
-    "tag": "AI · BACKEND · DATA",
-    "embed_label": "embedding vector · semantic representation",
-    "intro": "Software development portfolio",
-    "role": "Full stack developer, putting AI to work.",
-    "projects_cta": "Explore my work",
-    "portrait_note": "Open to remote work",
-    "headline": "Full stack.",
-    "headline_accent": "AI in practice.",
-    "current_label": "Current focus",
-    "current_value": "Self-employed in AI & Full Stack",
-    "education_label": "Currently studying",
-    "education_value": "MBA in Data Science & AI (USP)"
+    "role": "Full-stack developer and AI engineer",
+    "status": "Freelance · Open to remote work",
+    "bio": "I build web and mobile apps and AI agents that help teams query data and automate workflows.",
+    "projects_cta": "View projects",
+    "cv_cta": "CV",
+    "ask_cta": "Ask about me"
   },
   "skip_content": "Skip to content",
   "navigation": "Main navigation",
   "change_language": "Ler em português",
   "back_top": "Back to top",
-  "now": {
-    "title": "What I am building now",
-    "sub": "A snapshot of my current focus across engineering work, studies and open-source projects.",
-    "updated": "Updated in 2026",
-    "items": {
-      "building": {
-        "tag": "Production & architecture",
-        "title": "AI agents and AWS scale",
-        "body": "Working remotely as a self-employed engineer evolving a conversational lead qualification agent (text and voice) and a large-scale legal document analysis platform on AWS Lambda and Amazon ECS."
-      },
-      "studying": {
-        "tag": "Continuous learning",
-        "title": "MBA in Data Science, AI & Analytics at USP",
-        "body": "Deepening statistical foundations, LLM benchmarking (quality, latency and cost) and observability practices for applied AI systems in production."
-      },
-      "open_lab": {
-        "tag": "Open source",
-        "title": "Public projects in progress",
-        "body": "Expanding Arcade AI (Tetris, Snake and Breakout) with OpenAI and LM Studio agents and a live decision panel, refining the bilingual Ask About Me RAG backend with pgvector, and advancing Theo GLPI and Agente Financeiro flows."
-      }
-    }
-  },
   "command": {
     "button": "Search",
     "placeholder": "Search projects, technologies, sections or actions...",
