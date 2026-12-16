@@ -30,8 +30,7 @@
               @click="toggleSkill(id)"
             >
               <component :is="icon" v-if="icon" aria-hidden="true" />
-              <span>{{ name }}</span>
-              <span class="skill__count">{{ matches.length }}</span>
+              <span>{{ name }}</span> <span class="skill__count">{{ matches.length }}</span>
             </button>
             <span v-else class="skill">
               <component :is="icon" v-if="icon" aria-hidden="true" />

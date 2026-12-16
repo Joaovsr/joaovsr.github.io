@@ -93,13 +93,13 @@
     "sub": "Technologies I use daily. Select any technology to see which projects apply it.",
     "all": "All technologies ({count})",
     "highlights": "Show highlights",
-    "count": "{name}, {count} project | {name}, {count} projects",
+    "count": "{name} {count} project | {name} {count} projects",
     "used_in": "Projects using {name}",
     "clear": "Clear selection"
   },
   "projectDetail": {
     "fit": "Fit image to window",
-    "show": "Show image {number} of {count}"
+    "show": "Show image {number} of {count} · {description}"
   },
   "projects": {
     "title": "Projects",
@@ -114,7 +114,7 @@
       "result": "Teams can now book vehicles and accommodation in the app without relying on spreadsheets or phone calls.",
       "name": "InCubo",
       "category": "Corporate app / Fictor Alimentos",
-      "image_alt": "Internal announcements screen in the InCubo mobile app",
+      "image_alt": ["Internal announcements screen in the InCubo mobile app"],
       "summary": "Teams make reservations, read announcements and check business metrics in one app.",
       "cover_alt": "InCubo home screen and a close-up of an internal announcement"
     },
@@ -125,7 +125,7 @@
       "result": "Access moved from individual licensing to a capacity-based model. Reports became available inside the app with per-user data permissions.",
       "name": "Fictor360",
       "category": "Data / Power BI Embedded",
-      "image_alt": "Fictor360 portal displaying Power BI reports",
+      "image_alt": ["Fictor360 portal displaying Power BI reports"],
       "summary": "Power BI dashboards inside the app, with access defined by each person's profile."
     },
     "hr_platform": {
@@ -135,7 +135,10 @@
       "result": "HR can track candidates and deadlines in a Kanban, with automatically scored résumés. Queued processing handles batches without blocking the interface.",
       "name": "People management",
       "category": "Recruitment / Applied AI",
-      "image_alt": "Fictor Alimentos people management platform interface",
+      "image_alt": [
+        "Fictor RH home page with the company mission and values",
+        "Job fit assessment with technical and behavioral scores"
+      ],
       "summary": "HR teams track approvals, candidates and résumé reviews in one place.",
       "cover_alt": "Scores and skills analysis from a job fit assessment"
     },
@@ -146,7 +149,7 @@
       "result": "Managers can check the data behind each answer and continue their analysis without leaving the dashboard.",
       "name": "Fictor360 AI",
       "category": "AI agent / Data analysis",
-      "image_alt": "Fictor360 conversational agent alongside a dashboard",
+      "image_alt": ["Fictor360 conversational agent alongside a dashboard"],
       "summary": "Ask a question in Portuguese and get a chart from your Power BI data without writing DAX.",
       "cover_alt": "Power BI chart and a question in Portuguese about totals by company in Fictor360 AI"
     },
@@ -157,7 +160,10 @@
       "result": "Candidates follow their applications through the portal. HR receives scored résumés directly in the management system.",
       "name": "Candidate portal",
       "category": "Web / Recruitment",
-      "image_alt": "Fictor Alimentos jobs and applications portal",
+      "image_alt": [
+        "Candidate portal home page with key figures and job opportunities at Fictor Alimentos",
+        "Candidate portal sign-in with Google, LinkedIn or email"
+      ],
       "summary": "A place to find roles, send a résumé and follow an application, connected to the HR system."
     },
     "data_pipeline": {
@@ -167,7 +173,7 @@
       "result": "Managers can check metrics updated daily without asking IT to run each analysis.",
       "name": "Data pipelines",
       "category": "Automation / Business intelligence",
-      "image_alt": "Illustrative diagram of a Python data pipeline",
+      "image_alt": ["Illustrative diagram of a Python data pipeline"],
       "summary": "ERP, spreadsheet and API data brought together with Python to power the company's reporting."
     },
     "problem_label": "The problem",
@@ -190,7 +196,12 @@
       "problem": "Having language models play different real-time arcade classics requires adapting the decision space per game, handling latency under continuous gameplay and making the agent's reasoning observable on the board.",
       "solution": "I expanded the initial Tetris engine into a multi-game platform with a home catalog, quick game switching, procedural Web Audio and keyboard/touch controls. I built game-specific planners: piece-by-piece evaluation for Tetris, full-route path planning for Snake and predictive trajectory aiming for Breakout. A Vite server proxy connects OpenAI Decisions, OpenAI Responses and LM Studio alongside a local heuristic solver, rendering Canvas target overlays and a live log of confidence, latency and token usage.",
       "result": "In Tetris, Snake and Breakout, players can see the target of each move and test the agent even without connecting to an AI service.",
-      "image_alt": "Arcade AI interface showing the game catalog and live AI agents playing Tetris, Snake and Breakout",
+      "image_alt": [
+        "Arcade AI catalog with Tetris, Snake and Breakout available to play or test with AI",
+        "Tetris game showing the next pieces and agent decisions",
+        "Snake game with the snake approaching food and the agent panel alongside",
+        "Breakout game showing the ball trajectory and agent decisions"
+      ],
       "cover_alt": "A game of Breakout alongside the AI agent’s live decisions"
     },
     "yt_signals": {
@@ -201,7 +212,7 @@
       "problem": "Understanding audience feedback requires reviewing scattered messages and manually connecting opinions, topics and examples.",
       "solution": "I integrated the YouTube Data API with OpenAI to structure comments into topics, sentiment and insights. I built the React interface, Node.js server and a Chrome extension that opens an analysis from a video, with local history and graph navigation.",
       "result": "A locally runnable web application and extension with a summary, map and comments supporting each topic. The extension has not been published in the store; public API access and usage limits are still evolving.",
-      "image_alt": "YT Signals map showing topics, comments and a summary of a YouTube video analysis"
+      "image_alt": ["YT Signals map showing topics, comments and a summary of a YouTube video analysis"]
     },
     "agente_financeiro": {
       "name": "Agente Financeiro",
@@ -229,7 +240,7 @@
       "problem": "Exploring a movie catalog and maintaining a personal collection requires combining remote search, filters, pagination and access to favorites without a network connection.",
       "solution": "I built the application in Kotlin, using Jetpack Compose for the main screens, an XML Fragment for details and the TMDB API through Retrofit and Paging 3. Favorites are stored locally with Room.",
       "result": "An application with an editorial home screen, filtered search, movie details and a local collection of favorites. The current version requires no login and does not synchronize the collection with a TMDB account.",
-      "image_alt": "Filmoteca TMDB home screen with a featured movie and catalog carousels"
+      "image_alt": ["Filmoteca TMDB home screen with a featured movie and catalog carousels"]
     },
     "ask_about_me": {
       "name": "Ask About Me",

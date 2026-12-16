@@ -52,7 +52,7 @@
             </button>
             <div :key="current" class="viewer__pane" :tabindex="zoomed ? 0 : undefined">
               <div class="capture">
-                <img :src="current" :alt="t(prefix + 'image_alt')" />
+                <img :src="current" :alt="imageAlt(selected)" />
                 <span v-for="inset in masks[current]" :key="inset" :style="{ inset }" />
               </div>
             </div>
@@ -62,7 +62,7 @@
               v-for="(src, index) in images"
               :key="src"
               type="button"
-              :aria-label="t('projectDetail.show', { number: index + 1, count: images.length })"
+              :aria-label="t('projectDetail.show', { number: index + 1, count: images.length, description: imageAlt(index) })"
               :aria-pressed="index === selected"
               @click="selectImage(index)"
             >
@@ -109,6 +109,10 @@ const masks: Record<string, string[]> = {
   '/projects/super-app-mobile.webp': ['6.8% 9% 87.8% 2%', '81.8% 53% 12.5% 11%', '81.8% 0 12.5% 97%'],
   '/projects/fictor360ai.webp': ['57% 0 0 76.8%', '78.5% 23% 8.5% 67.5%', '6% 0 85.5% 76.8%'],
   '/projects/hr-platform-2.webp': ['5.5% 42% 85.5% 22%']
+}
+
+function imageAlt(index: number) {
+  return t(prefix.value + 'image_alt.' + index)
 }
 
 function selectImage(index: number) {

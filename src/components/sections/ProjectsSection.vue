@@ -123,7 +123,7 @@ const coverOf = (project: IProject) => project.cover ?? project.images?.[0]
 
 function coverAlt(project: IProject) {
   const key = 'projects.' + project.slug
-  return t(te(key + '.cover_alt') ? key + '.cover_alt' : key + '.image_alt')
+  return t(te(key + '.cover_alt') ? key + '.cover_alt' : key + '.image_alt.0')
 }
 
 function resetFilter() {

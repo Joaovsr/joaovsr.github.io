@@ -93,13 +93,13 @@
     "sub": "As tecnologias que uso no dia a dia. Selecione uma tecnologia para ver em quais projetos ela foi aplicada.",
     "all": "Todas as tecnologias ({count})",
     "highlights": "Mostrar destaques",
-    "count": "{name}, {count} projeto | {name}, {count} projetos",
+    "count": "{name} {count} projeto | {name} {count} projetos",
     "used_in": "Projetos com {name}",
     "clear": "Limpar seleção"
   },
   "projectDetail": {
     "fit": "Ajustar imagem à janela",
-    "show": "Mostrar imagem {number} de {count}"
+    "show": "Mostrar imagem {number} de {count} · {description}"
   },
   "projects": {
     "title": "Projetos",
@@ -114,7 +114,7 @@
       "result": "As equipes passaram a reservar veículos e hospedagem pelo aplicativo, sem depender de planilhas ou ligações.",
       "name": "InCubo",
       "category": "Aplicativo corporativo / Fictor Alimentos",
-      "image_alt": "Tela de comunicados internos do aplicativo InCubo",
+      "image_alt": ["Tela de comunicados internos do aplicativo InCubo"],
       "summary": "As equipes fazem reservas, leem comunicados e consultam indicadores no mesmo aplicativo.",
       "cover_alt": "Tela inicial do InCubo e detalhe de um comunicado interno"
     },
@@ -125,7 +125,7 @@
       "result": "O acesso passou do modelo de licenças individuais para o de capacidade. Os relatórios ficaram disponíveis no aplicativo, com permissões de dados por usuário.",
       "name": "Fictor360",
       "category": "Dados / Power BI Embedded",
-      "image_alt": "Portal Fictor360 com relatórios do Power BI",
+      "image_alt": ["Portal Fictor360 com relatórios do Power BI"],
       "summary": "Dashboards do Power BI dentro do aplicativo, com acesso definido pelo perfil de cada pessoa."
     },
     "hr_platform": {
@@ -135,7 +135,10 @@
       "result": "O RH passou a acompanhar candidatos e prazos em um Kanban, com currículos pontuados automaticamente. O processamento em fila permite analisar lotes de currículos sem bloquear a interface.",
       "name": "Gestão de pessoas",
       "category": "Recrutamento / IA aplicada",
-      "image_alt": "Interface da plataforma de gestão de pessoas da Fictor Alimentos",
+      "image_alt": [
+        "Página inicial do Fictor RH com missão e valores da empresa",
+        "Avaliação de aderência ao cargo com pontuações técnicas e comportamentais"
+      ],
       "summary": "O RH acompanha aprovações, candidatos e análises de currículos em um só lugar.",
       "cover_alt": "Pontuações e análise de competências na avaliação de aderência ao cargo"
     },
@@ -146,7 +149,7 @@
       "result": "Os gestores podem conferir os dados usados na resposta e continuar a análise sem sair do dashboard.",
       "name": "Fictor360 AI",
       "category": "Agente de IA / Análise de dados",
-      "image_alt": "Fictor360 com agente conversacional ao lado do dashboard",
+      "image_alt": ["Fictor360 com agente conversacional ao lado do dashboard"],
       "summary": "Basta perguntar em português para obter gráficos com dados do Power BI, sem escrever DAX.",
       "cover_alt": "Gráfico do Power BI e pergunta em português sobre os valores por empresa no Fictor360 AI"
     },
@@ -157,7 +160,10 @@
       "result": "Os candidatos acompanham suas candidaturas pelo portal. O RH recebe os currículos pontuados diretamente no sistema de gestão.",
       "name": "Portal do candidato",
       "category": "Web / Recrutamento",
-      "image_alt": "Portal de vagas e candidaturas da Fictor Alimentos",
+      "image_alt": [
+        "Página inicial do Portal do Candidato com indicadores e oportunidades na Fictor Alimentos",
+        "Entrada no Portal do Candidato com Google, LinkedIn ou e-mail"
+      ],
       "summary": "Um lugar para encontrar vagas, enviar o currículo e acompanhar a candidatura, conectado ao sistema de RH."
     },
     "data_pipeline": {
@@ -167,7 +173,7 @@
       "result": "Os gestores consultam os indicadores atualizados diariamente sem precisar pedir cada análise ao TI.",
       "name": "Pipelines de dados",
       "category": "Automação / Business intelligence",
-      "image_alt": "Diagrama ilustrativo de um pipeline de dados em Python",
+      "image_alt": ["Diagrama ilustrativo de um pipeline de dados em Python"],
       "summary": "Dados do ERP, de planilhas e de APIs reunidos com Python para alimentar os indicadores da empresa."
     },
     "problem_label": "O problema",
@@ -190,7 +196,12 @@
       "problem": "Colocar modelos de linguagem para jogar diferentes clássicos em tempo real exige adaptar o espaço de decisão de cada jogo, lidar com latência durante a ação contínua e manter o raciocínio do agente observável sobre o tabuleiro.",
       "solution": "Evoluí a engine inicial de Tetris para uma plataforma multi-jogo com catálogo inicial, troca rápida entre títulos, áudio procedural em Web Audio e controles de teclado e toque. Implementei planejadores dedicados por jogo: avaliação peça a peça no Tetris, planejamento de rotas completas no Snake e mira preditiva por trajetória no Breakout. Um proxy no servidor Vite conecta OpenAI Decisions, OpenAI Responses e LM Studio, além do modo heurístico local, exibindo alvo no Canvas e log em tempo real com confiança, latência e tokens.",
       "result": "Em Tetris, Snake e Breakout, o jogador pode acompanhar o alvo de cada jogada e testar o agente mesmo sem conexão com um serviço de IA.",
-      "image_alt": "Interface do Arcade AI exibindo o catálogo de jogos e agentes jogando Tetris, Snake e Breakout ao vivo",
+      "image_alt": [
+        "Catálogo do Arcade AI com Tetris, Snake e Breakout disponíveis para jogar ou testar com IA",
+        "Partida de Tetris com prévia das próximas peças e decisões do agente",
+        "Partida de Snake com a cobra se aproximando da comida e o painel do agente",
+        "Partida de Breakout com a trajetória da bola e as decisões do agente"
+      ],
       "cover_alt": "Partida de Breakout ao lado das decisões do agente em tempo real"
     },
     "yt_signals": {
@@ -201,7 +212,7 @@
       "problem": "Entender o que uma audiência comenta exige percorrer mensagens dispersas e relacionar opiniões, temas e exemplos manualmente.",
       "solution": "Integrei a YouTube Data API à OpenAI para estruturar comentários em temas, sentimentos e aprendizados. Desenvolvi a interface React, o servidor Node.js e uma extensão Chrome que abre a análise a partir do vídeo, com histórico local e navegação pelo grafo.",
       "result": "Aplicação web e extensão executáveis localmente, com resumo, mapa e comentários que sustentam cada tema. A extensão ainda não foi publicada na loja; acesso público à API e limites de uso continuam em evolução.",
-      "image_alt": "Mapa do YT Signals com temas, comentários e resumo de uma análise de vídeo do YouTube"
+      "image_alt": ["Mapa do YT Signals com temas, comentários e resumo de uma análise de vídeo do YouTube"]
     },
     "agente_financeiro": {
       "name": "Agente Financeiro",
@@ -229,7 +240,7 @@
       "problem": "Explorar um catálogo de filmes e manter uma coleção pessoal exige conciliar busca remota, filtros, paginação e acesso aos favoritos mesmo sem rede.",
       "solution": "Desenvolvi o aplicativo em Kotlin, com Jetpack Compose nas telas principais, detalhes em Fragment XML e integração à API do TMDB com Retrofit e Paging 3. Os favoritos são persistidos localmente com Room.",
       "result": "Aplicativo com início editorial, busca com filtros, detalhes dos filmes e coleção local de favoritos. A versão atual não exige login e não sincroniza a coleção com uma conta TMDB.",
-      "image_alt": "Tela inicial da Filmoteca TMDB com filme em destaque e carrosséis do catálogo"
+      "image_alt": ["Tela inicial da Filmoteca TMDB com filme em destaque e carrosséis do catálogo"]
     },
     "ask_about_me": {
       "name": "Ask About Me",

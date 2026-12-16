@@ -27,7 +27,7 @@ try {
     for (const { name, level } of copy.about.languages) {
       assert.ok(html.includes(name) && html.includes(level))
     }
-    const controls = [...html.matchAll(/<a href="([^"]+)"|<button\b/g)].map(match => match[1] ?? 'button')
+    const controls = [...html.matchAll(/<a\b[^>]*\shref="([^"]+)"|<button\b/g)].map(match => match[1] ?? 'button')
     assert.deepEqual(controls, ['#projects', 'button', '#ask', profile.social.github, profile.social.linkedin])
   }
   console.log('Hero checked: localized introduction, portrait, languages and action order.')

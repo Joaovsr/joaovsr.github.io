@@ -2,9 +2,9 @@
   "name": "joaovsr-portfolio",
   "version": "0.1.0",
   "scripts": {
-    "test": "node tests/content.mjs && node tests/motion.mjs && node tests/orb.mjs && node tests/rag-demo.mjs",
+    "test": "node --test --test-concurrency=1 tests/*.mjs",
     "dev": "vite",
-    "build": "vue-tsc --noEmit && vite build",
+    "build": "vue-tsc --noEmit -p tsconfig.app.json && vite build",
     "preview": "vite preview",
     "lint": "eslint . --fix"
   },
@@ -19,6 +19,7 @@
     "vue-router": "^4.4.0"
   },
   "devDependencies": {
+    "@intlify/devtools-types": "10.0.8",
     "@types/node": "^22.0.0",
     "@types/three": "^0.186.0",
     "@vitejs/plugin-vue": "^5.2.0",

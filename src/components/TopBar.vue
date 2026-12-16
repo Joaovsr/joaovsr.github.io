@@ -1,9 +1,8 @@
 <template>
   <header ref="header" class="top">
     <div class="top__inner">
-      <a href="#hero" class="top__brand" :aria-label="profile.name">
-        <span class="top__mark" aria-hidden="true">JV</span>
-        <span class="top__name">{{ profile.nameShort }}</span>
+      <a href="#hero" class="top__brand" :aria-label="`JV ${profile.name}`">
+        <span class="top__mark" aria-hidden="true">JV</span> <span class="top__name">{{ profile.nameShort }}</span>
       </a>
 
       <nav class="top__nav" :aria-label="t('navigation')">
@@ -23,7 +22,8 @@
         <button
           type="button"
           class="cmd-trigger"
-          :aria-label="`${t('command.button')} (Cmd+K)`"
+          :aria-label="`${t('command.button')} ⌘K`"
+          aria-keyshortcuts="Meta+k Control+k"
           @click="openCommand"
         >
           <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
@@ -35,7 +35,7 @@
         </button>
 
         <details ref="mobileNav" class="top__mobile-nav" @keydown.esc.prevent="closeMobileNav" @focusout="onMenuFocusOut">
-          <summary :aria-label="t('navigation')">
+          <summary :aria-label="`Menu · ${t('navigation')}`">
             <span>Menu</span>
             <svg class="top__menu-icon" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
               <path d="M3 6h14M3 10h14M3 14h14" />
@@ -55,7 +55,7 @@
           </nav>
         </details>
 
-        <button class="lang" type="button" :aria-label="t('change_language')" @click="toggleLocale">
+        <button class="lang" type="button" :aria-label="`PT / EN · ${t('change_language')}`" @click="toggleLocale">
           <span :class="{ 'lang__active': locale === 'pt-BR' }" lang="pt-BR">PT</span>
           <span class="lang__separator" aria-hidden="true">/</span>
           <span :class="{ 'lang__active': locale === 'en-US' }" lang="en-US">EN</span>
@@ -100,15 +100,28 @@ let observer: ResizeObserver
 let headerHeight = 0
 
 function updateActiveSection() {
-  // The last section can be too short to reach the top of the viewport.
-  const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1
+  // Several anchors can share the final scroll position on tall screens.
+  if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1) {
+    const focused = document.activeElement
+    const target = NAV_SECTIONS.find(id => id === focused?.id)
+    activeSection.value = target && focused && focused.getBoundingClientRect().top >= headerHeight - 1
+      ? target
+      : 'contact'
+    return
+  }
+
   let current: typeof activeSection.value = 'hero'
   for (const id of NAV_SECTIONS) {
     const section = document.getElementById(id)
     if (!section || section.getBoundingClientRect().top > headerHeight + 32) break
     current = id
   }
-  activeSection.value = atEnd ? 'contact' : current
+  activeSection.value = current
+}
+
+// Moving between clamped anchors doesn't dispatch a scroll event.
+function onFocusIn(event: FocusEvent) {
+  if (event.target instanceof HTMLElement && event.target.matches('main > section')) updateActiveSection()
 }
 
 function measureHeader() {
@@ -121,11 +134,13 @@ onMounted(() => {
   measureHeader()
   observer = new ResizeObserver(measureHeader)
   observer.observe(header.value!)
+  document.addEventListener('focusin', onFocusIn)
   window.addEventListener('scroll', updateActiveSection, { passive: true })
 })
 
 onUnmounted(() => {
   observer.disconnect()
+  document.removeEventListener('focusin', onFocusIn)
   window.removeEventListener('scroll', updateActiveSection)
   document.documentElement.style.removeProperty('--top-height')
 })

@@ -30,6 +30,14 @@ try {
       const images = project.images ?? []
       const sources = Array.from(html.matchAll(/<img src="([^"]+)"/g), match => match[1])
       assert.deepEqual(sources, images.length > 1 ? [images[0], ...images] : images)
+      if (images.length) assert.ok(html.includes('alt="' + text.image_alt[0] + '"'))
+      if (images.length > 1) {
+        for (const [index, description] of text.image_alt.entries()) {
+          const label = copy.projectDetail.show.replace('{number}', index + 1)
+            .replace('{count}', images.length).replace('{description}', description)
+          assert.ok(html.includes('aria-label="' + label + '"'))
+        }
+      }
       assert.equal(html.includes(copy.projects.screenshots_label), images.length > 0)
       assert.equal(html.match(/aria-pressed="true"/g)?.length ?? 0, images.length > 1 ? 1 : 0)
       const order = [text.name, text.summary, ...images, text.result, text.problem, text.solution, copy.projects.tech_label]

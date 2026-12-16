@@ -52,7 +52,12 @@ for (const project of projects) {
   }
   for (const locale of [pt, en]) {
     const fields = ['name', 'category', 'summary', 'description', 'problem', 'solution', 'result']
-    if (project.images?.length) fields.push('image_alt')
+    if (project.images?.length) {
+      const descriptions = locale.projects[slug]?.image_alt
+      assert.equal(descriptions?.length, project.images.length, slug + ' needs one description per image')
+      assert.ok(descriptions.every(text => text.trim()))
+      assert.equal(new Set(descriptions).size, project.images.length, slug + ' needs distinct descriptions')
+    }
     for (const field of fields) {
       assert.ok(locale.projects[slug]?.[field]?.trim(), slug + ' is missing ' + field)
     }
