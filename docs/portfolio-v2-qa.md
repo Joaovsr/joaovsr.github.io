@@ -14,7 +14,7 @@ git diff --check
 npm run preview -- --host 127.0.0.1
 ```
 
-Usar a URL impressa pelo Vite. A publicação atual executa o build. A equipe deve conferir `npm test` no PR. Hoje a suíte verifica conteúdo, movimento, esfera e demonstração de RAG. Ela não confirma o layout nem a navegação completa.
+Usar a URL impressa pelo Vite. A publicação atual executa o build. A equipe deve conferir `npm test` no PR. A suíte cobre dados, traduções, componentes e comportamento local. Execute também o [teste de navegador](../README.md#navegador-opcional) com a prévia ativa. A [revisão local da v2](mobile-validation.md) registra a cobertura e os limites observados.
 
 ## 2. Telas e medições
 

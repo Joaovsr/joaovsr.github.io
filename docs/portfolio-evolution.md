@@ -1,5 +1,11 @@
 # Plano de evolução do portfólio
 
+## Atualização local da v2 · 16 de dezembro de 2026
+
+A [implementação em revisão](mobile-validation.md) segue o [plano da v2](portfolio-v2.md). O retrato com órbita decorativa ocupa o lugar da esfera interativa no topo. A abertura prioriza projetos e currículo. A seção Agora foi distribuída entre apresentação, experiência, formação e catálogo. Os quatro destaques dão acesso ao catálogo completo, e os grupos de especialidades com resultados locais substituem o grafo. A demonstração de perguntas começa com um exemplo e três sugestões.
+
+As decisões abaixo ficam como histórico de versões anteriores. A validação de conteúdo e a publicação da v2 seguem pendentes.
+
 ## Direção aprovada
 
 - Usar o layout da branch `main` como base visual: fundo escuro, roxo e ciano, tipografia e elementos animados.
