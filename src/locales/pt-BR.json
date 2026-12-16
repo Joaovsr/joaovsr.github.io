@@ -379,7 +379,8 @@
     "title": "Formação",
     "certifications_title": "Certificações",
     "ongoing": "Em andamento",
-    "in_progress": "Em progresso",
+    "more": "Ver mais {count} certificações",
+    "less": "Recolher certificações",
     "usp": {
       "degree": "Pós-graduação Lato Sensu - MBA em Data Science, Inteligência Artificial e Analytics",
       "focus": "Aprofundando fundamentos estatísticos, benchmarking de LLMs (qualidade, latência e custo) e observabilidade para sistemas de IA aplicados a problemas reais de negócio."
@@ -393,10 +394,11 @@
   },
   "contact": {
     "title": "Vamos conversar.",
-    "subtitle": "Estou aberto a oportunidades remotas em desenvolvimento e IA. Você pode me encontrar por aqui.",
+    "subtitle": "Estou aberto a oportunidades remotas em desenvolvimento e IA.",
     "email_label": "Enviar e-mail",
     "copy_label": "Copiar e-mail",
-    "copied": "Copiado!",
+    "copied": "E-mail copiado.",
+    "copy_failed": "Não foi possível copiar. Copie o endereço manualmente.",
     "github_label": "Ver GitHub",
     "linkedin_label": "Ver LinkedIn",
     "footer": "Desenvolvido com Vue 3, TypeScript e SCSS"

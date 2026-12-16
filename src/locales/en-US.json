@@ -379,7 +379,8 @@
     "title": "Education",
     "certifications_title": "Certifications",
     "ongoing": "Ongoing",
-    "in_progress": "In progress",
+    "more": "Show {count} more certifications",
+    "less": "Show fewer certifications",
     "usp": {
       "degree": "Lato Sensu Postgraduate MBA in Data Science, Artificial Intelligence and Analytics",
       "focus": "Deepening statistical foundations, LLM benchmarking (quality, latency and cost) and observability practices for applied AI systems in production."
@@ -393,10 +394,11 @@
   },
   "contact": {
     "title": "Let's talk.",
-    "subtitle": "I'm open to remote opportunities in software development and AI. Here's where you can find me.",
+    "subtitle": "I'm open to remote opportunities in software development and AI.",
     "email_label": "Send email",
     "copy_label": "Copy email",
-    "copied": "Copied!",
+    "copied": "Email copied.",
+    "copy_failed": "Couldn’t copy the email. Copy the address manually.",
     "github_label": "View GitHub",
     "linkedin_label": "View LinkedIn",
     "footer": "Built with Vue 3, TypeScript and SCSS"
